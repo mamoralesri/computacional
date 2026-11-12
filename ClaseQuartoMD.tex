@@ -1,0 +1,1268 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  ignorenonframetext,
+  aspectratio=169,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolshorizontal
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+
+\usetheme[]{default}
+\usefonttheme[]{default}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\setbeamertemplate{headline}{} % Elimina la cabecera del tema Madrid
+\setbeamertemplate{section in head/foot}{} % Limpia la numeración de secciones
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\logo{%
+  \begin{tabular}{c}
+    \includegraphics[height=1.2cm]{EscudoU.png}
+  \end{tabular}%
+}
+
+% --- CONFIGURACIÓN DE COLORES INSTITUCIONALES ---
+\definecolor{UnicorGreen}{HTML}{024426}
+\definecolor{UnicorText}{HTML}{F9F9F9}
+\definecolor{UnicorWhite}{HTML}{FFFFFF}
+\definecolor{UnicorGold}{HTML}{D1B061}
+
+% Aplicación al fondo y texto general
+\setbeamercolor{background canvas}{bg=UnicorGreen}
+\setbeamercolor{normal text}{fg=UnicorText}
+
+% Aplicación a títulos y cabeceras
+\setbeamercolor{frametitle}{fg=UnicorWhite}
+\setbeamercolor{framesubtitle}{fg=UnicorWhite}
+
+% Aplicación a viñetas y estructura
+\setbeamercolor{structure}{fg=UnicorWhite}
+\setbeamercolor{itemize item}{fg=UnicorWhite}
+\setbeamercolor{itemize subitem}{fg=UnicorWhite}
+\setbeamercolor{enumerate item}{fg=UnicorWhite}
+
+% Forzar a LaTeX a repintar el texto general al iniciar el documento
+\AtBeginDocument{\usebeamercolor[fg]{normal text}}
+
+% Aplicación a hipervínculos
+\hypersetup{colorlinks=true, urlcolor=UnicorGold, linkcolor=UnicorWhite} 
+
+% --- ACTIVAR ESTILO DE BLOQUES Y SOMBRAS (ESTILO MADRID) ---
+\useinnertheme[shadow=true]{rounded}
+
+% --- COLORES DEL RECUADRO DEL TÍTULO PRINCIPAL ---
+\setbeamercolor{title}{bg=UnicorGold, fg=UnicorGreen}
+
+% --- COLORES PARA TEOREMAS, DEFINICIONES Y BLOQUES ---
+\setbeamercolor{block title}{bg=UnicorGold, fg=UnicorGreen}
+\setbeamercolor{block body}{bg=UnicorWhite, fg=UnicorGreen}
+
+% --- CAJAS DE CÓDIGO LEGIBLES SOBRE EL FONDO VERDE OSCURO ---
+\definecolor{shadecolor}{RGB}{248,248,248}
+
+\AtBeginDocument{
+  \author{%
+    \begin{tabular}{c}
+      Mario A. Morales Rivera \\
+      \footnotesize \texttt{mamorales@correo.unicordoba.edu.co} \\
+      \footnotesize Universidad de Córdoba
+    \end{tabular}
+  }
+  \institute{} 
+}
+
+% --- LIMPIAR DIAPOSITIVAS DE SECCIÓN (ELIMINAR "SECTION X") ---
+\setbeamertemplate{section page}{
+  \begin{center}
+    \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{title}
+      \usebeamerfont{title}\insertsection\par
+    \end{beamercolorbox}
+  \end{center}
+}
+
+% --- CORRECCIÓN DE COLOR Y TAMAÑO EN CAJAS DE CÓDIGO (KNITR/QUARTO) ---
+\definecolor{shadecolor}{RGB}{248,248,248}
+\definecolor{codefg}{HTML}{1A1A1A}
+\setlength{\FrameSep}{4pt}
+\setlength{\OuterFrameSep}{2pt}
+\makeatletter
+\AtBeginDocument{%
+  \ifdefined\Shaded
+    \appto\Shaded{\color{codefg}\scriptsize}%
+  \fi
+}
+\makeatother
+
+% --- EVITAR CONFLICTO DE ENTORNOS DE TEOREMA/EJEMPLO ENTRE BEAMER Y QUARTO ---
+
+\let\example\relax
+\let\endexample\relax
+\let\theorem\relax
+\let\endtheorem\relax
+\let\definition\relax
+\let\enddefinition\relax 
+\let\solution\relax
+\let\endsolution\relax
+
+
+
+
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\usepackage{amsthm}
+\theoremstyle{definition}
+\newtheorem{example}{Example}[section]
+\theoremstyle{remark}
+\AtBeginDocument{\renewcommand*{\proofname}{Proof}}
+\newtheorem*{remark}{Remark}
+\newtheorem*{solution}{Solution}
+\newtheorem{refremark}{Remark}[section]
+\newtheorem{refsolution}{Solution}[section]
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{tikz}{}{\usepackage{tikz}}
+\makeatother
+        \newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+          \node[shape=circle,draw,inner sep=1pt] (char) {{\scriptsize#1}};}}  
+                  
+
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Quarto Markdown},
+  pdfauthor={Mario Morales},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Quarto Markdown}
+\subtitle{Texto, ecuaciones y código en un único documento}
+\author{Mario Morales}
+\date{12/11/2026}
+
+\begin{document}
+\frame{\titlepage}
+
+
+\begin{frame}[fragile]{Los cuatro ejes de un documento en Quarto}
+\phantomsection\label{los-cuatro-ejes-de-un-documento-en-quarto}
+En este curso utilizaremos \textbf{Quarto} para producir reportes
+técnico-científicos totalmente reproducibles que integran narrativa
+matemática y computación estadística:
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{YAML y Configuración Global:} Define el formato de salida
+  (\texttt{pdf}, \texttt{html}, \texttt{revealjs}), el idioma, el motor
+  de LaTeX y opciones generales.
+\item
+  \textbf{Markdown Estructurado:} Formato de texto enriquecido, listas
+  anidadas, secciones jerárquicas y bloques de ejercicios
+  (\texttt{\#exm-}).
+\item
+  \textbf{LaTeX Matemático:} Fórmulas en línea, ecuaciones numeradas y
+  referenciadas (\texttt{\#eq-}), entornos alineados (\texttt{aligned})
+  y funciones a trozos (\texttt{cases}).
+\item
+  \textbf{Chunks de Código (R y Python):} Inserción de código
+  ejecutable, control de salidas (\texttt{\#\textbar{}}), anotaciones
+  (\texttt{\#\textless{}1\textgreater{}}), código en línea y figuras
+  referenciadas (\texttt{\#fig-}).
+\end{enumerate}
+\end{frame}
+
+\section{1. El Encabezado YAML y Configuraciones
+Globales}\label{el-encabezado-yaml-y-configuraciones-globales}
+
+\begin{frame}[fragile]{Estructura del YAML para documentos PDF}
+\phantomsection\label{estructura-del-yaml-para-documentos-pdf}
+El bloque YAML se ubica siempre al inicio del archivo \texttt{.qmd}
+delimitado por tres guiones (\texttt{-\/-\/-}). Controla el aspecto y
+comportamiento global del documento:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{{-}{-}{-}}
+\FunctionTok{title}\KeywordTok{:}\AttributeTok{ }\StringTok{"Variables discretas y gráficos con R"}
+\FunctionTok{author}\KeywordTok{:}\AttributeTok{ }\StringTok{"Mario Morales"}
+\FunctionTok{format}\KeywordTok{:}\AttributeTok{ }
+\AttributeTok{  }\FunctionTok{pdf}\KeywordTok{:}
+\AttributeTok{    }\FunctionTok{pdf{-}engine}\KeywordTok{:}\AttributeTok{ xelatex }
+\AttributeTok{    }\FunctionTok{lang}\KeywordTok{:}\AttributeTok{ es }
+\AttributeTok{    }\FunctionTok{code{-}line{-}numbers}\KeywordTok{:}\AttributeTok{ }\CharTok{true}\AttributeTok{ }
+\AttributeTok{    }\FunctionTok{highlight{-}style}\KeywordTok{:}\AttributeTok{ arrow}
+\FunctionTok{number{-}sections}\KeywordTok{:}\AttributeTok{ }\CharTok{true}
+\FunctionTok{number{-}depth}\KeywordTok{:}\AttributeTok{ }\DecValTok{3}
+\PreprocessorTok{{-}{-}{-}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{pdf-engine:\ xelatex}: Motor moderno que soporta tildes y
+  fuentes del sistema sin inconvenientes.
+\item
+  \texttt{lang:\ es}: Traduce automáticamente palabras clave como
+  \emph{Figura}, \emph{Tabla}, \emph{Índice} o \emph{Ejercicio}.
+\item
+  \texttt{code-line-numbers:\ true}: Numera todas las líneas de código
+  del documento.
+\item
+  \texttt{number-sections:\ true}: Numera automáticamente las secciones
+  (\texttt{1}, \texttt{1.1}, \texttt{1.1.1}).
+\end{itemize}
+\end{frame}
+
+\section{2. Markdown: Texto, Listas y
+Bloques}\label{markdown-texto-listas-y-bloques}
+
+\begin{frame}[fragile]{Formato de texto y jerarquía de secciones}
+\phantomsection\label{formato-de-texto-y-jerarquuxeda-de-secciones}
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\begin{block}{Sintaxis en \texttt{.qmd}}
+\phantomsection\label{sintaxis-en-.qmd}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\# Nivel 1: Modelos discretos}
+\FunctionTok{\#\# Nivel 2: Experimento de Bernoulli \{\#sec{-}Bernoulli\}}
+\FunctionTok{\#\#\# Nivel 3: Ciclo \textasciigrave{}for\textasciigrave{}}
+
+\NormalTok{Es un experimento con dos resultados: }
+\NormalTok{*éxito* (o \_éxito\_) y **fracaso** (o \_\_fracaso\_\_).}
+
+\SpecialStringTok{1. }\NormalTok{Si resulta éxito toma el valor de *uno*.}
+\NormalTok{    a. Sub{-}ítem 1}
+\NormalTok{    b. Sub{-}ítem 2}
+\SpecialStringTok{2. }\NormalTok{Si resulta fracaso toma el valor de **cero**.}
+
+\NormalTok{Como estudiamos en la sección {-}@sec{-}Bernoulli...}
+\end{Highlighting}
+\end{Shaded}
+\end{block}
+\end{column}
+
+\begin{column}{0.5\linewidth}
+\begin{block}{Resultado compilado}
+\phantomsection\label{resultado-compilado}
+\textbf{1. Modelos discretos}\\
+\textbf{1.1 Experimento de Bernoulli}\\
+\textbf{1.1.1 Ciclo \texttt{for}}
+
+Es un experimento con dos resultados: \emph{éxito} y \textbf{fracaso}.
+
+\begin{enumerate}
+\tightlist
+\item
+  Si resulta éxito toma el valor de \emph{uno}.
+
+  \begin{enumerate}
+  [a.]
+  \tightlist
+  \item
+    Sub-ítem 1
+  \item
+    Sub-ítem 2
+  \end{enumerate}
+\item
+  Si resulta fracaso toma el valor de \textbf{cero}.
+\end{enumerate}
+
+Como estudiamos en la sección 1.1\ldots{}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Bloques de Ejercicios y Llamadas (Callouts)}
+\phantomsection\label{bloques-de-ejercicios-y-llamadas-callouts}
+Podemos crear entornos numerados para ejercicios, teoremas o ejemplos
+utilizando tres puntos (\texttt{:::}) y el prefijo \texttt{\#exm-}:
+
+\begin{block}{Sintaxis en \texttt{.qmd}}
+\phantomsection\label{sintaxis-en-.qmd-1}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{:::\{\#exm{-}DistribucionNormal\} }
+\NormalTok{Si $X$ es una variable aleatoria con distribución normal de media $\textbackslash{}mu=10$ y desviación estándar $\textbackslash{}sigma=2$:}
+
+\NormalTok{a. Graficar su función de densidad.}
+\NormalTok{b. Calcular $P(8.5\textbackslash{}leq X \textbackslash{}leq 11.5)$.}
+\NormalTok{:::}
+\end{Highlighting}
+\end{Shaded}
+\end{block}
+
+\begin{block}{Resultado compilado}
+\phantomsection\label{resultado-compilado-1}
+\begin{example}[]\protect\hypertarget{exm-DistribucionNormal}{}\label{exm-DistribucionNormal}
+
+Si \(X\) es una variable aleatoria con distribución normal de media
+\(\mu=10\) y desviación estándar \(\sigma=2\):
+
+\begin{enumerate}
+[a.]
+\tightlist
+\item
+  Graficar su función de densidad.
+\item
+  Calcular \(P(8.5\leq X \leq 11.5)\).
+\end{enumerate}
+
+\end{example}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{\texttt{callouts}}
+\phantomsection\label{callouts}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{::: callout{-}note}
+\NormalTok{Una forma visualmente elegante de escribir una nota. }
+\NormalTok{:::}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, left=2mm, rightrule=.15mm, coltitle=black, colframe=quarto-callout-note-color-frame, colback=white, leftrule=.75mm, opacityback=0, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Note}, bottomtitle=1mm, toptitle=1mm, arc=.35mm, breakable, toprule=.15mm, titlerule=0mm, colbacktitle=quarto-callout-note-color!10!white, bottomrule=.15mm]
+
+Una forma visualmente elegante de escribir una nota.
+
+\end{tcolorbox}
+\end{frame}
+
+\section{3. LaTeX: Ecuaciones, Alineación y
+Casos}\label{latex-ecuaciones-alineaciuxf3n-y-casos}
+
+\begin{frame}[fragile]{Fórmulas en línea y Ecuaciones Numeradas}
+\phantomsection\label{fuxf3rmulas-en-luxednea-y-ecuaciones-numeradas}
+\begin{itemize}
+\tightlist
+\item
+  \textbf{En línea:} Se encierra entre signos de pesos simples:
+  \texttt{\$\textbackslash{}pi\$} produce \(\pi\), y
+  \texttt{\$0\ \textbackslash{}leq\ \textbackslash{}pi\ \textbackslash{}leq\ 1\$}
+  produce \(0 \leq \pi \leq 1\).
+\item
+  \textbf{En bloque numerado:} Se usa doble signo de pesos \texttt{\$\$}
+  acompañado de una etiqueta \texttt{\{\#eq-nombre\}} pegada al cierre:
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{$$}
+\NormalTok{P(X=x)=f\_X(x)=\textbackslash{}binom\{n\}\{x\}\textbackslash{}pi\^{}x(1{-}\textbackslash{}pi)\^{}\{n{-}x\} \textbackslash{}text\{ para \} x=0,1,\textbackslash{}ldots ,n }
+\NormalTok{$$\{\#eq{-}funcionProbBin\}}
+
+\NormalTok{En R, la función }\InformationTok{\textasciigrave{}dbinom\textasciigrave{}}\NormalTok{ evalúa la expresión dada en {-}@eq{-}funcionProbBin (o @eq{-}funcionProbBin).}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Resultado:}
+
+\begin{equation}\phantomsection\label{eq-funcionProbBin}{P(X=x)=f_X(x)=\binom{n}{x}\pi^x(1-\pi)^{n-x} \text{ para } x=0,1,\ldots ,n }\end{equation}
+
+En R, la función \texttt{dbinom} evalúa la expresión dada en
+\ref{eq-funcionProbBin} (o Equation~\ref{eq-funcionProbBin}).
+\end{frame}
+
+\begin{frame}[fragile]{Ecuaciones Centradas y Alineadas
+(\texttt{aligned})}
+\phantomsection\label{ecuaciones-centradas-y-alineadas-aligned}
+Cuando necesitamos desarrollar una demostración o deducción paso a paso
+alineando los signos de igualdad (\texttt{\&=}), utilizamos el entorno
+\texttt{\textbackslash{}begin\{aligned\}\ ...\ \textbackslash{}end\{aligned\}}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{$$}
+\NormalTok{\textbackslash{}begin\{aligned\}}
+\NormalTok{\textbackslash{}sigma\^{}2\_X \&= E\textbackslash{}left}\CommentTok{[}\OtherTok{(X {-} E(X))\^{}2\textbackslash{}right}\CommentTok{]} \SpecialCharTok{\textbackslash{}\textbackslash{}}
+\NormalTok{           \&= \textbackslash{}sum\_\{x \textbackslash{}in R\} (x {-} \textbackslash{}mu\_X)\^{}2 f\_X(x) }\SpecialCharTok{\textbackslash{}\textbackslash{}}
+\NormalTok{           \&= \textbackslash{}sum\_\{x=0\}\^{}n (x {-} n\textbackslash{}pi)\^{}2 \textbackslash{}binom\{n\}\{x\}\textbackslash{}pi\^{}x(1{-}\textbackslash{}pi)\^{}\{n{-}x\} }\SpecialCharTok{\textbackslash{}\textbackslash{}}
+\NormalTok{           \&= n\textbackslash{}pi(1{-}\textbackslash{}pi)}
+\NormalTok{\textbackslash{}end\{aligned\}}
+\NormalTok{$$\{\#eq{-}varianzaBin\}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Resultado:}
+\begin{equation}\phantomsection\label{eq-varianzaBin}{
+\begin{aligned}
+\sigma^2_X &= E\left[(X - E(X))^2\right] \\
+           &= \sum_{x \in R} (x - \mu_X)^2 f_X(x) \\
+           &= \sum_{x=0}^n (x - n\pi)^2 \binom{n}{x}\pi^x(1-\pi)^{n-x} \\
+           &= n\pi(1-\pi)
+\end{aligned}
+}\end{equation}
+\end{frame}
+
+\begin{frame}[fragile]{Funciones Definidas a Trozos (\texttt{cases})}
+\phantomsection\label{funciones-definidas-a-trozos-cases}
+Para definir funciones de probabilidad discretas, densidades continuas o
+variables indicadoras por ramas, empleamos el entorno
+\texttt{\textbackslash{}begin\{cases\}\ ...\ \textbackslash{}end\{cases\}}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{$$}
+\NormalTok{f\_X(x) = \textbackslash{}begin\{cases\} }
+\NormalTok{\textbackslash{}pi \& \textbackslash{}text\{si \} x = 1 \textbackslash{}text\{ (Éxito)\} }\SpecialCharTok{\textbackslash{}\textbackslash{}} 
+\NormalTok{1 {-} \textbackslash{}pi \& \textbackslash{}text\{si \} x = 0 \textbackslash{}text\{ (Fracaso)\} }\SpecialCharTok{\textbackslash{}\textbackslash{}} 
+\NormalTok{0 \& \textbackslash{}text\{en cualquier otro caso\} }
+\NormalTok{\textbackslash{}end\{cases\}}
+\NormalTok{$$\{\#eq{-}bernoulliCasos\}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Resultado:}
+\begin{equation}\phantomsection\label{eq-bernoulliCasos}{
+f_X(x) = \begin{cases} 
+\pi & \text{si } x = 1 \text{ (Éxito)} \\ 
+1 - \pi & \text{si } x = 0 \text{ (Fracaso)} \\ 
+0 & \text{en cualquier otro caso} 
+\end{cases}
+}\end{equation}
+\end{frame}
+
+\section{4. Inserción de Código (R y Python) y Opciones de
+Chunks}\label{inserciuxf3n-de-cuxf3digo-r-y-python-y-opciones-de-chunks}
+
+\begin{frame}[fragile]{Bloques de código ejecutable en R y Python}
+\phantomsection\label{bloques-de-cuxf3digo-ejecutable-en-r-y-python}
+Un bloque (\emph{chunk}) se abre con
+\texttt{\textasciigrave{}\textasciigrave{}\textasciigrave{}\{r\}} o
+\texttt{\textasciigrave{}\textasciigrave{}\textasciigrave{}\{python\}} y
+las opciones internas se especifican en las primeras líneas usando el
+comentario especial \texttt{\#\textbar{}}:
+
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\begin{block}{En lenguaje R}
+\phantomsection\label{en-lenguaje-r}
+\begin{Shaded}
+\begin{Highlighting}[]
+\InformationTok{\textasciigrave{}\textasciigrave{}\textasciigrave{}\{r\}}
+\CommentTok{\#| echo: true}
+\CommentTok{\#| eval: true}
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{1234}\NormalTok{)}
+\NormalTok{p }\OtherTok{=} \FloatTok{0.4}
+\NormalTok{res }\OtherTok{=} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"E"}\NormalTok{,}\StringTok{"F"}\NormalTok{), }\DecValTok{1}\NormalTok{, }\AttributeTok{prob=}\FunctionTok{c}\NormalTok{(p, }\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{p))}
+\NormalTok{x }\OtherTok{=} \FunctionTok{ifelse}\NormalTok{(res }\SpecialCharTok{==} \StringTok{"E"}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Resultado:"}\NormalTok{, res, }\StringTok{"{-}\textgreater{} x ="}\NormalTok{, x)}
+\InformationTok{\textasciigrave{}\textasciigrave{}\textasciigrave{}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Resultado: F -> x = 0
+\end{verbatim}
+\end{block}
+\end{column}
+
+\begin{column}{0.5\linewidth}
+\begin{block}{En lenguaje Python}
+\phantomsection\label{en-lenguaje-python}
+\begin{Shaded}
+\begin{Highlighting}[]
+\InformationTok{\textasciigrave{}\textasciigrave{}\textasciigrave{}\{python\}}
+\CommentTok{\#| echo: true}
+\CommentTok{\#| eval: false}
+\ImportTok{import}\NormalTok{ numpy }\ImportTok{as}\NormalTok{ np}
+\NormalTok{np.random.seed(}\DecValTok{1234}\NormalTok{)}
+\NormalTok{p }\OperatorTok{=} \FloatTok{0.4}
+\NormalTok{res }\OperatorTok{=}\NormalTok{ np.random.choice([}\StringTok{"E"}\NormalTok{, }\StringTok{"F"}\NormalTok{], p}\OperatorTok{=}\NormalTok{[p, }\DecValTok{1}\OperatorTok{{-}}\NormalTok{p])}
+\NormalTok{x }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if}\NormalTok{ res }\OperatorTok{==} \StringTok{"E"} \ControlFlowTok{else} \DecValTok{0}
+\BuiltInTok{print}\NormalTok{(}\SpecialStringTok{f"Resultado: }\SpecialCharTok{\{}\NormalTok{res}\SpecialCharTok{\}}\SpecialStringTok{ {-}\textgreater{} x = }\SpecialCharTok{\{}\NormalTok{x}\SpecialCharTok{\}}\SpecialStringTok{"}\NormalTok{)}
+\InformationTok{\textasciigrave{}\textasciigrave{}\textasciigrave{}}
+\end{Highlighting}
+\end{Shaded}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Principales opciones de configuración
+\texttt{\#\textbar{}}}
+\phantomsection\label{principales-opciones-de-configuraciuxf3n}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Opción
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valores
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Función en el documento compilado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\texttt{\#\textbar{}\ echo:} & \texttt{true} / \texttt{false} & Muestra
+u oculta el código fuente en el reporte final. \\
+\texttt{\#\textbar{}\ eval:} & \texttt{true} / \texttt{false} & Ejecuta
+o no el código (útil para mostrar sintaxis sin correrla). \\
+\texttt{\#\textbar{}\ include:} & \texttt{true} / \texttt{false} & Si es
+\texttt{false}, ejecuta el código en silencio pero no muestra ni código
+ni salida. \\
+\texttt{\#\textbar{}\ warning:} & \texttt{true} / \texttt{false} &
+Oculta los mensajes de advertencia (\emph{warnings}) de librerías como
+\texttt{ggplot2}. \\
+\texttt{\#\textbar{}\ error:} & \texttt{true} / \texttt{false} & Permite
+controlar si se muestran errores de ejecución en el documento. \\
+\texttt{\#\textbar{}\ code-line-numbers:} & \texttt{true} / \texttt{"6"}
+& Numera las líneas del bloque o resalta líneas específicas (ej. línea
+\texttt{"6"}). \\
+\bottomrule\noalign{}
+\end{longtable}
+\end{frame}
+
+\begin{frame}[fragile]{Anotaciones en el código y Código en Línea}
+\phantomsection\label{anotaciones-en-el-cuxf3digo-y-cuxf3digo-en-luxednea}
+Podemos explicar líneas específicas usando marcadores
+\texttt{\#\ \textless{}1\textgreater{}},
+\texttt{\#\ \textless{}2\textgreater{}} e insertar resultados
+directamente dentro de un párrafo con \texttt{}:
+
+\phantomsection\label{annotated-cell-7}%
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p }\OtherTok{=} \FloatTok{0.4} \hspace*{\fill}\NormalTok{\circled{1}}
+\NormalTok{n }\OtherTok{=} \DecValTok{10} \hspace*{\fill}\NormalTok{\circled{2}}
+\NormalTok{cont0 }\OtherTok{=} \DecValTok{0}\NormalTok{; cont1 }\OtherTok{=} \DecValTok{0}
+\ControlFlowTok{for}\NormalTok{(i }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\NormalTok{n)\{ }\hspace*{\fill}\NormalTok{\circled{3}}
+\NormalTok{  res }\OtherTok{=} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"E"}\NormalTok{,}\StringTok{"F"}\NormalTok{), }\DecValTok{1}\NormalTok{, }\AttributeTok{prob =} \FunctionTok{c}\NormalTok{(p, }\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{p)) }\hspace*{\fill}\NormalTok{\circled{4}}
+\NormalTok{  x }\OtherTok{=} \FunctionTok{ifelse}\NormalTok{(res }\SpecialCharTok{==} \StringTok{"E"}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{) }\hspace*{\fill}\NormalTok{\circled{5}}
+  \ControlFlowTok{if}\NormalTok{(x }\SpecialCharTok{==} \DecValTok{1}\NormalTok{)\{ cont1 }\OtherTok{=}\NormalTok{ cont1 }\SpecialCharTok{+} \DecValTok{1}\NormalTok{ \} }\ControlFlowTok{else}\NormalTok{ \{ cont0 }\OtherTok{=}\NormalTok{ cont0 }\SpecialCharTok{+} \DecValTok{1}\NormalTok{ \}}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{description}
+\tightlist
+\item[\circled{1}]
+Se fija la probabilidad de éxito \(\pi = 0.4\).
+\item[\circled{2}]
+Se fija el número de repeticiones \(n = 10\).
+\item[\circled{3}]
+Inicia el bucle \texttt{for}.
+\item[\circled{4}]
+Se simula el experimento de Bernoulli.
+\item[\circled{5}]
+Se asigna el valor a la variable aleatoria e incrementa el contador.
+\end{description}
+\end{frame}
+
+\begin{frame}[fragile]{Código en línea}
+\phantomsection\label{cuxf3digo-en-luxednea}
+\begin{itemize}
+\item
+  \textbf{Código en línea:} Escribir
+  \texttt{En\ esta\ simulación\ se\ obtuvieron\ \textasciigrave{}r\ cont1\textasciigrave{}\ unos\ y\ \textasciigrave{}r\ cont0\textasciigrave{}\ ceros}
+  produce automáticamente:
+
+  \emph{``En esta simulación se obtuvieron 7 unos y 3 ceros.''}
+\end{itemize}
+\end{frame}
+
+\section{5. Figuras}\label{figuras}
+
+\begin{frame}[fragile]{Figuras, Dimensiones y Referencias Cruzadas}
+\phantomsection\label{figuras-dimensiones-y-referencias-cruzadas}
+Para que un gráfico sea numerado y referenciable, su etiqueta
+\texttt{\#\textbar{}\ label:} \textbf{debe} iniciar con el prefijo
+\texttt{fig-} y contar con \texttt{\#\textbar{}\ fig-cap:}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\InformationTok{\textasciigrave{}\textasciigrave{}\textasciigrave{}\{r\}}
+\CommentTok{\#| echo: true}
+\CommentTok{\#| label: fig{-}DensidadNormal}
+\CommentTok{\#| fig{-}cap: "Gráfica de la densidad normal con $\textbackslash{}\textbackslash{}mu=10$ y $\textbackslash{}\textbackslash{}sigma=2$"}
+\CommentTok{\#| fig{-}width: 6}
+\CommentTok{\#| fig{-}height: 4.2}
+\NormalTok{mu }\OtherTok{=} \DecValTok{10}
+\NormalTok{s }\OtherTok{=} \DecValTok{2}
+\NormalTok{x }\OtherTok{=} \FunctionTok{pretty}\NormalTok{(}\FunctionTok{c}\NormalTok{(mu }\SpecialCharTok{{-}} \DecValTok{3}\SpecialCharTok{*}\NormalTok{s, mu }\SpecialCharTok{+} \DecValTok{3}\SpecialCharTok{*}\NormalTok{s), }\DecValTok{500}\NormalTok{) }
+\NormalTok{y }\OtherTok{=} \FunctionTok{dnorm}\NormalTok{(x, }\AttributeTok{mean =}\NormalTok{ mu, }\AttributeTok{sd =}\NormalTok{ s) }
+\FunctionTok{plot}\NormalTok{(x, y, }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }
+     \AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Densidad"}\NormalTok{)}
+\InformationTok{\textasciigrave{}\textasciigrave{}\textasciigrave{}}
+
+\NormalTok{Como se aprecia en la figura {-}@fig{-}DensidadNormal...}
+\end{Highlighting}
+\end{Shaded}
+
+\end{frame}
+\begin{frame}[fragile]
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{ClaseQuartoMD_files/figure-beamer/fig-DensidadNormal-1.pdf}
+
+}
+
+\caption{\label{fig-DensidadNormal}Gráfica de la densidad normal con
+\(\mu=10\) y \(\sigma=2\)}
+
+\end{figure}%
+
+Como se aprecia en la figura \ref{fig-DensidadNormal}\ldots{}
+\end{frame}
+
+\begin{frame}[fragile]{Inserción de Imágenes desde Archivos Externos}
+\phantomsection\label{inserciuxf3n-de-imuxe1genes-desde-archivos-externos}
+Para insertar diagramas, fotografías o logotipos guardados en nuestra
+carpeta (formatos \texttt{.png}, \texttt{.jpg}, \texttt{.pdf},
+\texttt{.svg}), usamos la sintaxis
+\texttt{!{[}Pie\ de\ figura{]}(ruta)\{atributos\}}:
+
+\begin{block}{Sintaxis en \texttt{.qmd}}
+\phantomsection\label{sintaxis-en-.qmd-2}
+\begin{Shaded}
+\begin{Highlighting}[]
+\AlertTok{![Escudo institucional de la Universidad de Córdoba.](EscudoU.png)}\NormalTok{\{\#fig{-}escudo width="35\%" fig{-}align="center"\}}
+
+\NormalTok{En la figura {-}@fig{-}escudo (o @fig{-}escudo) se observa el escudo oficial...}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Atributos principales entre \texttt{\{\}}:}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\#fig-nombre}: Asigna la etiqueta para numerar y referenciar
+  con \texttt{@fig-nombre}.
+\item
+  \texttt{width="35\%"} (o \texttt{width="4cm"}): Controla el ancho de
+  la imagen.
+\item
+  \texttt{fig-align="center"}: Alinea la imagen (\texttt{left},
+  \texttt{center}, \texttt{right}).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Resultado compilado}
+\phantomsection\label{resultado-compilado-2}
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.35\linewidth,height=\textheight,keepaspectratio]{EscudoU.png}
+
+}
+
+\caption{\label{fig-escudo}Escudo institucional}
+
+\end{figure}%
+
+En la figura \ref{fig-escudo} (o Figure~\ref{fig-escudo}) se observa el
+escudo oficial\ldots{}
+\end{frame}
+
+\section{6. Tablas en Quarto}\label{tablas-en-quarto}
+
+\begin{frame}[fragile]{Tablas insertadas manualmente}
+\phantomsection\label{tablas-insertadas-manualmente}
+Se construyen usando barras verticales (\texttt{\textbar{}}) para
+separar columnas y guiones (\texttt{-}) para el encabezado. La posición
+de los dos puntos (\texttt{:}) define la alineación:
+
+\begin{block}{Sintaxis en \texttt{.qmd}}
+\phantomsection\label{sintaxis-en-.qmd-3}
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{|}\NormalTok{ Distribución }\PreprocessorTok{|}\NormalTok{ Función en R }\PreprocessorTok{|}\NormalTok{ Media $E(X)$ }\PreprocessorTok{|}
+\PreprocessorTok{| :{-}{-}{-}} \PreprocessorTok{| :{-}{-}{-}:} \PreprocessorTok{| {-}{-}{-}:} \PreprocessorTok{|}
+\PreprocessorTok{|}\NormalTok{ Bernoulli }\PreprocessorTok{|} \InformationTok{\textasciigrave{}dbinom(x, 1, p)\textasciigrave{}} \PreprocessorTok{|}\NormalTok{ $\textbackslash{}pi$ }\PreprocessorTok{|}
+\PreprocessorTok{|}\NormalTok{ Binomial }\PreprocessorTok{|} \InformationTok{\textasciigrave{}dbinom(x, n, p)\textasciigrave{}} \PreprocessorTok{|}\NormalTok{ $n\textbackslash{}pi$ }\PreprocessorTok{|}
+\PreprocessorTok{|}\NormalTok{ Normal }\PreprocessorTok{|} \InformationTok{\textasciigrave{}dnorm(x, mu, s)\textasciigrave{}} \PreprocessorTok{|}\NormalTok{ $\textbackslash{}mu$ }\PreprocessorTok{|}
+
+\NormalTok{: Modelos de probabilidad en R. \{\#tbl{-}modelos\}}
+
+\NormalTok{En la @tbl{-}modelos (o tabla {-}@tbl{-}modelos) se resumen...}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{:-\/-\/-} (Izquierda), \texttt{:-\/-\/-:} (Centro),
+  \texttt{-\/-\/-:} (Derecha).
+\item
+  \texttt{:\ Título\ \{\#tbl-etiqueta\}}: Numera la tabla y permite
+  citarla con \texttt{@tbl-etiqueta}.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Resultado compilado}
+\phantomsection\label{resultado-compilado-3}
+\begin{longtable}[]{@{}lcr@{}}
+\caption{Modelos de probabilidad en
+R.}\label{tbl-modelos}\tabularnewline
+\toprule\noalign{}
+Distribución & Función en R & Media \(E(X)\) \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Distribución & Función en R & Media \(E(X)\) \\
+\midrule\noalign{}
+\endhead
+Bernoulli & \texttt{dbinom(x,\ 1,\ p)} & \(\pi\) \\
+Binomial & \texttt{dbinom(x,\ n,\ p)} & \(n\pi\) \\
+Normal & \texttt{dnorm(x,\ mu,\ s)} & \(\mu\) \\
+\bottomrule\noalign{}
+\end{longtable}
+
+En la Table~\ref{tbl-modelos} (o tabla \ref{tbl-modelos}) se
+resumen\ldots{}
+\end{frame}
+
+\begin{frame}[fragile]{Tablas desde R con \texttt{knitr::kable()}}
+\phantomsection\label{tablas-desde-r-con-knitrkable}
+Cuando los resultados provienen de \texttt{table}, \texttt{matrix} o
+\texttt{data.frame} en R, usamos la función \texttt{kable()} del paquete
+\texttt{knitr} junto con las opciones de chunk
+\texttt{\#\textbar{}\ label:\ tbl-...} y
+\texttt{\#\textbar{}\ tbl-cap:}:
+\end{frame}
+
+\begin{frame}[fragile]{Sintaxis en \texttt{.qmd}}
+\phantomsection\label{sintaxis-en-.qmd-4}
+\begin{Shaded}
+\begin{Highlighting}[]
+\InformationTok{\textasciigrave{}\textasciigrave{}\textasciigrave{}\{r\}}
+\CommentTok{\#| echo: true}
+\CommentTok{\#| label: tbl{-}binomial}
+\CommentTok{\#| tbl{-}cap: "Distribución Binomial ($n=5, \textbackslash{}\textbackslash{}pi=0.4$)"}
+\FunctionTok{library}\NormalTok{(knitr)}
+\NormalTok{x }\OtherTok{=} \DecValTok{0}\SpecialCharTok{:}\DecValTok{5}
+\NormalTok{fx }\OtherTok{=} \FunctionTok{dbinom}\NormalTok{(x, }\AttributeTok{size =} \DecValTok{5}\NormalTok{, }\AttributeTok{prob =} \FloatTok{0.4}\NormalTok{)}
+\NormalTok{Fx }\OtherTok{=} \FunctionTok{pbinom}\NormalTok{(x, }\AttributeTok{size =} \DecValTok{5}\NormalTok{, }\AttributeTok{prob =} \FloatTok{0.4}\NormalTok{)}
+\NormalTok{df }\OtherTok{=} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{x =}\NormalTok{ x, }\AttributeTok{fx =}\NormalTok{ fx, }\AttributeTok{Fx =}\NormalTok{ Fx)}
+
+\FunctionTok{kable}\NormalTok{(df, }\AttributeTok{digits =} \DecValTok{4}\NormalTok{, }\AttributeTok{align =} \StringTok{"ccc"}\NormalTok{,}
+      \AttributeTok{col.names =} \FunctionTok{c}\NormalTok{(}\StringTok{"$x$"}\NormalTok{, }\StringTok{"$f\_X(x)$"}\NormalTok{, }\StringTok{"$F\_X(x)$"}\NormalTok{))}
+\InformationTok{\textasciigrave{}\textasciigrave{}\textasciigrave{}}
+
+\NormalTok{Los cálculos se muestran en la tabla {-}@tbl{-}binomial. }
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Resultados}
+\phantomsection\label{resultados}
+\begin{longtable}[]{@{}ccc@{}}
+
+\caption{\label{tbl-binomial}Distribución Binomial (\(n=5, \pi=0.4\))}
+
+\tabularnewline
+
+\toprule\noalign{}
+\(x\) & \(f_X(x)\) & \(F_X(x)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0.0778 & 0.0778 \\
+1 & 0.2592 & 0.3370 \\
+2 & 0.3456 & 0.6826 \\
+3 & 0.2304 & 0.9130 \\
+4 & 0.0768 & 0.9898 \\
+5 & 0.0102 & 1.0000 \\
+
+\end{longtable}
+
+Los cálculos se muestran en la tabla \ref{tbl-binomial}.
+\end{frame}
+
+\section{7. Tabla de Contenido e
+Índices}\label{tabla-de-contenido-e-uxedndices}
+
+\begin{frame}[fragile]{Tabla de Contenido (\texttt{toc})}
+\phantomsection\label{tabla-de-contenido-toc}
+Para generar automáticamente el índice general de secciones y
+subsecciones del documento, agregamos la opción \texttt{toc:\ true} en
+el encabezado YAML:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{{-}{-}{-}}
+\FunctionTok{title}\KeywordTok{:}\AttributeTok{ }\StringTok{"Variables discretas y gráficos con R"}
+\FunctionTok{author}\KeywordTok{:}\AttributeTok{ }\StringTok{"Mario Morales"}
+\FunctionTok{lang}\KeywordTok{:}\AttributeTok{ es}
+\FunctionTok{format}\KeywordTok{:}\AttributeTok{ }
+\AttributeTok{  }\FunctionTok{pdf}\KeywordTok{:}
+\AttributeTok{    }\FunctionTok{pdf{-}engine}\KeywordTok{:}\AttributeTok{ xelatex}
+\AttributeTok{    }\FunctionTok{toc}\KeywordTok{:}\AttributeTok{ }\CharTok{true}
+\AttributeTok{    }\FunctionTok{toc{-}depth}\KeywordTok{:}\AttributeTok{ }\DecValTok{3}
+\AttributeTok{    }\FunctionTok{toc{-}title}\KeywordTok{:}\AttributeTok{ }\StringTok{"Contenido"}
+\FunctionTok{number{-}sections}\KeywordTok{:}\AttributeTok{ }\CharTok{true}
+\PreprocessorTok{{-}{-}{-}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{toc:\ true}: Activa la creación automática de la tabla de
+  contenido al inicio del documento.
+\item
+  \texttt{toc-depth:\ 3}: Define hasta qué nivel de encabezado incluir
+  (\texttt{1} = \texttt{\#}, \texttt{2} = \texttt{\#\#}, \texttt{3} =
+  \texttt{\#\#\#}).
+\item
+  \texttt{toc-title:\ "Contenido"}: Permite personalizar el título del
+  índice (por defecto con \texttt{lang:\ es} muestra \emph{``Tabla de
+  contenidos''}).
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Índice de Figuras (\texttt{lof})}
+\phantomsection\label{uxedndice-de-figuras-lof}
+Si el documento contiene gráficos generados con R o imágenes externas
+etiquetadas con \texttt{\#fig-} y su respectivo pie de figura
+(\texttt{fig-cap}), podemos incluir el listado automático de figuras con
+\texttt{lof:\ true} (\emph{List of Figures}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{{-}{-}{-}}
+\FunctionTok{title}\KeywordTok{:}\AttributeTok{ }\StringTok{"Variables discretas y gráficos con R"}
+\FunctionTok{author}\KeywordTok{:}\AttributeTok{ }\StringTok{"Mario Morales"}
+\FunctionTok{lang}\KeywordTok{:}\AttributeTok{ es}
+\FunctionTok{format}\KeywordTok{:}\AttributeTok{ }
+\AttributeTok{  }\FunctionTok{pdf}\KeywordTok{:}
+\AttributeTok{    }\FunctionTok{pdf{-}engine}\KeywordTok{:}\AttributeTok{ xelatex}
+\AttributeTok{    }\FunctionTok{toc}\KeywordTok{:}\AttributeTok{ }\CharTok{true}
+\AttributeTok{    }\FunctionTok{lof}\KeywordTok{:}\AttributeTok{ }\CharTok{true}
+\FunctionTok{number{-}sections}\KeywordTok{:}\AttributeTok{ }\CharTok{true}
+\PreprocessorTok{{-}{-}{-}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{lof:\ true}: Inserta el \textbf{Índice de figuras} con la
+  numeración y página exacta de cada gráfico.
+\item
+  \textbf{Requisito:} Solo se listan en el índice aquellas figuras que
+  tengan tanto etiqueta (\texttt{\#fig-...} o
+  \texttt{\#\textbar{}\ label:\ fig-...}) como título
+  (\texttt{\#\textbar{}\ fig-cap:\ "..."}).
+\item
+  Con \texttt{lang:\ es}, el título se traduce automáticamente como
+  \emph{``Listado de figuras''} (en PDF/LaTeX).
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Índice de Tablas (\texttt{lot})}
+\phantomsection\label{uxedndice-de-tablas-lot}
+De manera análoga, para generar automáticamente la lista de todas las
+tablas manuales o creadas con \texttt{knitr::kable()} que estén
+numeradas en el documento, activamos \texttt{lot:\ true} (\emph{List of
+Tables}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{{-}{-}{-}}
+\FunctionTok{title}\KeywordTok{:}\AttributeTok{ }\StringTok{"Variables discretas y gráficos con R"}
+\FunctionTok{author}\KeywordTok{:}\AttributeTok{ }\StringTok{"Mario Morales"}
+\FunctionTok{lang}\KeywordTok{:}\AttributeTok{ es}
+\FunctionTok{format}\KeywordTok{:}\AttributeTok{ }
+\AttributeTok{  }\FunctionTok{pdf}\KeywordTok{:}
+\AttributeTok{    }\FunctionTok{pdf{-}engine}\KeywordTok{:}\AttributeTok{ xelatex}
+\AttributeTok{    }\FunctionTok{toc}\KeywordTok{:}\AttributeTok{ }\CharTok{true}
+\AttributeTok{    }\FunctionTok{lof}\KeywordTok{:}\AttributeTok{ }\CharTok{true}
+\AttributeTok{    }\FunctionTok{lot}\KeywordTok{:}\AttributeTok{ }\CharTok{true}
+\FunctionTok{number{-}sections}\KeywordTok{:}\AttributeTok{ }\CharTok{true}
+\PreprocessorTok{{-}{-}{-}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{lot:\ true}: Inserta el \textbf{Índice de tablas} justo
+  después de la tabla de contenido (o del índice de figuras).
+\item
+  \textbf{Requisito:} La tabla debe contar con su etiqueta
+  \texttt{\#tbl-...} y su leyenda (\texttt{:\ Título\ \{\#tbl-...\}} en
+  tablas manuales o \texttt{\#\textbar{}\ tbl-cap:\ "..."} en bloques de
+  código).
+\item
+  En documentos PDF compilados en español (\texttt{lang:\ es}), se
+  titula automáticamente \emph{``Listado de tablas''}.
+\end{itemize}
+\end{frame}
+
+\section{8. Bibliografía y Citaciones con
+BibTeX}\label{bibliografuxeda-y-citaciones-con-bibtex}
+
+\begin{frame}[fragile]{Configuración del archivo \texttt{.bib} en el
+YAML}
+\phantomsection\label{configuraciuxf3n-del-archivo-.bib-en-el-yaml}
+Para gestionar referencias bibliográficas en Quarto, almacenamos las
+fuentes en un archivo de texto plano con extensión \texttt{.bib} (por
+ejemplo, \texttt{Bibliografia.bib}) en la misma carpeta del documento
+\texttt{.qmd} y lo enlazamos en el encabezado YAML:
+\end{frame}
+
+\begin{frame}[fragile]{Estructura del \texttt{Bibliografia.bib}}
+\phantomsection\label{estructura-del-bibliografia.bib}
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{@book}\NormalTok{\{}\OtherTok{Montgomery}\NormalTok{,}
+  \DataTypeTok{author}\NormalTok{ = "}\StringTok{Motgomery, Douglas C. and Runger, George C.}\NormalTok{",}
+  \DataTypeTok{publisher}\NormalTok{ = "}\StringTok{Mac Graw Hill}\NormalTok{",}
+  \DataTypeTok{title}\NormalTok{ = "}\StringTok{\{Probabilidad y estadística aplicadas a la ingeniería\}}\NormalTok{",}
+  \DataTypeTok{year}\NormalTok{ = "}\StringTok{2009}\NormalTok{"}
+\NormalTok{\}}
+
+\VariableTok{@book}\NormalTok{\{}\OtherTok{Canavos}\NormalTok{,}
+  \DataTypeTok{author}\NormalTok{ = "}\StringTok{Canavos, George C.}\NormalTok{",}
+  \DataTypeTok{publisher}\NormalTok{ = "}\StringTok{Mac Graw Hill}\NormalTok{",}
+  \DataTypeTok{title}\NormalTok{ = "}\StringTok{\{Probabilidad y estadística\}}\NormalTok{",}
+  \DataTypeTok{year}\NormalTok{ = "}\StringTok{1998}\NormalTok{"}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  Cada entrada tiene una \textbf{llave única de citación} después de
+  \texttt{@book\{} (en este caso, \texttt{Montgomery} y
+  \texttt{Canavos}).
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{En el encabezado YAML}
+\phantomsection\label{en-el-encabezado-yaml}
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{{-}{-}{-}}
+\FunctionTok{title}\KeywordTok{:}\AttributeTok{ }\StringTok{"Variables discretas"}
+\FunctionTok{author}\KeywordTok{:}\AttributeTok{ }\StringTok{"Mario Morales"}
+\FunctionTok{lang}\KeywordTok{:}\AttributeTok{ es}
+\FunctionTok{bibliography}\KeywordTok{:}\AttributeTok{ Bibliografia.bib}
+\FunctionTok{format}\KeywordTok{:}\AttributeTok{ }
+\AttributeTok{  }\FunctionTok{pdf}\KeywordTok{:}
+\AttributeTok{    }\FunctionTok{pdf{-}engine}\KeywordTok{:}\AttributeTok{ xelatex}
+\PreprocessorTok{{-}{-}{-}}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Formas de citar en el texto}
+\phantomsection\label{formas-de-citar-en-el-texto}
+En Quarto se cita utilizando el símbolo \texttt{@} seguido de la llave
+registrada en el archivo \texttt{Bibliografia.bib}:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Estilo de citación
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sintaxis en \texttt{.qmd}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado compilado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\textbf{Entre paréntesis} & \texttt{{[}@Canavos{]}} & {[}@Canavos{]} \\
+\textbf{Con página o capítulo} & \texttt{{[}@Montgomery,\ p.\ 115{]}} &
+{[}@Montgomery, p. 115{]} \\
+\textbf{Citación múltiple} & \texttt{{[}@Canavos;\ @Montgomery{]}} &
+{[}@Canavos; @Montgomery{]} \\
+\textbf{En el texto (narrativa)} &
+\texttt{Según\ @Canavos,\ la\ función...} & Según @Canavos, la
+función\ldots{} \\
+\textbf{Narrativa con página} &
+\texttt{@Montgomery\ {[}cap.\ 3{]}\ afirman...} & @Montgomery {[}cap.
+3{]} afirman\ldots{} \\
+\textbf{Solo el año} & \texttt{{[}-@Canavos{]}} & {[}-@Canavos{]} \\
+\bottomrule\noalign{}
+\end{longtable}
+\end{frame}
+
+\begin{frame}{Ubicación de la Bibliografía en el Documento Final}
+\phantomsection\label{ubicaciuxf3n-de-la-bibliografuxeda-en-el-documento-final}
+Quarto genera e inserta automáticamente el listado de referencias
+citadas al final del documento. Podemos controlar su título y posición
+exacta de dos maneras:
+\end{frame}
+
+\begin{frame}[fragile]{Automática (Al final del documento)}
+\phantomsection\label{automuxe1tica-al-final-del-documento}
+Basta con agregar un encabezado de primer nivel al final del archivo
+\texttt{.qmd}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\# Referencias}
+\end{Highlighting}
+\end{Shaded}
+
+Quarto colocará automáticamente debajo de este título todas las obras
+que hayan sido citadas con \texttt{@} en el texto.
+\end{frame}
+
+\begin{frame}[fragile]{En una ubicación personalizada}
+\phantomsection\label{en-una-ubicaciuxf3n-personalizada}
+Si deseamos ubicar la bibliografía antes de los anexos o apéndices,
+insertamos el bloque especial \texttt{\#refs}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\# Bibliografía}
+
+\NormalTok{::: \{\#refs\}}
+\NormalTok{:::}
+
+\FunctionTok{\# Anexo A: Código fuente}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Salto de página}
+\phantomsection\label{salto-de-puxe1gina}
+Si desea que la bibliografía salga en uná página distinta puede dar un
+salto de página con
+
+\begin{Shaded}
+\begin{Highlighting}[]
+
+ 
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Lista de referencias generada en esta presentación}
+\phantomsection\label{lista-de-referencias-generada-en-esta-presentaciuxf3n}
+\phantomsection\label{refs}
+\end{frame}
+
+\section{Referencias}\label{referencias}
+
+
+
+
+\end{document}

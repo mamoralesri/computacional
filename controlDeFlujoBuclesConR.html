@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<script src="controlDeFlujoBuclesConR_files/libs/clipboard/clipboard.min.js"></script>
+<script src="controlDeFlujoBuclesConR_files/libs/quarto-html/tabby.min.js"></script>
+<script src="controlDeFlujoBuclesConR_files/libs/quarto-html/popper.min.js"></script>
+<script src="controlDeFlujoBuclesConR_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="controlDeFlujoBuclesConR_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="controlDeFlujoBuclesConR_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="controlDeFlujoBuclesConR_files/libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.31">
+
+  <meta name="author" content="Mario Morales">
+  <meta name="dcterms.date" content="2026-12-11">
+  <title>Control de Flujo y Bucles en R</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="controlDeFlujoBuclesConR_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="controlDeFlujoBuclesConR_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="controlDeFlujoBuclesConR_files/libs/revealjs/dist/theme/quarto-a2a2103dce8e4879b22b89566a620441.css">
+  <link rel="stylesheet" href="estilos2.css">
+  <link href="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+<div class="logo-container">
+  <img src="EscudoU.png" class="logo-unicor" alt="Logo Universidad">
+</div> 
+
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Control de Flujo y Bucles en R</h1>
+  <p class="subtitle">Ejecución condicional, vectorización, estructuras iterativas y simulación</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+<a href="https://mariomorales.xyz/">Mario Morales</a> <a href="https://orcid.org/0000-0001-8814-0179" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a>
+</div>
+<div class="quarto-title-author-email">
+<a href="mailto:mamorales@correo.unicordoba.edu.co">mamorales@correo.unicordoba.edu.co</a>
+</div>
+        <p class="quarto-title-affiliation">
+            Universidad de Córdoba, Montería
+          </p>
+    </div>
+</div>
+
+  <p class="date">12/11/2026</p>
+</section><section id="TOC">
+<nav role="doc-toc"> 
+<h2 id="toc-title">Tabla de contenidos</h2>
+<ul>
+<li><a href="#/control-de-flujo-condicional-if-else-switch" id="/toc-control-de-flujo-condicional-if-else-switch">1. Control de Flujo Condicional (<code>if</code>, <code>else</code>, <code>switch</code>)</a></li>
+<li><a href="#/ejecución-condicional-vectorizada-ifelse" id="/toc-ejecución-condicional-vectorizada-ifelse">2. Ejecución Condicional Vectorizada (<code>ifelse</code>)</a></li>
+<li><a href="#/estructuras-repetitivas-bucles-repeat-while-y-for" id="/toc-estructuras-repetitivas-bucles-repeat-while-y-for">3. Estructuras Repetitivas: Bucles <code>repeat</code>, <code>while</code> y <code>for</code></a></li>
+<li><a href="#/aplicaciones-en-estadística-computacional" id="/toc-aplicaciones-en-estadística-computacional">4. Aplicaciones en Estadística Computacional</a></li>
+<li><a href="#/ejercicios-propuestos" id="/toc-ejercicios-propuestos">5. Ejercicios Propuestos</a></li>
+</ul>
+</nav>
+</section>
+<section id="panorama-general-y-objetivos" class="slide level2 scrollable">
+<h2>Panorama General y Objetivos</h2>
+<p>En <strong>R</strong>, al igual que en otros lenguajes de programación científica, frecuentemente necesitamos alterar el orden secuencial de un algoritmo para:</p>
+<ol type="1">
+<li><strong>Bifurcar el flujo de ejecución:</strong> Ejecutar instrucciones sujetas al cumplimiento de condiciones lógicas (<code>if</code>, <code>else if</code>, <code>else</code> y <code>switch</code>).</li>
+<li><strong>Evaluar condiciones de forma vectorizada:</strong> Transformar vectores completos mediante <code>ifelse()</code>.</li>
+<li><strong>Repetir bloques de código (Bucles):</strong> Implementar ciclos indefinidos (<code>repeat</code>, <code>while</code>) o definidos (<code>for</code>) y controlarlos con <code>break</code> y <code>next</code>.</li>
+<li><strong>Aplicar en Estadística Computacional:</strong> Simular variables aleatorias discretas, verificar el Teorema Central del Límite, evaluar cartas de control (<span class="math inline">\(ARL\)</span>) e implementar remuestreo <em>Bootstrap</em>.</li>
+</ol>
+</section>
+<section>
+<section id="control-de-flujo-condicional-if-else-switch" class="title-slide slide level1 center">
+<h1>1. Control de Flujo Condicional (<code>if</code>, <code>else</code>, <code>switch</code>)</h1>
+
+</section>
+<section id="la-sentencia-condicional-if" class="slide level2">
+<h2>La sentencia condicional <code>if</code></h2>
+<p>La forma más elemental de controlar el flujo de un programa es la instrucción <code>if</code>. Evalúa una <strong>condición lógica de longitud 1</strong> y ejecuta el bloque asociado únicamente si el resultado es <code>TRUE</code>:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a><span class="co"># Sintaxis para una sola instrucción</span></span>
+<span id="cb1-2"><a href=""></a><span class="cf">if</span> (condicion) instruccion</span>
+<span id="cb1-3"><a href=""></a></span>
+<span id="cb1-4"><a href=""></a><span class="co"># Sintaxis recomendada para una o varias instrucciones</span></span>
+<span id="cb1-5"><a href=""></a><span class="cf">if</span> (condicion) {</span>
+<span id="cb1-6"><a href=""></a>  instruccion_1</span>
+<span id="cb1-7"><a href=""></a>  instruccion_2</span>
+<span id="cb1-8"><a href=""></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>Si <code>condicion</code> se evalúa como <code>FALSE</code>, el código dentro de las llaves simplemente se omite.</li>
+</ul>
+</section>
+<section id="ejemplo-verificación-de-una-matriz-cuadrada" class="slide level2">
+<h2>Ejemplo: Verificación de una Matriz Cuadrada</h2>
+<p>Dada una matriz <span class="math inline">\(\mathbf{A}\)</span>, verificamos si el número de filas coincide con el de columnas (<code>nrow(A) == ncol(A)</code>) antes de calcular su traza <span class="math inline">\(\text{tr}(\mathbf{A}) = \sum_{i=1}^n a_{ii}\)</span>:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="dv">2</span>,  <span class="dv">3</span>,</span>
+<span id="cb2-2"><a href=""></a>              <span class="dv">4</span>, <span class="sc">-</span><span class="dv">5</span>, <span class="sc">-</span><span class="dv">6</span>,</span>
+<span id="cb2-3"><a href=""></a>              <span class="dv">7</span>,  <span class="dv">8</span>,  <span class="dv">9</span>), <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-4"><a href=""></a></span>
+<span id="cb2-5"><a href=""></a><span class="cf">if</span> (<span class="fu">nrow</span>(A) <span class="sc">==</span> <span class="fu">ncol</span>(A)) {</span>
+<span id="cb2-6"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"La matriz A es cuadrada. Su traza es:"</span>, <span class="fu">sum</span>(<span class="fu">diag</span>(A)), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb2-7"><a href=""></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>La matriz A es cuadrada. Su traza es: 5 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href=""></a>B <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-2"><a href=""></a><span class="cf">if</span> (<span class="fu">nrow</span>(B) <span class="sc">==</span> <span class="fu">ncol</span>(B)) {</span>
+<span id="cb4-3"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"La traza de B es:"</span>, <span class="fu">sum</span>(<span class="fu">diag</span>(B)), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>) <span class="co"># No imprime nada porque es FALSE</span></span>
+<span id="cb4-4"><a href=""></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="reglas-críticas-sobre-la-condición-dentro-de-if" class="slide level2 scrollable">
+<h2>Reglas Críticas sobre la Condición dentro de <code>if()</code></h2>
+<ol type="1">
+<li><strong>Prohibición de valores faltantes (<code>NA</code>):</strong> Pasar <code>NA</code> a un <code>if()</code> detiene la ejecución con un error. Siempre debe verificarse con <code>is.na()</code>:</li>
+</ol>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href=""></a>valor <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb5-2"><a href=""></a><span class="cf">if</span> (valor) <span class="fu">cat</span>(<span class="st">"Esto produce error</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-error">
+<pre><code>Error in if (valor) cat("Esto produce error\n"): missing value where TRUE/FALSE needed</code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href=""></a><span class="cf">if</span> (<span class="fu">is.na</span>(valor)) <span class="fu">cat</span>(<span class="st">"Verificación correcta: el dato es faltante (NA)</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Verificación correcta: el dato es faltante (NA)</code></pre>
+</div>
+</div>
+</section>
+<section id="reglas-críticas-sobre-la-condición-dentro-de-if-1" class="slide level2 scrollable">
+<h2>Reglas Críticas sobre la Condición dentro de <code>if()</code></h2>
+<ol start="2" type="1">
+<li><strong>La condición debe tener longitud exactamente igual a 1:</strong></li>
+</ol>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cambio desde R <span class="math inline">\(\ge\)</span> 4.2.0</strong></p>
+</div>
+<div class="callout-content">
+<p>En versiones antiguas de R, pasar un vector de longitud <span class="math inline">\(&gt; 1\)</span> como <code>if (c(TRUE, FALSE))</code> arrojaba una advertencia (<em>Warning</em>) y usaba solo el primer elemento. <strong>En el R actual arroja un Error fatal.</strong> Para combinar condiciones escalares en un <code>if</code>, use <code>&amp;&amp;</code> (AND) y <code>||</code> (OR).</p>
+</div>
+</div>
+</div>
+</section>
+<section id="bifurcación-completa-if---else" class="slide level2">
+<h2>Bifurcación completa: <code>if - else</code></h2>
+<p>Cuando necesitamos ejecutar un bloque de código si la condición es <code>TRUE</code> y un bloque alternativo si es <code>FALSE</code>, añadimos la cláusula <code>else</code>:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb9-2"><a href=""></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">1</span>, <span class="dv">6</span>)</span>
+<span id="cb9-3"><a href=""></a></span>
+<span id="cb9-4"><a href=""></a><span class="cf">if</span> (<span class="fu">length</span>(x) <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb9-5"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"El vector tiene un número PAR de elementos ("</span>, <span class="fu">length</span>(x), <span class="st">")</span><span class="sc">\n</span><span class="st">"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb9-6"><a href=""></a>} <span class="cf">else</span> {</span>
+<span id="cb9-7"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"El vector tiene un número IMPAR de elementos</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb9-8"><a href=""></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>El vector tiene un número PAR de elementos (8)</code></pre>
+</div>
+</div>
+<p><em>(Nota de sintaxis: En scripts de R, la palabra <code>else</code> debe ubicarse en la misma línea donde cierra la llave <code>}</code> del <code>if</code> para que el intérprete no dé por terminada la sentencia).</em></p>
+</section>
+<section id="asignación-condicional-en-línea-particularidad-de-r" class="slide level2">
+<h2>Asignación Condicional en Línea (Particularidad de R)</h2>
+<p>En <strong>R</strong>, <code>if ... else</code> es en realidad una función que devuelve un valor. Esto permite asignar el resultado de toda la estructura directamente a una variable:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">10</span>)</span>
+<span id="cb11-2"><a href=""></a>moneda <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"C"</span>, <span class="st">"S"</span>), <span class="at">size =</span> <span class="dv">1</span>)</span>
+<span id="cb11-3"><a href=""></a></span>
+<span id="cb11-4"><a href=""></a><span class="co"># Forma clásica en otros lenguajes:</span></span>
+<span id="cb11-5"><a href=""></a><span class="cf">if</span> (moneda <span class="sc">==</span> <span class="st">"S"</span>) {</span>
+<span id="cb11-6"><a href=""></a>  val_clasico <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb11-7"><a href=""></a>} <span class="cf">else</span> {</span>
+<span id="cb11-8"><a href=""></a>  val_clasico <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb11-9"><a href=""></a>}</span>
+<span id="cb11-10"><a href=""></a></span>
+<span id="cb11-11"><a href=""></a><span class="co"># Forma compacta e idiomática en R:</span></span>
+<span id="cb11-12"><a href=""></a>val_compacto <span class="ot">&lt;-</span> <span class="cf">if</span> (moneda <span class="sc">==</span> <span class="st">"S"</span>) <span class="dv">1</span> <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb11-13"><a href=""></a><span class="fu">cat</span>(<span class="st">"Resultado:"</span>, moneda, <span class="st">"| Valor asignado:"</span>, val_compacto, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Resultado: C | Valor asignado: 0 </code></pre>
+</div>
+</div>
+</section>
+<section id="condiciones-múltiples-encadenadas-else-if" class="slide level2">
+<h2>Condiciones Múltiples Encadenadas: <code>else if</code></h2>
+<p>Para evaluar más de dos escenarios mutuamente excluyentes, encadenamos sentencias <code>else if</code>. Es fundamental <strong>evaluar primero los casos especiales</strong> (<code>NaN</code>, <code>Inf</code>):</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb13-2"><a href=""></a>r <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.4</span>, <span class="fl">0.0</span>)</span>
+<span id="cb13-3"><a href=""></a>x <span class="ot">&lt;-</span> r[<span class="dv">1</span>] <span class="sc">/</span> r[<span class="dv">2</span>]</span>
+<span id="cb13-4"><a href=""></a></span>
+<span id="cb13-5"><a href=""></a><span class="cf">if</span> (<span class="fu">is.nan</span>(x)) {</span>
+<span id="cb13-6"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"x es una indeterminación (NaN)</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb13-7"><a href=""></a>} <span class="cf">else</span> <span class="cf">if</span> (<span class="fu">is.infinite</span>(x)) {</span>
+<span id="cb13-8"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"x es infinito ("</span>, x, <span class="st">")</span><span class="sc">\n</span><span class="st">"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb13-9"><a href=""></a>} <span class="cf">else</span> <span class="cf">if</span> (x <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb13-10"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"x es estrictamente positivo</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb13-11"><a href=""></a>} <span class="cf">else</span> <span class="cf">if</span> (x <span class="sc">&lt;</span> <span class="dv">0</span>) {</span>
+<span id="cb13-12"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"x es estrictamente negativo</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb13-13"><a href=""></a>} <span class="cf">else</span> {</span>
+<span id="cb13-14"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"x es exactamente cero</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb13-15"><a href=""></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>x es infinito (Inf)</code></pre>
+</div>
+</div>
+</section>
+<section id="validación-de-argumentos-stop-y-warning" class="slide level2">
+<h2>Validación de Argumentos: <code>stop()</code> y <code>warning()</code></h2>
+<p>Dentro de nuestras funciones estadísticas usamos <code>if</code> junto con <code>stop()</code> (para abortar ante entradas inválidas) o <code>warning()</code> (para advertir sin detener el cálculo):</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href=""></a>traza <span class="ot">&lt;-</span> <span class="cf">function</span>(X) {</span>
+<span id="cb15-2"><a href=""></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.matrix</span>(X)) <span class="fu">stop</span>(<span class="st">"El objeto entregado no es una matriz."</span>)</span>
+<span id="cb15-3"><a href=""></a>  <span class="cf">if</span> (<span class="fu">nrow</span>(X) <span class="sc">!=</span> <span class="fu">ncol</span>(X)) {</span>
+<span id="cb15-4"><a href=""></a>    <span class="fu">warning</span>(<span class="st">"La matriz no es cuadrada; se sumó la diagonal principal."</span>)</span>
+<span id="cb15-5"><a href=""></a>  }</span>
+<span id="cb15-6"><a href=""></a>  <span class="fu">return</span>(<span class="fu">sum</span>(<span class="fu">diag</span>(X)))</span>
+<span id="cb15-7"><a href=""></a>}</span>
+<span id="cb15-8"><a href=""></a></span>
+<span id="cb15-9"><a href=""></a>M_rect <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">ncol =</span> <span class="dv">2</span>)</span>
+<span id="cb15-10"><a href=""></a><span class="fu">traza</span>(M_rect)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6</code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href=""></a><span class="fu">traza</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)) <span class="co"># Provoca el error controlado por stop()</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-error">
+<pre><code>Error in traza(c(1, 2, 3)): El objeto entregado no es una matriz.</code></pre>
+</div>
+</div>
+</section>
+<section id="caso-de-estudio-media-aritmética-para-datos-agrupados" class="slide level2">
+<h2>Caso de Estudio: Media Aritmética para Datos Agrupados</h2>
+<p>Programamos una función que recibe un objeto de clase <code>"histogram"</code> (generado por <code>hist()</code>) o un vector numérico, y calcula la media aproximada por marcas de clase: <span class="math display">\[\bar{X}_a = \frac{\sum_{i=1}^k M_i \cdot f_i}{n}\]</span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href=""></a>media_agrupados <span class="ot">&lt;-</span> <span class="cf">function</span>(h) {</span>
+<span id="cb19-2"><a href=""></a>  <span class="cf">if</span> (<span class="fu">is.numeric</span>(h)) h <span class="ot">&lt;-</span> <span class="fu">hist</span>(h, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb19-3"><a href=""></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">inherits</span>(h, <span class="st">"histogram"</span>)) {</span>
+<span id="cb19-4"><a href=""></a>    <span class="fu">stop</span>(<span class="st">"Se requiere un objeto de clase 'histogram' o un vector numérico."</span>)</span>
+<span id="cb19-5"><a href=""></a>  }</span>
+<span id="cb19-6"><a href=""></a>  <span class="fu">sum</span>(h<span class="sc">$</span>mids <span class="sc">*</span> h<span class="sc">$</span>counts) <span class="sc">/</span> <span class="fu">sum</span>(h<span class="sc">$</span>counts)</span>
+<span id="cb19-7"><a href=""></a>}</span>
+<span id="cb19-8"><a href=""></a></span>
+<span id="cb19-9"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb19-10"><a href=""></a>muestra <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="at">mean =</span> <span class="dv">10</span>, <span class="at">sd =</span> <span class="dv">1</span>)</span>
+<span id="cb19-11"><a href=""></a><span class="fu">cat</span>(<span class="st">"Media muestral exacta:"</span>, <span class="fu">round</span>(<span class="fu">mean</span>(muestra), <span class="dv">4</span>), </span>
+<span id="cb19-12"><a href=""></a>    <span class="st">"| Media agrupada:"</span>, <span class="fu">round</span>(<span class="fu">media_agrupados</span>(muestra), <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Media muestral exacta: 9.902 | Media agrupada: 9.91 </code></pre>
+</div>
+</div>
+</section>
+<section id="selección-múltiple-con-switch" class="slide level2">
+<h2>Selección Múltiple con <code>switch()</code></h2>
+<p>Cuando una variable de control se compara contra múltiples nombres exactos (cadenas de texto) o posiciones enteras, <code>switch()</code> es más legible y limpio que anidar muchos <code>else if</code>:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href=""></a>calcular_parametro <span class="ot">&lt;-</span> <span class="cf">function</span>(tipo) {</span>
+<span id="cb21-2"><a href=""></a>  <span class="cf">switch</span>(</span>
+<span id="cb21-3"><a href=""></a>    tipo,</span>
+<span id="cb21-4"><a href=""></a>    <span class="at">alpha =</span> <span class="dv">1</span>,</span>
+<span id="cb21-5"><a href=""></a>    <span class="at">beta  =</span> <span class="fu">sqrt</span>(<span class="dv">4</span>),</span>
+<span id="cb21-6"><a href=""></a>    <span class="at">gamma =</span> {</span>
+<span id="cb21-7"><a href=""></a>      a <span class="ot">&lt;-</span> <span class="fu">sin</span>(pi <span class="sc">/</span> <span class="dv">3</span>)</span>
+<span id="cb21-8"><a href=""></a>      <span class="dv">4</span> <span class="sc">*</span> a<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb21-9"><a href=""></a>    },</span>
+<span id="cb21-10"><a href=""></a>    <span class="st">"Opción no reconocida"</span> <span class="co"># Valor por defecto (sin nombre) si ninguno coincide</span></span>
+<span id="cb21-11"><a href=""></a>  )</span>
+<span id="cb21-12"><a href=""></a>}</span>
+<span id="cb21-13"><a href=""></a></span>
+<span id="cb21-14"><a href=""></a><span class="fu">c</span>(<span class="at">alpha =</span> <span class="fu">calcular_parametro</span>(<span class="st">"alpha"</span>), </span>
+<span id="cb21-15"><a href=""></a>  <span class="at">gamma =</span> <span class="fu">calcular_parametro</span>(<span class="st">"gamma"</span>), </span>
+<span id="cb21-16"><a href=""></a>  <span class="at">otro  =</span> <span class="fu">calcular_parametro</span>(<span class="st">"delta"</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>                 alpha                  gamma                   otro 
+                   "1"                    "3" "Opción no reconocida" </code></pre>
+</div>
+</div>
+</section>
+<section id="aplicación-simulador-de-distribuciones-con-switch" class="slide level2">
+<h2>Aplicación: Simulador de Distribuciones con <code>switch()</code></h2>
+<p>Comparamos la elegancia de <code>switch()</code> para generar <span class="math inline">\(n\)</span> números aleatorios según la familia de distribución solicitada (<code>"Norm"</code>, <code>"Unif"</code> o <code>"Expon"</code>):</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href=""></a>datos_aleatorios <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n =</span> <span class="dv">10</span>, <span class="at">distrib =</span> <span class="st">"Norm"</span>) {</span>
+<span id="cb23-2"><a href=""></a>  <span class="cf">switch</span>(</span>
+<span id="cb23-3"><a href=""></a>    distrib,</span>
+<span id="cb23-4"><a href=""></a>    <span class="at">Norm  =</span> <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>),</span>
+<span id="cb23-5"><a href=""></a>    <span class="at">Unif  =</span> <span class="fu">runif</span>(n, <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">1</span>),</span>
+<span id="cb23-6"><a href=""></a>    <span class="at">Expon =</span> <span class="fu">rexp</span>(n, <span class="at">rate =</span> <span class="dv">1</span>),</span>
+<span id="cb23-7"><a href=""></a>    <span class="fu">stop</span>(<span class="st">"La distribución debe pertenecer a: c('Norm', 'Unif', 'Expon')"</span>)</span>
+<span id="cb23-8"><a href=""></a>  )</span>
+<span id="cb23-9"><a href=""></a>}</span>
+<span id="cb23-10"><a href=""></a></span>
+<span id="cb23-11"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb23-12"><a href=""></a><span class="fu">round</span>(<span class="fu">datos_aleatorios</span>(<span class="dv">5</span>, <span class="at">distrib =</span> <span class="st">"Expon"</span>), <span class="dv">4</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.0483 1.6220 1.7131 0.8122 0.5456</code></pre>
+</div>
+</div>
+</section></section>
+<section>
+<section id="ejecución-condicional-vectorizada-ifelse" class="title-slide slide level1 center">
+<h1>2. Ejecución Condicional Vectorizada (<code>ifelse</code>)</h1>
+
+</section>
+<section id="la-función-vectorizada-ifelse" class="slide level2">
+<h2>La función vectorizada <code>ifelse()</code></h2>
+<p>Dado que las operaciones en <strong>R</strong> son vectorizadas, disponemos de <code>ifelse(test, yes, no)</code> para evaluar un <strong>vector completo de condiciones</strong> elemento a elemento:</p>
+<ul>
+<li><code>test</code>: Vector lógico (o de <code>1</code> y <code>0</code>).</li>
+<li><code>yes</code>: Valores devueltos en las posiciones donde <code>test</code> es <code>TRUE</code>.</li>
+<li><code>no</code>: Valores devueltos en las posiciones donde <code>test</code> es <code>FALSE</code>.</li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">15</span>)</span>
+<span id="cb25-2"><a href=""></a>lanzamientos <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="at">n =</span> <span class="dv">8</span>, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> <span class="fl">0.5</span>)</span>
+<span id="cb25-3"><a href=""></a>etiquetas <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(lanzamientos <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Sello"</span>, <span class="st">"Cara"</span>)</span>
+<span id="cb25-4"><a href=""></a></span>
+<span id="cb25-5"><a href=""></a>nums <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="cn">NA</span>)</span>
+<span id="cb25-6"><a href=""></a>paridad <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(nums <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"Par"</span>, <span class="st">"Impar"</span>) <span class="co"># Los NA se preservan como NA</span></span>
+<span id="cb25-7"><a href=""></a><span class="fu">rbind</span>(<span class="at">Numeros =</span> nums, <span class="at">Paridad =</span> paridad)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>        [,1]    [,2]  [,3]    [,4]  [,5]    [,6]  [,7]
+Numeros "3"     "4"   "1"     "6"   "7"     "8"   NA  
+Paridad "Impar" "Par" "Impar" "Par" "Impar" "Par" NA  </code></pre>
+</div>
+</div>
+</section>
+<section id="aplicación-estadística-evaluación-de-una-fda-por-tramos" class="slide level2">
+<h2>Aplicación Estadística: Evaluación de una FDA por Tramos</h2>
+<p>El número de errores <span class="math inline">\(X\)</span> en un byte tiene la siguiente Función de Distribución Acumulada (<span class="math inline">\(F_X(x) = P(X \le x)\)</span>): <span class="math display">\[F_X(x) = \begin{cases} 0, &amp; x &lt; 1 \\ 0.7, &amp; 1 \le x &lt; 4 \\ 0.9, &amp; 4 \le x &lt; 7 \\ 1, &amp; x \ge 7 \end{cases}\]</span></p>
+<p>Si usamos <code>if / else if</code>, la función solo sirve para un escalar. Con <strong><code>ifelse()</code> anidado</strong> obtenemos una función totalmente vectorizada (nota: usamos <code>&amp;</code> simple y no <code>&amp;&amp;</code>):</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href=""></a>F_dist <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb27-2"><a href=""></a>  <span class="fu">ifelse</span>(x <span class="sc">&lt;</span> <span class="dv">1</span>, <span class="dv">0</span>,</span>
+<span id="cb27-3"><a href=""></a>    <span class="fu">ifelse</span>(x <span class="sc">&lt;</span> <span class="dv">4</span>, <span class="fl">0.7</span>,</span>
+<span id="cb27-4"><a href=""></a>      <span class="fu">ifelse</span>(x <span class="sc">&lt;</span> <span class="dv">7</span>, <span class="fl">0.9</span>, <span class="dv">1</span>)</span>
+<span id="cb27-5"><a href=""></a>    )</span>
+<span id="cb27-6"><a href=""></a>  )</span>
+<span id="cb27-7"><a href=""></a>}</span>
+<span id="cb27-8"><a href=""></a></span>
+<span id="cb27-9"><a href=""></a>puntos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="fl">2.5</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">10</span>)</span>
+<span id="cb27-10"><a href=""></a><span class="fu">rbind</span>(<span class="at">x =</span> puntos, <span class="st">"F_X(x)"</span> <span class="ot">=</span> <span class="fu">F_dist</span>(puntos))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>       [,1] [,2] [,3] [,4] [,5] [,6] [,7]
+x       0.5  1.0  2.5  4.0  5.0    7   10
+F_X(x)  0.0  0.7  0.7  0.9  0.9    1    1</code></pre>
+</div>
+</div>
+</section></section>
+<section>
+<section id="estructuras-repetitivas-bucles-repeat-while-y-for" class="title-slide slide level1 center">
+<h1>3. Estructuras Repetitivas: Bucles <code>repeat</code>, <code>while</code> y <code>for</code></h1>
+
+</section>
+<section id="el-bucle-repeat-y-las-sentencias-break-next" class="slide level2">
+<h2>El Bucle <code>repeat</code> y las sentencias <code>break</code> / <code>next</code></h2>
+<ul>
+<li><strong><code>repeat</code></strong> ejecuta un bloque de código infinitamente hasta encontrar explícitamente la instrucción <strong><code>break</code></strong> (equivale al ciclo <em>do-while</em> de otros lenguajes: <strong>siempre se ejecuta al menos una vez</strong>).</li>
+<li><strong><code>next</code></strong> omite el resto de la iteración actual y salta inmediatamente a la siguiente.</li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">19</span>)</span>
+<span id="cb29-2"><a href=""></a>acciones <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Estudiar"</span>, <span class="st">"Ver TV"</span>, <span class="st">"Jugar"</span>, <span class="st">"Robar un banco"</span>, <span class="st">"Parar"</span>)</span>
+<span id="cb29-3"><a href=""></a></span>
+<span id="cb29-4"><a href=""></a><span class="cf">repeat</span> {</span>
+<span id="cb29-5"><a href=""></a>  act <span class="ot">&lt;-</span> <span class="fu">sample</span>(acciones, <span class="dv">1</span>)</span>
+<span id="cb29-6"><a href=""></a>  <span class="cf">if</span> (act <span class="sc">==</span> <span class="st">"Robar un banco"</span>) {</span>
+<span id="cb29-7"><a href=""></a>    <span class="fu">cat</span>(<span class="st">" -&gt; [Omitido con next]:"</span>, act, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb29-8"><a href=""></a>    <span class="cf">next</span></span>
+<span id="cb29-9"><a href=""></a>  }</span>
+<span id="cb29-10"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"Acción ejecutada:"</span>, act, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb29-11"><a href=""></a>  <span class="cf">if</span> (act <span class="sc">==</span> <span class="st">"Parar"</span>) <span class="cf">break</span></span>
+<span id="cb29-12"><a href=""></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Acción ejecutada: Parar </code></pre>
+</div>
+</div>
+</section>
+<section id="simulación-de-una-v.a.-geométrica-con-repeat" class="slide level2">
+<h2>Simulación de una V.A. Geométrica con <code>repeat</code></h2>
+<div id="exm-GeometricaRepeat" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 1</strong></span> Se inspeccionan latas de una línea de llenado donde la probabilidad de incumplir especificaciones es <span class="math inline">\(p = 0.20\)</span>. ¿Cuántas latas se inspeccionan hasta hallar la primera defectuosa?</p>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb31-2"><a href=""></a>p <span class="ot">&lt;-</span> <span class="fl">0.20</span></span>
+<span id="cb31-3"><a href=""></a>x <span class="ot">&lt;-</span> <span class="dv">0</span> <span class="co"># Contador de inspecciones</span></span>
+<span id="cb31-4"><a href=""></a></span>
+<span id="cb31-5"><a href=""></a><span class="cf">repeat</span> {</span>
+<span id="cb31-6"><a href=""></a>  resultado <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"Cumple"</span>, <span class="st">"NoCumple"</span>), <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="dv">1</span> <span class="sc">-</span> p, p))</span>
+<span id="cb31-7"><a href=""></a>  x <span class="ot">&lt;-</span> x <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb31-8"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"Inspección"</span>, x, <span class="st">":"</span>, resultado, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb31-9"><a href=""></a>  <span class="cf">if</span> (resultado <span class="sc">==</span> <span class="st">"NoCumple"</span>) <span class="cf">break</span></span>
+<span id="cb31-10"><a href=""></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Inspección 1 : NoCumple </code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href=""></a><span class="fu">cat</span>(<span class="st">"Total de latas examinadas (Geométrica):"</span>, x, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Total de latas examinadas (Geométrica): 1 </code></pre>
+</div>
+</div>
+</section>
+<section id="el-bucle-while" class="slide level2">
+<h2>El Bucle <code>while</code></h2>
+<p>A diferencia de <code>repeat</code>, el bucle <strong><code>while (condicion)</code></strong> evalúa la condición <strong>antes</strong> de entrar al cuerpo del ciclo. Si la condición es <code>FALSE</code> desde el inicio, el bloque <strong>nunca se ejecuta</strong>.</p>
+<ul>
+<li><strong>Regla práctica:</strong> Si el código debe ejecutarse mínimo una vez, use <code>repeat</code>; de lo contrario, use <code>while</code>.</li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb35-2"><a href=""></a>p <span class="ot">&lt;-</span> <span class="fl">0.20</span></span>
+<span id="cb35-3"><a href=""></a>x <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb35-4"><a href=""></a>resultado <span class="ot">&lt;-</span> <span class="st">"Cumple"</span></span>
+<span id="cb35-5"><a href=""></a></span>
+<span id="cb35-6"><a href=""></a><span class="cf">while</span> (resultado <span class="sc">==</span> <span class="st">"Cumple"</span>) {</span>
+<span id="cb35-7"><a href=""></a>  resultado <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"Cumple"</span>, <span class="st">"NoCumple"</span>), <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="dv">1</span> <span class="sc">-</span> p, p))</span>
+<span id="cb35-8"><a href=""></a>  x <span class="ot">&lt;-</span> x <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb35-9"><a href=""></a>}</span>
+<span id="cb35-10"><a href=""></a><span class="fu">cat</span>(<span class="st">"Ensayos realizados hasta el primer fallo (con while):"</span>, x, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Ensayos realizados hasta el primer fallo (con while): 1 </code></pre>
+</div>
+</div>
+</section>
+<section id="el-bucle-for" class="slide level2">
+<h2>El Bucle <code>for</code></h2>
+<p>El bucle <strong><code>for</code></strong> se emplea cuando conocemos de antemano sobre qué secuencia de elementos deseamos iterar. Recorre un vector o lista asignando a la variable <strong>iteradora</strong> un elemento en cada paso:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href=""></a><span class="co"># 1. Iterando sobre secuencias numéricas y caracteres</span></span>
+<span id="cb37-2"><a href=""></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) {</span>
+<span id="cb37-3"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"Mes"</span>, i, <span class="st">":"</span>, month.name[i], <span class="st">"| Cuadrado:"</span>, i<span class="sc">^</span><span class="dv">2</span>, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb37-4"><a href=""></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mes 1 : January | Cuadrado: 1 
+Mes 2 : February | Cuadrado: 4 
+Mes 3 : March | Cuadrado: 9 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href=""></a><span class="co"># 2. Uso de next para saltar negativos al calcular raíces cuadradas</span></span>
+<span id="cb39-2"><a href=""></a>valores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">9</span>, <span class="sc">-</span><span class="dv">4</span>, <span class="dv">16</span>)</span>
+<span id="cb39-3"><a href=""></a><span class="cf">for</span> (v <span class="cf">in</span> valores) {</span>
+<span id="cb39-4"><a href=""></a>  <span class="cf">if</span> (v <span class="sc">&lt;</span> <span class="dv">0</span>) <span class="cf">next</span></span>
+<span id="cb39-5"><a href=""></a>  <span class="fu">cat</span>(<span class="st">"Raíz de"</span>, v, <span class="st">"="</span>, <span class="fu">sqrt</span>(v), <span class="st">"  "</span>)</span>
+<span id="cb39-6"><a href=""></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Raíz de 4 = 2   Raíz de 9 = 3   Raíz de 16 = 4   </code></pre>
+</div>
+</div>
+</section>
+<section id="buenas-prácticas-en-r-vectorización-y-pre-asignación" class="slide level2 scrollable">
+<h2>Buenas Prácticas en R: Vectorización y Pre-asignación</h2>
+<p>Los bucles <code>for</code> en R tienen fama de lentos cuando se usan incorrectamente:</p>
+<ol type="1">
+<li><strong>Prefiera siempre operaciones vectorizadas:</strong>
+<ul>
+<li>Para filtrar números pares: <code>x[x %% 2 == 0]</code> es órdenes de magnitud más rápido que recorrer <code>x</code> con un <code>for</code>.</li>
+</ul></li>
+<li><strong>Pre-asigne siempre la memoria antes de un bucle:</strong>
+<ul>
+<li><strong>Mala práctica (crecimiento dinámico):</strong> <code>medias &lt;- numeric(0)</code> y hacer <code>medias[i] &lt;- ...</code> obliga a R a clonar el vector entero en cada iteración.</li>
+<li><strong>Buena práctica (pre-asignación):</strong> Crear el vector con su longitud definitiva <code>medias &lt;- numeric(N)</code> antes de iniciar el <code>for</code>.</li>
+</ul></li>
+</ol>
+</section></section>
+<section>
+<section id="aplicaciones-en-estadística-computacional" class="title-slide slide level1 center">
+<h1>4. Aplicaciones en Estadística Computacional</h1>
+
+</section>
+<section id="simulación-monte-carlo-de-una-distribución-binomial" class="slide level2">
+<h2>1. Simulación Monte Carlo de una Distribución Binomial</h2>
+<p>Simulamos el lanzamiento de <span class="math inline">\(n = 4\)</span> monedas equilibradas (<span class="math inline">\(p = 0.5\)</span>), contamos el número de sellos y repetimos el experimento <span class="math inline">\(R = 10000\)</span> veces para contrastar las frecuencias empíricas frente a las teóricas:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb41-2"><a href=""></a>n <span class="ot">&lt;-</span> <span class="dv">4</span>; p <span class="ot">&lt;-</span> <span class="fl">0.5</span>; R <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb41-3"><a href=""></a>y <span class="ot">&lt;-</span> <span class="fu">numeric</span>(R) <span class="co"># Vector pre-asignado de longitud R</span></span>
+<span id="cb41-4"><a href=""></a></span>
+<span id="cb41-5"><a href=""></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>R) {</span>
+<span id="cb41-6"><a href=""></a>  monedas <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"C"</span>, <span class="st">"S"</span>), <span class="at">size =</span> n, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="dv">1</span> <span class="sc">-</span> p, p))</span>
+<span id="cb41-7"><a href=""></a>  y[j] <span class="ot">&lt;-</span> <span class="fu">sum</span>(monedas <span class="sc">==</span> <span class="st">"S"</span>)</span>
+<span id="cb41-8"><a href=""></a>}</span>
+<span id="cb41-9"><a href=""></a></span>
+<span id="cb41-10"><a href=""></a><span class="fu">rbind</span>(<span class="at">Empirica =</span> <span class="fu">prop.table</span>(<span class="fu">table</span>(y)),</span>
+<span id="cb41-11"><a href=""></a>      <span class="at">Teorica  =</span> <span class="fu">round</span>(<span class="fu">dbinom</span>(<span class="dv">0</span><span class="sc">:</span>n, <span class="at">size =</span> n, <span class="at">prob =</span> p), <span class="dv">4</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>              0      1      2      3      4
+Empirica 0.0597 0.2398 0.3751 0.2624 0.0630
+Teorica  0.0625 0.2500 0.3750 0.2500 0.0625</code></pre>
+</div>
+</div>
+</section>
+<section id="verificación-del-teorema-central-del-límite-for-anidados" class="slide level2">
+<h2>2. Verificación del Teorema Central del Límite (<code>for</code> anidados)</h2>
+<p>Generamos <span class="math inline">\(M = 400\)</span> muestras de una distribución <span class="math inline">\(\text{Uniforme}(-2, 2)\)</span> para distintos tamaños muestrales <span class="math inline">\(n \in \{5, 20, 60, 120\}\)</span> usando dos bucles <code>for</code> anidados:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb43-2"><a href=""></a>M <span class="ot">&lt;-</span> <span class="dv">400</span></span>
+<span id="cb43-3"><a href=""></a>tamanos_n <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">60</span>, <span class="dv">120</span>)</span>
+<span id="cb43-4"><a href=""></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">3.5</span>, <span class="fl">3.5</span>, <span class="fl">2.2</span>, <span class="dv">1</span>))</span>
+<span id="cb43-5"><a href=""></a></span>
+<span id="cb43-6"><a href=""></a><span class="cf">for</span> (n <span class="cf">in</span> tamanos_n) {</span>
+<span id="cb43-7"><a href=""></a>  medias <span class="ot">&lt;-</span> <span class="fu">numeric</span>(M)</span>
+<span id="cb43-8"><a href=""></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>M) {</span>
+<span id="cb43-9"><a href=""></a>    medias[i] <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">runif</span>(n, <span class="at">min =</span> <span class="sc">-</span><span class="dv">2</span>, <span class="at">max =</span> <span class="dv">2</span>))</span>
+<span id="cb43-10"><a href=""></a>  }</span>
+<span id="cb43-11"><a href=""></a>  <span class="fu">hist</span>(medias, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">col =</span> <span class="st">"skyblue"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb43-12"><a href=""></a>       <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"Distribución de medias (n ="</span>, n, <span class="st">")"</span>), <span class="at">xlab =</span> <span class="st">"Media muestral"</span>)</span>
+<span id="cb43-13"><a href=""></a>  <span class="fu">curve</span>(<span class="fu">dnorm</span>(x, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(<span class="dv">16</span> <span class="sc">/</span> (<span class="dv">12</span> <span class="sc">*</span> n))), <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">add =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb43-14"><a href=""></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+
+</div>
+<img data-src="controlDeFlujoBuclesConR_files/figure-revealjs/unnamed-chunk-18-1.png" width="720" class="r-stretch"></section>
+<section id="estimación-bootstrap-no-paramétrica" class="slide level2">
+<h2>3. Estimación Bootstrap No Paramétrica</h2>
+<p>Dada una muestra pequeña de tamaño <span class="math inline">\(n\)</span> de una población desconocida, extraemos <span class="math inline">\(B = 1000\)</span> muestras con reemplazo de tamaño <span class="math inline">\(n\)</span> para estimar el error estándar de la media (<span class="math inline">\(\hat{SE}_{\text{boot}}\)</span>):</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">99</span>)</span>
+<span id="cb44-2"><a href=""></a>estaturas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.82</span>, <span class="fl">1.64</span>, <span class="fl">1.65</span>, <span class="fl">1.64</span>, <span class="fl">1.76</span>, <span class="fl">1.65</span>, <span class="fl">1.57</span>, <span class="fl">1.60</span>, <span class="fl">1.62</span>, <span class="fl">1.70</span>)</span>
+<span id="cb44-3"><a href=""></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(estaturas); B <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb44-4"><a href=""></a>medias_boot <span class="ot">&lt;-</span> <span class="fu">numeric</span>(B)</span>
+<span id="cb44-5"><a href=""></a></span>
+<span id="cb44-6"><a href=""></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>B) {</span>
+<span id="cb44-7"><a href=""></a>  medias_boot[i] <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sample</span>(estaturas, <span class="at">size =</span> n, <span class="at">replace =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb44-8"><a href=""></a>}</span>
+<span id="cb44-9"><a href=""></a></span>
+<span id="cb44-10"><a href=""></a><span class="fu">hist</span>(medias_boot, <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb44-11"><a href=""></a>     <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"Distribución Bootstrap (Media ="</span>, <span class="fu">round</span>(<span class="fu">mean</span>(medias_boot), <span class="dv">4</span>), </span>
+<span id="cb44-12"><a href=""></a>                  <span class="st">"| SE ="</span>, <span class="fu">round</span>(<span class="fu">sd</span>(medias_boot), <span class="dv">4</span>), <span class="st">")"</span>),</span>
+<span id="cb44-13"><a href=""></a>     <span class="at">xlab =</span> <span class="st">"Medias Bootstrap (m)"</span>)</span>
+<span id="cb44-14"><a href=""></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">mean</span>(estaturas), <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+
+</div>
+<img data-src="controlDeFlujoBuclesConR_files/figure-revealjs/unnamed-chunk-19-1.png" width="624" class="r-stretch"></section>
+<section id="longitud-de-corrida-arl-en-carta-de-control-barx" class="slide level2">
+<h2>4. Longitud de Corrida (<span class="math inline">\(ARL\)</span>) en Carta de Control <span class="math inline">\(\bar{X}\)</span></h2>
+<p>Combinamos <strong><code>for</code></strong> y <strong><code>while</code></strong> para simular una carta de control Shewhart <span class="math inline">\(\bar{X}\)</span> (<span class="math inline">\(n=4\)</span>, <span class="math inline">\(\mu=0\)</span>, <span class="math inline">\(\sigma=1\)</span>, límites <span class="math inline">\(\pm 3\sigma/\sqrt{n}\)</span>) cuando ocurre un desplazamiento <span class="math inline">\(\delta = 0.7\sigma\)</span> en la media del proceso:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">45</span>)</span>
+<span id="cb45-2"><a href=""></a>n <span class="ot">&lt;-</span> <span class="dv">4</span>; mu <span class="ot">&lt;-</span> <span class="dv">0</span>; sigma <span class="ot">&lt;-</span> <span class="dv">1</span>; delta <span class="ot">&lt;-</span> <span class="fl">0.7</span></span>
+<span id="cb45-3"><a href=""></a>LCI <span class="ot">&lt;-</span> mu <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n); LCS <span class="ot">&lt;-</span> mu <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb45-4"><a href=""></a></span>
+<span id="cb45-5"><a href=""></a><span class="co"># Simulación de una corrida hasta salir de control</span></span>
+<span id="cb45-6"><a href=""></a>medias_proceso <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="dv">0</span>); en_control <span class="ot">&lt;-</span> <span class="cn">TRUE</span>; t_corrida <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb45-7"><a href=""></a><span class="cf">while</span> (en_control) {</span>
+<span id="cb45-8"><a href=""></a>  t_corrida <span class="ot">&lt;-</span> t_corrida <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb45-9"><a href=""></a>  x_bar <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">rnorm</span>(n, <span class="at">mean =</span> mu <span class="sc">+</span> delta, <span class="at">sd =</span> sigma))</span>
+<span id="cb45-10"><a href=""></a>  medias_proceso[t_corrida] <span class="ot">&lt;-</span> x_bar</span>
+<span id="cb45-11"><a href=""></a>  en_control <span class="ot">&lt;-</span> (x_bar <span class="sc">&gt;</span> LCI) <span class="sc">&amp;&amp;</span> (x_bar <span class="sc">&lt;</span> LCS)</span>
+<span id="cb45-12"><a href=""></a>}</span>
+<span id="cb45-13"><a href=""></a></span>
+<span id="cb45-14"><a href=""></a><span class="fu">plot</span>(medias_proceso, <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"navy"</span>,</span>
+<span id="cb45-15"><a href=""></a>     <span class="at">ylim =</span> <span class="fu">c</span>(LCI <span class="sc">-</span> <span class="fl">0.3</span>, LCS <span class="sc">+</span> <span class="fl">0.5</span>), <span class="at">xlab =</span> <span class="st">"Número de muestra (t)"</span>, <span class="at">ylab =</span> <span class="st">"Media"</span>,</span>
+<span id="cb45-16"><a href=""></a>     <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"Carta X-barra: Señal de fuera de control en corrida t ="</span>, t_corrida))</span>
+<span id="cb45-17"><a href=""></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fu">c</span>(LCI, LCS), <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb45-18"><a href=""></a><span class="fu">abline</span>(<span class="at">h =</span> mu, <span class="at">col =</span> <span class="st">"darkgreen"</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+
+</div>
+<img data-src="controlDeFlujoBuclesConR_files/figure-revealjs/unnamed-chunk-20-1.png" width="672" class="r-stretch"></section>
+<section id="cálculo-monte-carlo-del-arl-promedio-for-while" class="slide level2">
+<h2>Cálculo Monte Carlo del <span class="math inline">\(ARL\)</span> Promedio (<code>for</code> + <code>while</code>)</h2>
+<p>Repitiendo el ciclo <code>while</code> anterior <span class="math inline">\(m = 1000\)</span> veces dentro de un bucle <code>for</code>, estimamos la Longitud Promedio de Corrida (<span class="math inline">\(ARL_1\)</span> con <span class="math inline">\(\delta = 0.7\)</span>):</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">101</span>)</span>
+<span id="cb46-2"><a href=""></a>m <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb46-3"><a href=""></a>longitudes <span class="ot">&lt;-</span> <span class="fu">numeric</span>(m)</span>
+<span id="cb46-4"><a href=""></a></span>
+<span id="cb46-5"><a href=""></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>m) {</span>
+<span id="cb46-6"><a href=""></a>  cont <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb46-7"><a href=""></a>  cond <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb46-8"><a href=""></a>  <span class="cf">while</span> (cond) {</span>
+<span id="cb46-9"><a href=""></a>    cont <span class="ot">&lt;-</span> cont <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb46-10"><a href=""></a>    media_m <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">rnorm</span>(n, <span class="at">mean =</span> mu <span class="sc">+</span> delta, <span class="at">sd =</span> sigma))</span>
+<span id="cb46-11"><a href=""></a>    cond <span class="ot">&lt;-</span> (media_m <span class="sc">&gt;</span> LCI) <span class="sc">&amp;&amp;</span> (media_m <span class="sc">&lt;</span> LCS)</span>
+<span id="cb46-12"><a href=""></a>  }</span>
+<span id="cb46-13"><a href=""></a>  longitudes[j] <span class="ot">&lt;-</span> cont</span>
+<span id="cb46-14"><a href=""></a>}</span>
+<span id="cb46-15"><a href=""></a></span>
+<span id="cb46-16"><a href=""></a><span class="fu">cat</span>(<span class="st">"ARL_1 estimado (Monte Carlo):"</span>, <span class="fu">round</span>(<span class="fu">mean</span>(longitudes), <span class="dv">2</span>), <span class="st">"corridas |"</span>,</span>
+<span id="cb46-17"><a href=""></a>    <span class="st">"ARL_1 teórico:"</span>, <span class="fu">round</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="fu">pnorm</span>(LCI, mu <span class="sc">+</span> delta, sigma<span class="sc">/</span><span class="fu">sqrt</span>(n)) <span class="sc">+</span> </span>
+<span id="cb46-18"><a href=""></a>                                <span class="fu">pnorm</span>(LCS, mu <span class="sc">+</span> delta, sigma<span class="sc">/</span><span class="fu">sqrt</span>(n), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)), <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>ARL_1 estimado (Monte Carlo): 18.95 corridas | ARL_1 teórico: 18.25 </code></pre>
+</div>
+</div>
+</section></section>
+<section>
+<section id="ejercicios-propuestos" class="title-slide slide level1 center">
+<h1>5. Ejercicios Propuestos</h1>
+
+</section>
+<section id="ejercicios-de-práctica-computacional" class="slide level2 scrollable">
+<h2>Ejercicios de Práctica Computacional</h2>
+<ol type="1">
+<li><strong>Simulación de una Binomial Negativa (<code>repeat</code> / <code>while</code>):</strong>
+<ul>
+<li>Modifique el código de inspección de latas defectuosas (<span class="math inline">\(p = 0.10\)</span>) para que el experimento no se detenga en el primer fallo, sino cuando se acumulen exactamente <span class="math inline">\(r = 3\)</span> latas que no cumplen las especificaciones.</li>
+</ul></li>
+<li><strong>Medidas de Tendencia Central para Datos Agrupados:</strong>
+<ul>
+<li>Extienda la función <code>media_agrupados()</code> para programar las funciones <code>mediana_agrupados(h)</code> y <code>moda_agrupados(h)</code> a partir de los componentes <code>breaks</code>, <code>counts</code> y <code>mids</code> de un objeto <code>hist()</code>.</li>
+</ul></li>
+<li><strong>Convergencia de la Serie Geométrica (<code>for</code>):</strong>
+<ul>
+<li>Verifique computacionalmente que <span class="math inline">\(\sum_{x=1}^n (1-p)^{x-1}p \to 1\)</span> cuando <span class="math inline">\(n \to \infty\)</span>, evaluando y graficando la suma parcial para una malla de valores <code>n &lt;- seq(10, 500, by = 10)</code> con <span class="math inline">\(p = 0.02\)</span>.</li>
+</ul></li>
+</ol>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="controlDeFlujoBuclesConR_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="controlDeFlujoBuclesConR_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copiado");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copiado");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

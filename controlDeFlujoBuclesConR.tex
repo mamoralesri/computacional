@@ -1,0 +1,1217 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  ignorenonframetext,
+  aspectratio=169,
+  spanish,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolshorizontal
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+
+\usetheme[]{default}
+\usefonttheme[]{default}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\setbeamertemplate{headline}{} % Elimina la cabecera del tema Madrid
+\setbeamertemplate{section in head/foot}{} % Limpia la numeración de secciones
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\logo{%
+  \begin{tabular}{c}
+    \includegraphics[height=1.2cm]{EscudoU.png}
+  \end{tabular}%
+}
+
+% --- CONFIGURACIÓN DE COLORES INSTITUCIONALES ---
+\definecolor{UnicorGreen}{HTML}{024426}
+\definecolor{UnicorText}{HTML}{F9F9F9}
+\definecolor{UnicorWhite}{HTML}{FFFFFF}
+\definecolor{UnicorGold}{HTML}{D1B061}
+
+% Aplicación al fondo y texto general
+\setbeamercolor{background canvas}{bg=UnicorGreen}
+\setbeamercolor{normal text}{fg=UnicorText}
+
+% Aplicación a títulos y cabeceras
+\setbeamercolor{frametitle}{fg=UnicorWhite}
+\setbeamercolor{framesubtitle}{fg=UnicorWhite}
+
+% Aplicación a viñetas y estructura
+\setbeamercolor{structure}{fg=UnicorWhite}
+\setbeamercolor{itemize item}{fg=UnicorWhite}
+\setbeamercolor{itemize subitem}{fg=UnicorWhite}
+\setbeamercolor{enumerate item}{fg=UnicorWhite}
+
+% Forzar a LaTeX a repintar el texto general al iniciar el documento
+\AtBeginDocument{\usebeamercolor[fg]{normal text}}
+
+% Aplicación a hipervínculos
+\hypersetup{colorlinks=true, urlcolor=UnicorGold, linkcolor=UnicorWhite} 
+
+% --- ACTIVAR ESTILO DE BLOQUES Y SOMBRAS (ESTILO MADRID) ---
+\useinnertheme[shadow=true]{rounded}
+
+% --- COLORES DEL RECUADRO DEL TÍTULO PRINCIPAL ---
+\setbeamercolor{title}{bg=UnicorGold, fg=UnicorGreen}
+
+% --- COLORES PARA TEOREMAS, DEFINICIONES Y BLOQUES ---
+\setbeamercolor{block title}{bg=UnicorGold, fg=UnicorGreen}
+\setbeamercolor{block body}{bg=UnicorWhite, fg=UnicorGreen}
+
+% --- CAJAS DE CÓDIGO LEGIBLES SOBRE EL FONDO VERDE OSCURO ---
+\definecolor{shadecolor}{RGB}{248,248,248}
+
+\AtBeginDocument{
+  \author{%
+    \begin{tabular}{c}
+      Mario A. Morales Rivera \\
+      \footnotesize \texttt{mamorales@correo.unicordoba.edu.co} \\
+      \footnotesize Universidad de Córdoba
+    \end{tabular}
+  }
+  \institute{} 
+}
+
+% --- LIMPIAR DIAPOSITIVAS DE SECCIÓN (ELIMINAR "SECTION X") ---
+\setbeamertemplate{section page}{
+  \begin{center}
+    \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{title}
+      \usebeamerfont{title}\insertsection\par
+    \end{beamercolorbox}
+  \end{center}
+}
+
+% --- CORRECCIÓN DE COLOR Y TAMAÑO EN CAJAS DE CÓDIGO (KNITR/QUARTO) ---
+\definecolor{shadecolor}{RGB}{248,248,248}
+\definecolor{codefg}{HTML}{1A1A1A}
+\setlength{\FrameSep}{4pt}
+\setlength{\OuterFrameSep}{2pt}
+\makeatletter
+\AtBeginDocument{%
+  \ifdefined\Shaded
+    \appto\Shaded{\color{codefg}\scriptsize}%
+  \fi
+}
+\makeatother
+
+% --- EVITAR CONFLICTO DE ENTORNOS DE TEOREMA/EJEMPLO ENTRE BEAMER Y QUARTO ---
+
+\let\example\relax
+\let\endexample\relax
+\let\theorem\relax
+\let\endtheorem\relax
+\let\definition\relax
+\let\enddefinition\relax 
+\let\solution\relax
+\let\endsolution\relax
+
+
+
+
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Tabla de contenidos}
+\else
+  \newcommand\contentsname{Tabla de contenidos}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Listado de Figuras}
+\else
+  \newcommand\listfigurename{Listado de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Listado de Tablas}
+\else
+  \newcommand\listtablename{Listado de Tablas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabla}
+\else
+  \newcommand\tablename{Tabla}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listado}
+\newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}
+\usepackage{amsthm}
+\theoremstyle{definition}
+\newtheorem{example}{Ejemplo}[section]
+\theoremstyle{remark}
+\AtBeginDocument{\renewcommand*{\proofname}{Prueba}}
+\newtheorem*{remark}{Observación}
+\newtheorem*{solution}{Solución}
+\newtheorem{refremark}{Observación}[section]
+\newtheorem{refsolution}{Solución}[section]
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Control de Flujo y Bucles en R},
+  pdfauthor={Mario Morales},
+  pdflang={es},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Control de Flujo y Bucles en R}
+\subtitle{Ejecución condicional, vectorización, estructuras iterativas y
+simulación}
+\author{Mario Morales}
+\date{12/11/2026}
+
+\begin{document}
+\frame{\titlepage}
+
+\renewcommand*\contentsname{Tabla de contenidos}
+\begin{frame}[allowframebreaks]
+  \frametitle{Tabla de contenidos}
+  \setcounter{tocdepth}{1}
+  \tableofcontents
+\end{frame}
+\setcounter{tocdepth}{1}
+\tableofcontents
+}
+
+\begin{frame}[fragile]{Panorama General y Objetivos}
+\phantomsection\label{panorama-general-y-objetivos}
+En \textbf{R}, al igual que en otros lenguajes de programación
+científica, frecuentemente necesitamos alterar el orden secuencial de un
+algoritmo para:
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Bifurcar el flujo de ejecución:} Ejecutar instrucciones
+  sujetas al cumplimiento de condiciones lógicas (\texttt{if},
+  \texttt{else\ if}, \texttt{else} y \texttt{switch}).
+\item
+  \textbf{Evaluar condiciones de forma vectorizada:} Transformar
+  vectores completos mediante \texttt{ifelse()}.
+\item
+  \textbf{Repetir bloques de código (Bucles):} Implementar ciclos
+  indefinidos (\texttt{repeat}, \texttt{while}) o definidos
+  (\texttt{for}) y controlarlos con \texttt{break} y \texttt{next}.
+\item
+  \textbf{Aplicar en Estadística Computacional:} Simular variables
+  aleatorias discretas, verificar el Teorema Central del Límite, evaluar
+  cartas de control (\(ARL\)) e implementar remuestreo \emph{Bootstrap}.
+\end{enumerate}
+\end{frame}
+
+\section{\texorpdfstring{1. Control de Flujo Condicional (\texttt{if},
+\texttt{else},
+\texttt{switch})}{1. Control de Flujo Condicional (if, else, switch)}}\label{control-de-flujo-condicional-if-else-switch}
+
+\begin{frame}[fragile]{La sentencia condicional \texttt{if}}
+\phantomsection\label{la-sentencia-condicional-if}
+La forma más elemental de controlar el flujo de un programa es la
+instrucción \texttt{if}. Evalúa una \textbf{condición lógica de longitud
+1} y ejecuta el bloque asociado únicamente si el resultado es
+\texttt{TRUE}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Sintaxis para una sola instrucción}
+\ControlFlowTok{if}\NormalTok{ (condicion) instruccion}
+
+\CommentTok{\# Sintaxis recomendada para una o varias instrucciones}
+\ControlFlowTok{if}\NormalTok{ (condicion) \{}
+\NormalTok{  instruccion\_1}
+\NormalTok{  instruccion\_2}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  Si \texttt{condicion} se evalúa como \texttt{FALSE}, el código dentro
+  de las llaves simplemente se omite.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Ejemplo: Verificación de una Matriz Cuadrada}
+\phantomsection\label{ejemplo-verificaciuxf3n-de-una-matriz-cuadrada}
+Dada una matriz \(\mathbf{A}\), verificamos si el número de filas
+coincide con el de columnas (\texttt{nrow(A)\ ==\ ncol(A)}) antes de
+calcular su traza \(\text{tr}(\mathbf{A}) = \sum_{i=1}^n a_{ii}\):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{A }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\SpecialCharTok{{-}}\DecValTok{2}\NormalTok{,  }\DecValTok{3}\NormalTok{,}
+              \DecValTok{4}\NormalTok{, }\SpecialCharTok{{-}}\DecValTok{5}\NormalTok{, }\SpecialCharTok{{-}}\DecValTok{6}\NormalTok{,}
+              \DecValTok{7}\NormalTok{,  }\DecValTok{8}\NormalTok{,  }\DecValTok{9}\NormalTok{), }\AttributeTok{nrow =} \DecValTok{3}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{3}\NormalTok{, }\AttributeTok{byrow =} \ConstantTok{TRUE}\NormalTok{)}
+
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{nrow}\NormalTok{(A) }\SpecialCharTok{==} \FunctionTok{ncol}\NormalTok{(A)) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"La matriz A es cuadrada. Su traza es:"}\NormalTok{, }\FunctionTok{sum}\NormalTok{(}\FunctionTok{diag}\NormalTok{(A)), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+La matriz A es cuadrada. Su traza es: 5 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{B }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{nrow =} \DecValTok{2}\NormalTok{, }\AttributeTok{byrow =} \ConstantTok{TRUE}\NormalTok{)}
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{nrow}\NormalTok{(B) }\SpecialCharTok{==} \FunctionTok{ncol}\NormalTok{(B)) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"La traza de B es:"}\NormalTok{, }\FunctionTok{sum}\NormalTok{(}\FunctionTok{diag}\NormalTok{(B)), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{) }\CommentTok{\# No imprime nada porque es FALSE}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}[fragile]{Reglas Críticas sobre la Condición dentro de
+\texttt{if()}}
+\phantomsection\label{reglas-cruxedticas-sobre-la-condiciuxf3n-dentro-de-if}
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Prohibición de valores faltantes (\texttt{NA}):} Pasar
+  \texttt{NA} a un \texttt{if()} detiene la ejecución con un error.
+  Siempre debe verificarse con \texttt{is.na()}:
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{valor }\OtherTok{\textless{}{-}} \ConstantTok{NA}
+\ControlFlowTok{if}\NormalTok{ (valor) }\FunctionTok{cat}\NormalTok{(}\StringTok{"Esto produce error}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Error in if (valor) cat("Esto produce error\n"): missing value where TRUE/FALSE needed
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{is.na}\NormalTok{(valor)) }\FunctionTok{cat}\NormalTok{(}\StringTok{"Verificación correcta: el dato es faltante (NA)}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Verificación correcta: el dato es faltante (NA)
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Reglas Críticas sobre la Condición dentro de
+\texttt{if()}}
+\phantomsection\label{reglas-cruxedticas-sobre-la-condiciuxf3n-dentro-de-if-1}
+\begin{enumerate}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \textbf{La condición debe tener longitud exactamente igual a 1:}
+\end{enumerate}
+
+\begin{tcolorbox}[enhanced jigsaw, coltitle=black, arc=.35mm, opacityback=0, colback=white, leftrule=.75mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Cambio desde R \(\ge\) 4.2.0}, left=2mm, bottomrule=.15mm, bottomtitle=1mm, toprule=.15mm, toptitle=1mm, titlerule=0mm, rightrule=.15mm, opacitybacktitle=0.6, colbacktitle=quarto-callout-important-color!10!white, breakable, colframe=quarto-callout-important-color-frame]
+
+En versiones antiguas de R, pasar un vector de longitud \(> 1\) como
+\texttt{if\ (c(TRUE,\ FALSE))} arrojaba una advertencia (\emph{Warning})
+y usaba solo el primer elemento. \textbf{En el R actual arroja un Error
+fatal.} Para combinar condiciones escalares en un \texttt{if}, use
+\texttt{\&\&} (AND) y \texttt{\textbar{}\textbar{}} (OR).
+
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}[fragile]{Bifurcación completa: \texttt{if\ -\ else}}
+\phantomsection\label{bifurcaciuxf3n-completa-if---else}
+Cuando necesitamos ejecutar un bloque de código si la condición es
+\texttt{TRUE} y un bloque alternativo si es \texttt{FALSE}, añadimos la
+cláusula \texttt{else}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{42}\NormalTok{)}
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{3}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{6}\NormalTok{, }\DecValTok{7}\NormalTok{, }\DecValTok{8}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{6}\NormalTok{)}
+
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{length}\NormalTok{(x) }\SpecialCharTok{\%\%} \DecValTok{2} \SpecialCharTok{==} \DecValTok{0}\NormalTok{) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"El vector tiene un número PAR de elementos ("}\NormalTok{, }\FunctionTok{length}\NormalTok{(x), }\StringTok{")}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{, }\AttributeTok{sep =} \StringTok{""}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"El vector tiene un número IMPAR de elementos}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+El vector tiene un número PAR de elementos (8)
+\end{verbatim}
+
+\emph{(Nota de sintaxis: En scripts de R, la palabra \texttt{else} debe
+ubicarse en la misma línea donde cierra la llave \texttt{\}} del
+\texttt{if} para que el intérprete no dé por terminada la sentencia).}
+\end{frame}
+
+\begin{frame}[fragile]{Asignación Condicional en Línea (Particularidad
+de R)}
+\phantomsection\label{asignaciuxf3n-condicional-en-luxednea-particularidad-de-r}
+En \textbf{R}, \texttt{if\ ...\ else} es en realidad una función que
+devuelve un valor. Esto permite asignar el resultado de toda la
+estructura directamente a una variable:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{10}\NormalTok{)}
+\NormalTok{moneda }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"C"}\NormalTok{, }\StringTok{"S"}\NormalTok{), }\AttributeTok{size =} \DecValTok{1}\NormalTok{)}
+
+\CommentTok{\# Forma clásica en otros lenguajes:}
+\ControlFlowTok{if}\NormalTok{ (moneda }\SpecialCharTok{==} \StringTok{"S"}\NormalTok{) \{}
+\NormalTok{  val\_clasico }\OtherTok{\textless{}{-}} \DecValTok{1}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+\NormalTok{  val\_clasico }\OtherTok{\textless{}{-}} \DecValTok{0}
+\NormalTok{\}}
+
+\CommentTok{\# Forma compacta e idiomática en R:}
+\NormalTok{val\_compacto }\OtherTok{\textless{}{-}} \ControlFlowTok{if}\NormalTok{ (moneda }\SpecialCharTok{==} \StringTok{"S"}\NormalTok{) }\DecValTok{1} \ControlFlowTok{else} \DecValTok{0}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Resultado:"}\NormalTok{, moneda, }\StringTok{"| Valor asignado:"}\NormalTok{, val\_compacto, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Resultado: C | Valor asignado: 0 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Condiciones Múltiples Encadenadas:
+\texttt{else\ if}}
+\phantomsection\label{condiciones-muxfaltiples-encadenadas-else-if}
+Para evaluar más de dos escenarios mutuamente excluyentes, encadenamos
+sentencias \texttt{else\ if}. Es fundamental \textbf{evaluar primero los
+casos especiales} (\texttt{NaN}, \texttt{Inf}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+\NormalTok{r }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{1.4}\NormalTok{, }\FloatTok{0.0}\NormalTok{)}
+\NormalTok{x }\OtherTok{\textless{}{-}}\NormalTok{ r[}\DecValTok{1}\NormalTok{] }\SpecialCharTok{/}\NormalTok{ r[}\DecValTok{2}\NormalTok{]}
+
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{is.nan}\NormalTok{(x)) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"x es una indeterminación (NaN)}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else} \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{is.infinite}\NormalTok{(x)) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"x es infinito ("}\NormalTok{, x, }\StringTok{")}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{, }\AttributeTok{sep =} \StringTok{""}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else} \ControlFlowTok{if}\NormalTok{ (x }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"x es estrictamente positivo}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else} \ControlFlowTok{if}\NormalTok{ (x }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"x es estrictamente negativo}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"x es exactamente cero}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+x es infinito (Inf)
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Validación de Argumentos: \texttt{stop()} y
+\texttt{warning()}}
+\phantomsection\label{validaciuxf3n-de-argumentos-stop-y-warning}
+Dentro de nuestras funciones estadísticas usamos \texttt{if} junto con
+\texttt{stop()} (para abortar ante entradas inválidas) o
+\texttt{warning()} (para advertir sin detener el cálculo):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{traza }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(X) \{}
+  \ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{is.matrix}\NormalTok{(X)) }\FunctionTok{stop}\NormalTok{(}\StringTok{"El objeto entregado no es una matriz."}\NormalTok{)}
+  \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{nrow}\NormalTok{(X) }\SpecialCharTok{!=} \FunctionTok{ncol}\NormalTok{(X)) \{}
+    \FunctionTok{warning}\NormalTok{(}\StringTok{"La matriz no es cuadrada; se sumó la diagonal principal."}\NormalTok{)}
+\NormalTok{  \}}
+  \FunctionTok{return}\NormalTok{(}\FunctionTok{sum}\NormalTok{(}\FunctionTok{diag}\NormalTok{(X)))}
+\NormalTok{\}}
+
+\NormalTok{M\_rect }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{, }\AttributeTok{nrow =} \DecValTok{3}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{traza}\NormalTok{(M\_rect)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 6
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{traza}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{3}\NormalTok{)) }\CommentTok{\# Provoca el error controlado por stop()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Error in traza(c(1, 2, 3)): El objeto entregado no es una matriz.
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Caso de Estudio: Media Aritmética para Datos
+Agrupados}
+\phantomsection\label{caso-de-estudio-media-aritmuxe9tica-para-datos-agrupados}
+Programamos una función que recibe un objeto de clase
+\texttt{"histogram"} (generado por \texttt{hist()}) o un vector
+numérico, y calcula la media aproximada por marcas de clase:
+\[\bar{X}_a = \frac{\sum_{i=1}^k M_i \cdot f_i}{n}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{media\_agrupados }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(h) \{}
+  \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{is.numeric}\NormalTok{(h)) h }\OtherTok{\textless{}{-}} \FunctionTok{hist}\NormalTok{(h, }\AttributeTok{plot =} \ConstantTok{FALSE}\NormalTok{)}
+  \ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{inherits}\NormalTok{(h, }\StringTok{"histogram"}\NormalTok{)) \{}
+    \FunctionTok{stop}\NormalTok{(}\StringTok{"Se requiere un objeto de clase \textquotesingle{}histogram\textquotesingle{} o un vector numérico."}\NormalTok{)}
+\NormalTok{  \}}
+  \FunctionTok{sum}\NormalTok{(h}\SpecialCharTok{$}\NormalTok{mids }\SpecialCharTok{*}\NormalTok{ h}\SpecialCharTok{$}\NormalTok{counts) }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(h}\SpecialCharTok{$}\NormalTok{counts)}
+\NormalTok{\}}
+
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{2026}\NormalTok{)}
+\NormalTok{muestra }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{100}\NormalTok{, }\AttributeTok{mean =} \DecValTok{10}\NormalTok{, }\AttributeTok{sd =} \DecValTok{1}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Media muestral exacta:"}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\FunctionTok{mean}\NormalTok{(muestra), }\DecValTok{4}\NormalTok{), }
+    \StringTok{"| Media agrupada:"}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\FunctionTok{media\_agrupados}\NormalTok{(muestra), }\DecValTok{4}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Media muestral exacta: 9.902 | Media agrupada: 9.91 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Selección Múltiple con \texttt{switch()}}
+\phantomsection\label{selecciuxf3n-muxfaltiple-con-switch}
+Cuando una variable de control se compara contra múltiples nombres
+exactos (cadenas de texto) o posiciones enteras, \texttt{switch()} es
+más legible y limpio que anidar muchos \texttt{else\ if}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{calcular\_parametro }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(tipo) \{}
+  \ControlFlowTok{switch}\NormalTok{(}
+\NormalTok{    tipo,}
+    \AttributeTok{alpha =} \DecValTok{1}\NormalTok{,}
+    \AttributeTok{beta  =} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{4}\NormalTok{),}
+    \AttributeTok{gamma =}\NormalTok{ \{}
+\NormalTok{      a }\OtherTok{\textless{}{-}} \FunctionTok{sin}\NormalTok{(pi }\SpecialCharTok{/} \DecValTok{3}\NormalTok{)}
+      \DecValTok{4} \SpecialCharTok{*}\NormalTok{ a}\SpecialCharTok{\^{}}\DecValTok{2}
+\NormalTok{    \},}
+    \StringTok{"Opción no reconocida"} \CommentTok{\# Valor por defecto (sin nombre) si ninguno coincide}
+\NormalTok{  )}
+\NormalTok{\}}
+
+\FunctionTok{c}\NormalTok{(}\AttributeTok{alpha =} \FunctionTok{calcular\_parametro}\NormalTok{(}\StringTok{"alpha"}\NormalTok{), }
+  \AttributeTok{gamma =} \FunctionTok{calcular\_parametro}\NormalTok{(}\StringTok{"gamma"}\NormalTok{), }
+  \AttributeTok{otro  =} \FunctionTok{calcular\_parametro}\NormalTok{(}\StringTok{"delta"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+                 alpha                  gamma                   otro 
+                   "1"                    "3" "Opción no reconocida" 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Aplicación: Simulador de Distribuciones con
+\texttt{switch()}}
+\phantomsection\label{aplicaciuxf3n-simulador-de-distribuciones-con-switch}
+Comparamos la elegancia de \texttt{switch()} para generar \(n\) números
+aleatorios según la familia de distribución solicitada (\texttt{"Norm"},
+\texttt{"Unif"} o \texttt{"Expon"}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{datos\_aleatorios }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(}\AttributeTok{n =} \DecValTok{10}\NormalTok{, }\AttributeTok{distrib =} \StringTok{"Norm"}\NormalTok{) \{}
+  \ControlFlowTok{switch}\NormalTok{(}
+\NormalTok{    distrib,}
+    \AttributeTok{Norm  =} \FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =} \DecValTok{0}\NormalTok{, }\AttributeTok{sd =} \DecValTok{1}\NormalTok{),}
+    \AttributeTok{Unif  =} \FunctionTok{runif}\NormalTok{(n, }\AttributeTok{min =} \DecValTok{0}\NormalTok{, }\AttributeTok{max =} \DecValTok{1}\NormalTok{),}
+    \AttributeTok{Expon =} \FunctionTok{rexp}\NormalTok{(n, }\AttributeTok{rate =} \DecValTok{1}\NormalTok{),}
+    \FunctionTok{stop}\NormalTok{(}\StringTok{"La distribución debe pertenecer a: c(\textquotesingle{}Norm\textquotesingle{}, \textquotesingle{}Unif\textquotesingle{}, \textquotesingle{}Expon\textquotesingle{})"}\NormalTok{)}
+\NormalTok{  )}
+\NormalTok{\}}
+
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{7}\NormalTok{)}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{datos\_aleatorios}\NormalTok{(}\DecValTok{5}\NormalTok{, }\AttributeTok{distrib =} \StringTok{"Expon"}\NormalTok{), }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.0483 1.6220 1.7131 0.8122 0.5456
+\end{verbatim}
+\end{frame}
+
+\section{\texorpdfstring{2. Ejecución Condicional Vectorizada
+(\texttt{ifelse})}{2. Ejecución Condicional Vectorizada (ifelse)}}\label{ejecuciuxf3n-condicional-vectorizada-ifelse}
+
+\begin{frame}[fragile]{La función vectorizada \texttt{ifelse()}}
+\phantomsection\label{la-funciuxf3n-vectorizada-ifelse}
+Dado que las operaciones en \textbf{R} son vectorizadas, disponemos de
+\texttt{ifelse(test,\ yes,\ no)} para evaluar un \textbf{vector completo
+de condiciones} elemento a elemento:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{test}: Vector lógico (o de \texttt{1} y \texttt{0}).
+\item
+  \texttt{yes}: Valores devueltos en las posiciones donde \texttt{test}
+  es \texttt{TRUE}.
+\item
+  \texttt{no}: Valores devueltos en las posiciones donde \texttt{test}
+  es \texttt{FALSE}.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{15}\NormalTok{)}
+\NormalTok{lanzamientos }\OtherTok{\textless{}{-}} \FunctionTok{rbinom}\NormalTok{(}\AttributeTok{n =} \DecValTok{8}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{, }\AttributeTok{prob =} \FloatTok{0.5}\NormalTok{)}
+\NormalTok{etiquetas }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(lanzamientos }\SpecialCharTok{==} \DecValTok{1}\NormalTok{, }\StringTok{"Sello"}\NormalTok{, }\StringTok{"Cara"}\NormalTok{)}
+
+\NormalTok{nums }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{3}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{6}\NormalTok{, }\DecValTok{7}\NormalTok{, }\DecValTok{8}\NormalTok{, }\ConstantTok{NA}\NormalTok{)}
+\NormalTok{paridad }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(nums }\SpecialCharTok{\%\%} \DecValTok{2} \SpecialCharTok{==} \DecValTok{0}\NormalTok{, }\StringTok{"Par"}\NormalTok{, }\StringTok{"Impar"}\NormalTok{) }\CommentTok{\# Los NA se preservan como NA}
+\FunctionTok{rbind}\NormalTok{(}\AttributeTok{Numeros =}\NormalTok{ nums, }\AttributeTok{Paridad =}\NormalTok{ paridad)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+        [,1]    [,2]  [,3]    [,4]  [,5]    [,6]  [,7]
+Numeros "3"     "4"   "1"     "6"   "7"     "8"   NA  
+Paridad "Impar" "Par" "Impar" "Par" "Impar" "Par" NA  
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Aplicación Estadística: Evaluación de una FDA por
+Tramos}
+\phantomsection\label{aplicaciuxf3n-estaduxedstica-evaluaciuxf3n-de-una-fda-por-tramos}
+El número de errores \(X\) en un byte tiene la siguiente Función de
+Distribución Acumulada (\(F_X(x) = P(X \le x)\)):
+\[F_X(x) = \begin{cases} 0, & x < 1 \\ 0.7, & 1 \le x < 4 \\ 0.9, & 4 \le x < 7 \\ 1, & x \ge 7 \end{cases}\]
+
+Si usamos \texttt{if\ /\ else\ if}, la función solo sirve para un
+escalar. Con \textbf{\texttt{ifelse()} anidado} obtenemos una función
+totalmente vectorizada (nota: usamos \texttt{\&} simple y no
+\texttt{\&\&}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{F\_dist }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{}
+  \FunctionTok{ifelse}\NormalTok{(x }\SpecialCharTok{\textless{}} \DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{,}
+    \FunctionTok{ifelse}\NormalTok{(x }\SpecialCharTok{\textless{}} \DecValTok{4}\NormalTok{, }\FloatTok{0.7}\NormalTok{,}
+      \FunctionTok{ifelse}\NormalTok{(x }\SpecialCharTok{\textless{}} \DecValTok{7}\NormalTok{, }\FloatTok{0.9}\NormalTok{, }\DecValTok{1}\NormalTok{)}
+\NormalTok{    )}
+\NormalTok{  )}
+\NormalTok{\}}
+
+\NormalTok{puntos }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{0.5}\NormalTok{, }\DecValTok{1}\NormalTok{, }\FloatTok{2.5}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{5}\NormalTok{, }\DecValTok{7}\NormalTok{, }\DecValTok{10}\NormalTok{)}
+\FunctionTok{rbind}\NormalTok{(}\AttributeTok{x =}\NormalTok{ puntos, }\StringTok{"F\_X(x)"} \OtherTok{=} \FunctionTok{F\_dist}\NormalTok{(puntos))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+       [,1] [,2] [,3] [,4] [,5] [,6] [,7]
+x       0.5  1.0  2.5  4.0  5.0    7   10
+F_X(x)  0.0  0.7  0.7  0.9  0.9    1    1
+\end{verbatim}
+\end{frame}
+
+\section{\texorpdfstring{3. Estructuras Repetitivas: Bucles
+\texttt{repeat}, \texttt{while} y
+\texttt{for}}{3. Estructuras Repetitivas: Bucles repeat, while y for}}\label{estructuras-repetitivas-bucles-repeat-while-y-for}
+
+\begin{frame}[fragile]{El Bucle \texttt{repeat} y las sentencias
+\texttt{break} / \texttt{next}}
+\phantomsection\label{el-bucle-repeat-y-las-sentencias-break-next}
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{repeat}} ejecuta un bloque de código infinitamente
+  hasta encontrar explícitamente la instrucción \textbf{\texttt{break}}
+  (equivale al ciclo \emph{do-while} de otros lenguajes: \textbf{siempre
+  se ejecuta al menos una vez}).
+\item
+  \textbf{\texttt{next}} omite el resto de la iteración actual y salta
+  inmediatamente a la siguiente.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{19}\NormalTok{)}
+\NormalTok{acciones }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Estudiar"}\NormalTok{, }\StringTok{"Ver TV"}\NormalTok{, }\StringTok{"Jugar"}\NormalTok{, }\StringTok{"Robar un banco"}\NormalTok{, }\StringTok{"Parar"}\NormalTok{)}
+
+\ControlFlowTok{repeat}\NormalTok{ \{}
+\NormalTok{  act }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(acciones, }\DecValTok{1}\NormalTok{)}
+  \ControlFlowTok{if}\NormalTok{ (act }\SpecialCharTok{==} \StringTok{"Robar un banco"}\NormalTok{) \{}
+    \FunctionTok{cat}\NormalTok{(}\StringTok{" {-}\textgreater{} [Omitido con next]:"}\NormalTok{, act, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+    \ControlFlowTok{next}
+\NormalTok{  \}}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"Acción ejecutada:"}\NormalTok{, act, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \ControlFlowTok{if}\NormalTok{ (act }\SpecialCharTok{==} \StringTok{"Parar"}\NormalTok{) }\ControlFlowTok{break}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Acción ejecutada: Parar 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Simulación de una V.A. Geométrica con
+\texttt{repeat}}
+\phantomsection\label{simulaciuxf3n-de-una-v.a.-geomuxe9trica-con-repeat}
+\begin{example}[]\protect\hypertarget{exm-GeometricaRepeat}{}\label{exm-GeometricaRepeat}
+
+Se inspeccionan latas de una línea de llenado donde la probabilidad de
+incumplir especificaciones es \(p = 0.20\). ¿Cuántas latas se
+inspeccionan hasta hallar la primera defectuosa?
+
+\end{example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{42}\NormalTok{)}
+\NormalTok{p }\OtherTok{\textless{}{-}} \FloatTok{0.20}
+\NormalTok{x }\OtherTok{\textless{}{-}} \DecValTok{0} \CommentTok{\# Contador de inspecciones}
+
+\ControlFlowTok{repeat}\NormalTok{ \{}
+\NormalTok{  resultado }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"Cumple"}\NormalTok{, }\StringTok{"NoCumple"}\NormalTok{), }\AttributeTok{size =} \DecValTok{1}\NormalTok{, }\AttributeTok{prob =} \FunctionTok{c}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p, p))}
+\NormalTok{  x }\OtherTok{\textless{}{-}}\NormalTok{ x }\SpecialCharTok{+} \DecValTok{1}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"Inspección"}\NormalTok{, x, }\StringTok{":"}\NormalTok{, resultado, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \ControlFlowTok{if}\NormalTok{ (resultado }\SpecialCharTok{==} \StringTok{"NoCumple"}\NormalTok{) }\ControlFlowTok{break}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Inspección 1 : NoCumple 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Total de latas examinadas (Geométrica):"}\NormalTok{, x, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Total de latas examinadas (Geométrica): 1 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{El Bucle \texttt{while}}
+\phantomsection\label{el-bucle-while}
+A diferencia de \texttt{repeat}, el bucle
+\textbf{\texttt{while\ (condicion)}} evalúa la condición \textbf{antes}
+de entrar al cuerpo del ciclo. Si la condición es \texttt{FALSE} desde
+el inicio, el bloque \textbf{nunca se ejecuta}.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Regla práctica:} Si el código debe ejecutarse mínimo una vez,
+  use \texttt{repeat}; de lo contrario, use \texttt{while}.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{42}\NormalTok{)}
+\NormalTok{p }\OtherTok{\textless{}{-}} \FloatTok{0.20}
+\NormalTok{x }\OtherTok{\textless{}{-}} \DecValTok{0}
+\NormalTok{resultado }\OtherTok{\textless{}{-}} \StringTok{"Cumple"}
+
+\ControlFlowTok{while}\NormalTok{ (resultado }\SpecialCharTok{==} \StringTok{"Cumple"}\NormalTok{) \{}
+\NormalTok{  resultado }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"Cumple"}\NormalTok{, }\StringTok{"NoCumple"}\NormalTok{), }\AttributeTok{size =} \DecValTok{1}\NormalTok{, }\AttributeTok{prob =} \FunctionTok{c}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p, p))}
+\NormalTok{  x }\OtherTok{\textless{}{-}}\NormalTok{ x }\SpecialCharTok{+} \DecValTok{1}
+\NormalTok{\}}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Ensayos realizados hasta el primer fallo (con while):"}\NormalTok{, x, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Ensayos realizados hasta el primer fallo (con while): 1 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{El Bucle \texttt{for}}
+\phantomsection\label{el-bucle-for}
+El bucle \textbf{\texttt{for}} se emplea cuando conocemos de antemano
+sobre qué secuencia de elementos deseamos iterar. Recorre un vector o
+lista asignando a la variable \textbf{iteradora} un elemento en cada
+paso:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 1. Iterando sobre secuencias numéricas y caracteres}
+\ControlFlowTok{for}\NormalTok{ (i }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"Mes"}\NormalTok{, i, }\StringTok{":"}\NormalTok{, month.name[i], }\StringTok{"| Cuadrado:"}\NormalTok{, i}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Mes 1 : January | Cuadrado: 1 
+Mes 2 : February | Cuadrado: 4 
+Mes 3 : March | Cuadrado: 9 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 2. Uso de next para saltar negativos al calcular raíces cuadradas}
+\NormalTok{valores }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{4}\NormalTok{, }\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{9}\NormalTok{, }\SpecialCharTok{{-}}\DecValTok{4}\NormalTok{, }\DecValTok{16}\NormalTok{)}
+\ControlFlowTok{for}\NormalTok{ (v }\ControlFlowTok{in}\NormalTok{ valores) \{}
+  \ControlFlowTok{if}\NormalTok{ (v }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{) }\ControlFlowTok{next}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"Raíz de"}\NormalTok{, v, }\StringTok{"="}\NormalTok{, }\FunctionTok{sqrt}\NormalTok{(v), }\StringTok{"  "}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Raíz de 4 = 2   Raíz de 9 = 3   Raíz de 16 = 4   
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Buenas Prácticas en R: Vectorización y
+Pre-asignación}
+\phantomsection\label{buenas-pruxe1cticas-en-r-vectorizaciuxf3n-y-pre-asignaciuxf3n}
+Los bucles \texttt{for} en R tienen fama de lentos cuando se usan
+incorrectamente:
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Prefiera siempre operaciones vectorizadas:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Para filtrar números pares: \texttt{x{[}x\ \%\%\ 2\ ==\ 0{]}} es
+    órdenes de magnitud más rápido que recorrer \texttt{x} con un
+    \texttt{for}.
+  \end{itemize}
+\item
+  \textbf{Pre-asigne siempre la memoria antes de un bucle:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Mala práctica (crecimiento dinámico):}
+    \texttt{medias\ \textless{}-\ numeric(0)} y hacer
+    \texttt{medias{[}i{]}\ \textless{}-\ ...} obliga a R a clonar el
+    vector entero en cada iteración.
+  \item
+    \textbf{Buena práctica (pre-asignación):} Crear el vector con su
+    longitud definitiva \texttt{medias\ \textless{}-\ numeric(N)} antes
+    de iniciar el \texttt{for}.
+  \end{itemize}
+\end{enumerate}
+\end{frame}
+
+\section{4. Aplicaciones en Estadística
+Computacional}\label{aplicaciones-en-estaduxedstica-computacional}
+
+\begin{frame}[fragile]{1. Simulación Monte Carlo de una Distribución
+Binomial}
+\phantomsection\label{simulaciuxf3n-monte-carlo-de-una-distribuciuxf3n-binomial}
+Simulamos el lanzamiento de \(n = 4\) monedas equilibradas
+(\(p = 0.5\)), contamos el número de sellos y repetimos el experimento
+\(R = 10000\) veces para contrastar las frecuencias empíricas frente a
+las teóricas:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+\NormalTok{n }\OtherTok{\textless{}{-}} \DecValTok{4}\NormalTok{; p }\OtherTok{\textless{}{-}} \FloatTok{0.5}\NormalTok{; R }\OtherTok{\textless{}{-}} \DecValTok{10000}
+\NormalTok{y }\OtherTok{\textless{}{-}} \FunctionTok{numeric}\NormalTok{(R) }\CommentTok{\# Vector pre{-}asignado de longitud R}
+
+\ControlFlowTok{for}\NormalTok{ (j }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\NormalTok{R) \{}
+\NormalTok{  monedas }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"C"}\NormalTok{, }\StringTok{"S"}\NormalTok{), }\AttributeTok{size =}\NormalTok{ n, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{prob =} \FunctionTok{c}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p, p))}
+\NormalTok{  y[j] }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{(monedas }\SpecialCharTok{==} \StringTok{"S"}\NormalTok{)}
+\NormalTok{\}}
+
+\FunctionTok{rbind}\NormalTok{(}\AttributeTok{Empirica =} \FunctionTok{prop.table}\NormalTok{(}\FunctionTok{table}\NormalTok{(y)),}
+      \AttributeTok{Teorica  =} \FunctionTok{round}\NormalTok{(}\FunctionTok{dbinom}\NormalTok{(}\DecValTok{0}\SpecialCharTok{:}\NormalTok{n, }\AttributeTok{size =}\NormalTok{ n, }\AttributeTok{prob =}\NormalTok{ p), }\DecValTok{4}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+              0      1      2      3      4
+Empirica 0.0597 0.2398 0.3751 0.2624 0.0630
+Teorica  0.0625 0.2500 0.3750 0.2500 0.0625
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{2. Verificación del Teorema Central del Límite
+(\texttt{for} anidados)}
+\phantomsection\label{verificaciuxf3n-del-teorema-central-del-luxedmite-for-anidados}
+Generamos \(M = 400\) muestras de una distribución
+\(\text{Uniforme}(-2, 2)\) para distintos tamaños muestrales
+\(n \in \{5, 20, 60, 120\}\) usando dos bucles \texttt{for} anidados:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{2026}\NormalTok{)}
+\NormalTok{M }\OtherTok{\textless{}{-}} \DecValTok{400}
+\NormalTok{tamanos\_n }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{, }\DecValTok{20}\NormalTok{, }\DecValTok{60}\NormalTok{, }\DecValTok{120}\NormalTok{)}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{), }\AttributeTok{mar =} \FunctionTok{c}\NormalTok{(}\FloatTok{3.5}\NormalTok{, }\FloatTok{3.5}\NormalTok{, }\FloatTok{2.2}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+
+\ControlFlowTok{for}\NormalTok{ (n }\ControlFlowTok{in}\NormalTok{ tamanos\_n) \{}
+\NormalTok{  medias }\OtherTok{\textless{}{-}} \FunctionTok{numeric}\NormalTok{(M)}
+  \ControlFlowTok{for}\NormalTok{ (i }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\NormalTok{M) \{}
+\NormalTok{    medias[i] }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(}\FunctionTok{runif}\NormalTok{(n, }\AttributeTok{min =} \SpecialCharTok{{-}}\DecValTok{2}\NormalTok{, }\AttributeTok{max =} \DecValTok{2}\NormalTok{))}
+\NormalTok{  \}}
+  \FunctionTok{hist}\NormalTok{(medias, }\AttributeTok{freq =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{col =} \StringTok{"skyblue"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
+       \AttributeTok{main =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Distribución de medias (n ="}\NormalTok{, n, }\StringTok{")"}\NormalTok{), }\AttributeTok{xlab =} \StringTok{"Media muestral"}\NormalTok{)}
+  \FunctionTok{curve}\NormalTok{(}\FunctionTok{dnorm}\NormalTok{(x, }\AttributeTok{mean =} \DecValTok{0}\NormalTok{, }\AttributeTok{sd =} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{16} \SpecialCharTok{/}\NormalTok{ (}\DecValTok{12} \SpecialCharTok{*}\NormalTok{ n))), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\end{frame}
+\begin{frame}[fragile]
+
+\begin{center}
+\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{controlDeFlujoBuclesConR_files/figure-beamer/unnamed-chunk-18-1.pdf}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{3. Estimación Bootstrap No Paramétrica}
+\phantomsection\label{estimaciuxf3n-bootstrap-no-paramuxe9trica}
+Dada una muestra pequeña de tamaño \(n\) de una población desconocida,
+extraemos \(B = 1000\) muestras con reemplazo de tamaño \(n\) para
+estimar el error estándar de la media (\(\hat{SE}_{\text{boot}}\)):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{99}\NormalTok{)}
+\NormalTok{estaturas }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{1.82}\NormalTok{, }\FloatTok{1.64}\NormalTok{, }\FloatTok{1.65}\NormalTok{, }\FloatTok{1.64}\NormalTok{, }\FloatTok{1.76}\NormalTok{, }\FloatTok{1.65}\NormalTok{, }\FloatTok{1.57}\NormalTok{, }\FloatTok{1.60}\NormalTok{, }\FloatTok{1.62}\NormalTok{, }\FloatTok{1.70}\NormalTok{)}
+\NormalTok{n }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(estaturas); B }\OtherTok{\textless{}{-}} \DecValTok{1000}
+\NormalTok{medias\_boot }\OtherTok{\textless{}{-}} \FunctionTok{numeric}\NormalTok{(B)}
+
+\ControlFlowTok{for}\NormalTok{ (i }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\NormalTok{B) \{}
+\NormalTok{  medias\_boot[i] }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(}\FunctionTok{sample}\NormalTok{(estaturas, }\AttributeTok{size =}\NormalTok{ n, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{))}
+\NormalTok{\}}
+
+\FunctionTok{hist}\NormalTok{(medias\_boot, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
+     \AttributeTok{main =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Distribución Bootstrap (Media ="}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\FunctionTok{mean}\NormalTok{(medias\_boot), }\DecValTok{4}\NormalTok{), }
+                  \StringTok{"| SE ="}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\FunctionTok{sd}\NormalTok{(medias\_boot), }\DecValTok{4}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+     \AttributeTok{xlab =} \StringTok{"Medias Bootstrap (m)"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \FunctionTok{mean}\NormalTok{(estaturas), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\end{frame}
+\begin{frame}[fragile]
+
+\begin{center}
+\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{controlDeFlujoBuclesConR_files/figure-beamer/unnamed-chunk-19-1.pdf}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{4. Longitud de Corrida (\(ARL\)) en Carta de
+Control \(\bar{X}\)}
+\phantomsection\label{longitud-de-corrida-arl-en-carta-de-control-barx}
+Combinamos \textbf{\texttt{for}} y \textbf{\texttt{while}} para simular
+una carta de control Shewhart \(\bar{X}\) (\(n=4\), \(\mu=0\),
+\(\sigma=1\), límites \(\pm 3\sigma/\sqrt{n}\)) cuando ocurre un
+desplazamiento \(\delta = 0.7\sigma\) en la media del proceso:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{45}\NormalTok{)}
+\NormalTok{n }\OtherTok{\textless{}{-}} \DecValTok{4}\NormalTok{; mu }\OtherTok{\textless{}{-}} \DecValTok{0}\NormalTok{; sigma }\OtherTok{\textless{}{-}} \DecValTok{1}\NormalTok{; delta }\OtherTok{\textless{}{-}} \FloatTok{0.7}
+\NormalTok{LCI }\OtherTok{\textless{}{-}}\NormalTok{ mu }\SpecialCharTok{{-}} \DecValTok{3} \SpecialCharTok{*}\NormalTok{ sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n); LCS }\OtherTok{\textless{}{-}}\NormalTok{ mu }\SpecialCharTok{+} \DecValTok{3} \SpecialCharTok{*}\NormalTok{ sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n)}
+
+\CommentTok{\# Simulación de una corrida hasta salir de control}
+\NormalTok{medias\_proceso }\OtherTok{\textless{}{-}} \FunctionTok{numeric}\NormalTok{(}\DecValTok{0}\NormalTok{); en\_control }\OtherTok{\textless{}{-}} \ConstantTok{TRUE}\NormalTok{; t\_corrida }\OtherTok{\textless{}{-}} \DecValTok{0}
+\ControlFlowTok{while}\NormalTok{ (en\_control) \{}
+\NormalTok{  t\_corrida }\OtherTok{\textless{}{-}}\NormalTok{ t\_corrida }\SpecialCharTok{+} \DecValTok{1}
+\NormalTok{  x\_bar }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =}\NormalTok{ mu }\SpecialCharTok{+}\NormalTok{ delta, }\AttributeTok{sd =}\NormalTok{ sigma))}
+\NormalTok{  medias\_proceso[t\_corrida] }\OtherTok{\textless{}{-}}\NormalTok{ x\_bar}
+\NormalTok{  en\_control }\OtherTok{\textless{}{-}}\NormalTok{ (x\_bar }\SpecialCharTok{\textgreater{}}\NormalTok{ LCI) }\SpecialCharTok{\&\&}\NormalTok{ (x\_bar }\SpecialCharTok{\textless{}}\NormalTok{ LCS)}
+\NormalTok{\}}
+
+\FunctionTok{plot}\NormalTok{(medias\_proceso, }\AttributeTok{type =} \StringTok{"b"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"navy"}\NormalTok{,}
+     \AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(LCI }\SpecialCharTok{{-}} \FloatTok{0.3}\NormalTok{, LCS }\SpecialCharTok{+} \FloatTok{0.5}\NormalTok{), }\AttributeTok{xlab =} \StringTok{"Número de muestra (t)"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Media"}\NormalTok{,}
+     \AttributeTok{main =} \FunctionTok{paste}\NormalTok{(}\StringTok{"Carta X{-}barra: Señal de fuera de control en corrida t ="}\NormalTok{, t\_corrida))}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \FunctionTok{c}\NormalTok{(LCI, LCS), }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =}\NormalTok{ mu, }\AttributeTok{col =} \StringTok{"darkgreen"}\NormalTok{, }\AttributeTok{lwd =} \FloatTok{1.5}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\end{frame}
+\begin{frame}[fragile]
+
+\begin{center}
+\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{controlDeFlujoBuclesConR_files/figure-beamer/unnamed-chunk-20-1.pdf}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{Cálculo Monte Carlo del \(ARL\) Promedio
+(\texttt{for} + \texttt{while})}
+\phantomsection\label{cuxe1lculo-monte-carlo-del-arl-promedio-for-while}
+Repitiendo el ciclo \texttt{while} anterior \(m = 1000\) veces dentro de
+un bucle \texttt{for}, estimamos la Longitud Promedio de Corrida
+(\(ARL_1\) con \(\delta = 0.7\)):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{101}\NormalTok{)}
+\NormalTok{m }\OtherTok{\textless{}{-}} \DecValTok{1000}
+\NormalTok{longitudes }\OtherTok{\textless{}{-}} \FunctionTok{numeric}\NormalTok{(m)}
+
+\ControlFlowTok{for}\NormalTok{ (j }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\NormalTok{m) \{}
+\NormalTok{  cont }\OtherTok{\textless{}{-}} \DecValTok{0}
+\NormalTok{  cond }\OtherTok{\textless{}{-}} \ConstantTok{TRUE}
+  \ControlFlowTok{while}\NormalTok{ (cond) \{}
+\NormalTok{    cont }\OtherTok{\textless{}{-}}\NormalTok{ cont }\SpecialCharTok{+} \DecValTok{1}
+\NormalTok{    media\_m }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(n, }\AttributeTok{mean =}\NormalTok{ mu }\SpecialCharTok{+}\NormalTok{ delta, }\AttributeTok{sd =}\NormalTok{ sigma))}
+\NormalTok{    cond }\OtherTok{\textless{}{-}}\NormalTok{ (media\_m }\SpecialCharTok{\textgreater{}}\NormalTok{ LCI) }\SpecialCharTok{\&\&}\NormalTok{ (media\_m }\SpecialCharTok{\textless{}}\NormalTok{ LCS)}
+\NormalTok{  \}}
+\NormalTok{  longitudes[j] }\OtherTok{\textless{}{-}}\NormalTok{ cont}
+\NormalTok{\}}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"ARL\_1 estimado (Monte Carlo):"}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\FunctionTok{mean}\NormalTok{(longitudes), }\DecValTok{2}\NormalTok{), }\StringTok{"corridas |"}\NormalTok{,}
+    \StringTok{"ARL\_1 teórico:"}\NormalTok{, }\FunctionTok{round}\NormalTok{(}\DecValTok{1} \SpecialCharTok{/}\NormalTok{ (}\FunctionTok{pnorm}\NormalTok{(LCI, mu }\SpecialCharTok{+}\NormalTok{ delta, sigma}\SpecialCharTok{/}\FunctionTok{sqrt}\NormalTok{(n)) }\SpecialCharTok{+} 
+                                \FunctionTok{pnorm}\NormalTok{(LCS, mu }\SpecialCharTok{+}\NormalTok{ delta, sigma}\SpecialCharTok{/}\FunctionTok{sqrt}\NormalTok{(n), }\AttributeTok{lower.tail =} \ConstantTok{FALSE}\NormalTok{)), }\DecValTok{2}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+ARL_1 estimado (Monte Carlo): 18.95 corridas | ARL_1 teórico: 18.25 
+\end{verbatim}
+\end{frame}
+
+\section{5. Ejercicios Propuestos}\label{ejercicios-propuestos}
+
+\begin{frame}[fragile]{Ejercicios de Práctica Computacional}
+\phantomsection\label{ejercicios-de-pruxe1ctica-computacional}
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Simulación de una Binomial Negativa (\texttt{repeat} /
+  \texttt{while}):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Modifique el código de inspección de latas defectuosas
+    (\(p = 0.10\)) para que el experimento no se detenga en el primer
+    fallo, sino cuando se acumulen exactamente \(r = 3\) latas que no
+    cumplen las especificaciones.
+  \end{itemize}
+\item
+  \textbf{Medidas de Tendencia Central para Datos Agrupados:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Extienda la función \texttt{media\_agrupados()} para programar las
+    funciones \texttt{mediana\_agrupados(h)} y
+    \texttt{moda\_agrupados(h)} a partir de los componentes
+    \texttt{breaks}, \texttt{counts} y \texttt{mids} de un objeto
+    \texttt{hist()}.
+  \end{itemize}
+\item
+  \textbf{Convergencia de la Serie Geométrica (\texttt{for}):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Verifique computacionalmente que \(\sum_{x=1}^n (1-p)^{x-1}p \to 1\)
+    cuando \(n \to \infty\), evaluando y graficando la suma parcial para
+    una malla de valores
+    \texttt{n\ \textless{}-\ seq(10,\ 500,\ by\ =\ 10)} con
+    \(p = 0.02\).
+  \end{itemize}
+\end{enumerate}
+\end{frame}
+
+
+
+
+\end{document}

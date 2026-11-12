@@ -1,0 +1,98 @@
+\setbeamertemplate{headline}{} % Elimina la cabecera del tema Madrid
+\setbeamertemplate{section in head/foot}{} % Limpia la numeración de secciones
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\logo{%
+  \begin{tabular}{c}
+    \includegraphics[height=1.2cm]{EscudoU.png}
+  \end{tabular}%
+}
+
+% --- CONFIGURACIÓN DE COLORES INSTITUCIONALES ---
+\definecolor{UnicorGreen}{HTML}{024426}
+\definecolor{UnicorText}{HTML}{F9F9F9}
+\definecolor{UnicorWhite}{HTML}{FFFFFF}
+\definecolor{UnicorGold}{HTML}{D1B061}
+
+% Aplicación al fondo y texto general
+\setbeamercolor{background canvas}{bg=UnicorGreen}
+\setbeamercolor{normal text}{fg=UnicorText}
+
+% Aplicación a títulos y cabeceras
+\setbeamercolor{frametitle}{fg=UnicorWhite}
+\setbeamercolor{framesubtitle}{fg=UnicorWhite}
+
+% Aplicación a viñetas y estructura
+\setbeamercolor{structure}{fg=UnicorWhite}
+\setbeamercolor{itemize item}{fg=UnicorWhite}
+\setbeamercolor{itemize subitem}{fg=UnicorWhite}
+\setbeamercolor{enumerate item}{fg=UnicorWhite}
+
+% Forzar a LaTeX a repintar el texto general al iniciar el documento
+\AtBeginDocument{\usebeamercolor[fg]{normal text}}
+
+% Aplicación a hipervínculos
+\hypersetup{colorlinks=true, urlcolor=UnicorGold, linkcolor=UnicorWhite} 
+
+% --- ACTIVAR ESTILO DE BLOQUES Y SOMBRAS (ESTILO MADRID) ---
+\useinnertheme[shadow=true]{rounded}
+
+% --- COLORES DEL RECUADRO DEL TÍTULO PRINCIPAL ---
+\setbeamercolor{title}{bg=UnicorGold, fg=UnicorGreen}
+
+% --- COLORES PARA TEOREMAS, DEFINICIONES Y BLOQUES ---
+\setbeamercolor{block title}{bg=UnicorGold, fg=UnicorGreen}
+\setbeamercolor{block body}{bg=UnicorWhite, fg=UnicorGreen}
+
+% --- CAJAS DE CÓDIGO LEGIBLES SOBRE EL FONDO VERDE OSCURO ---
+\definecolor{shadecolor}{RGB}{248,248,248}
+
+\AtBeginDocument{
+  \author{%
+    \begin{tabular}{c}
+      Mario A. Morales Rivera \\
+      \footnotesize \texttt{mamorales@correo.unicordoba.edu.co} \\
+      \footnotesize Universidad de Córdoba
+    \end{tabular}
+  }
+  \institute{} 
+}
+
+% --- LIMPIAR DIAPOSITIVAS DE SECCIÓN (ELIMINAR "SECTION X") ---
+\setbeamertemplate{section page}{
+  \begin{center}
+    \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{title}
+      \usebeamerfont{title}\insertsection\par
+    \end{beamercolorbox}
+  \end{center}
+}
+
+% --- CORRECCIÓN DE COLOR Y TAMAÑO EN CAJAS DE CÓDIGO (KNITR/QUARTO) ---
+\definecolor{shadecolor}{RGB}{248,248,248}
+\definecolor{codefg}{HTML}{1A1A1A}
+\setlength{\FrameSep}{4pt}
+\setlength{\OuterFrameSep}{2pt}
+\makeatletter
+\AtBeginDocument{%
+  \ifdefined\Shaded
+    \appto\Shaded{\color{codefg}\scriptsize}%
+  \fi
+}
+\makeatother
+
+% --- EVITAR CONFLICTO DE ENTORNOS DE TEOREMA/EJEMPLO ENTRE BEAMER Y QUARTO ---
+
+\let\example\relax
+\let\endexample\relax
+\let\theorem\relax
+\let\endtheorem\relax
+\let\definition\relax
+\let\enddefinition\relax 
+\let\solution\relax
+\let\endsolution\relax
+
+
+
+

@@ -1,0 +1,550 @@
+---
+title: "Control de Flujo y Bucles en R"
+subtitle: "Ejecución condicional, vectorización, estructuras iterativas y simulación"
+date: today
+date-format: "DD/MM/YYYY"
+lang: es
+author: 
+  - name: Mario Morales
+    orcid: 0000-0001-8814-0179
+    email: mamorales@correo.unicordoba.edu.co
+    url: https://mariomorales.xyz/
+    affiliations:
+      - name: Universidad de Córdoba, Montería
+toc: true
+toc-depth: 1
+editor: source
+
+execute:
+  echo: true
+  warning: false
+  message: false
+
+format: 
+  revealjs:
+    theme: default 
+    css: estilos2.css
+    include-before-body: logo2.html
+    mainfont: "Arial" 
+    slide-level: 2
+    center: false
+    code-fold: true
+    slide-number: true
+    code-line-numbers: true
+    highlight-style: arrow
+    transition: fade
+    scrollable: true
+    chalkboard: true
+    fig-width: 6.5
+    fig-height: 3.5
+    fig-align: center
+
+  beamer:
+    aspectratio: 169
+    theme: default
+    fonttheme: default
+    fontsize: 10pt
+    navigation: horizontal
+    number-sections: false
+    slide-level: 2
+    keep-tex: true
+    highlight-style: tango
+    output-location: slide
+    fig-width: 5.8
+    fig-height: 2.8
+    fig-align: center
+    include-in-header: preambulo_unicor.tex
+---
+
+```{r}
+#| echo: false
+
+# 1. Forzar fondo blanco opaco en todos los dispositivos gráficos de R (PDF y PNG)
+knitr::opts_chunk$set(dev.args = list(bg = "white"))
+
+knitr::knit_hooks$set(bg_blanco = function(before, options, envir) {
+  if (before) par(bg = "white")
+})
+knitr::opts_chunk$set(bg_blanco = TRUE)
+
+# 2. Si compilamos a Beamer (LaTeX), separar cada gráfico en una diapositiva nueva
+if (knitr::is_latex_output()) {
+  knitr::opts_chunk$set(out.height = "82%", fig.align = "center")
+  
+  hook_plot_original <- knitr::knit_hooks$get("plot")
+  knitr::knit_hooks$set(plot = function(x, options) {
+    paste0(
+      "\n\n```{=latex}\n\\end{frame}\n\\begin{frame}[fragile]\n```\n\n",
+      hook_plot_original(x, options)
+    )
+  })
+}
+```
+
+## Panorama General y Objetivos
+
+En **R**, al igual que en otros lenguajes de programación científica, frecuentemente necesitamos alterar el orden secuencial de un algoritmo para:
+
+1. **Bifurcar el flujo de ejecución:** Ejecutar instrucciones sujetas al cumplimiento de condiciones lógicas (`if`, `else if`, `else` y `switch`).
+2. **Evaluar condiciones de forma vectorizada:** Transformar vectores completos mediante `ifelse()`.
+3. **Repetir bloques de código (Bucles):** Implementar ciclos indefinidos (`repeat`, `while`) o definidos (`for`) y controlarlos con `break` y `next`.
+4. **Aplicar en Estadística Computacional:** Simular variables aleatorias discretas, verificar el Teorema Central del Límite, evaluar cartas de control ($ARL$) e implementar remuestreo *Bootstrap*.
+
+# 1. Control de Flujo Condicional (`if`, `else`, `switch`)
+
+## La sentencia condicional `if`
+
+La forma más elemental de controlar el flujo de un programa es la instrucción `if`. Evalúa una **condición lógica de longitud 1** y ejecuta el bloque asociado únicamente si el resultado es `TRUE`:
+
+```r
+# Sintaxis para una sola instrucción
+if (condicion) instruccion
+
+# Sintaxis recomendada para una o varias instrucciones
+if (condicion) {
+  instruccion_1
+  instruccion_2
+}
+```
+
+- Si `condicion` se evalúa como `FALSE`, el código dentro de las llaves simplemente se omite.
+
+## Ejemplo: Verificación de una Matriz Cuadrada
+
+Dada una matriz $\mathbf{A}$, verificamos si el número de filas coincide con el de columnas (`nrow(A) == ncol(A)`) antes de calcular su traza $\text{tr}(\mathbf{A}) = \sum_{i=1}^n a_{ii}$:
+
+```{r}
+A <- matrix(c(1, -2,  3,
+              4, -5, -6,
+              7,  8,  9), nrow = 3, ncol = 3, byrow = TRUE)
+
+if (nrow(A) == ncol(A)) {
+  cat("La matriz A es cuadrada. Su traza es:", sum(diag(A)), "\n")
+}
+
+B <- matrix(c(0, 1, 0, -1, 0, 1, 0, 0), nrow = 2, byrow = TRUE)
+if (nrow(B) == ncol(B)) {
+  cat("La traza de B es:", sum(diag(B)), "\n") # No imprime nada porque es FALSE
+}
+```
+
+## Reglas Críticas sobre la Condición dentro de `if()`
+
+1. **Prohibición de valores faltantes (`NA`):** Pasar `NA` a un `if()` detiene la ejecución con un error. Siempre debe verificarse con `is.na()`:
+```{r}
+#| error: true
+valor <- NA
+if (valor) cat("Esto produce error\n")
+if (is.na(valor)) cat("Verificación correcta: el dato es faltante (NA)\n")
+```
+
+
+## Reglas Críticas sobre la Condición dentro de `if()`
+
+2. **La condición debe tener longitud exactamente igual a 1:**
+
+::: callout-important
+### Cambio desde R $\ge$ 4.2.0
+En versiones antiguas de R, pasar un vector de longitud $> 1$ como `if (c(TRUE, FALSE))` arrojaba una advertencia (*Warning*) y usaba solo el primer elemento. **En el R actual arroja un Error fatal.** Para combinar condiciones escalares en un `if`, use `&&` (AND) y `||` (OR).
+
+:::
+
+
+## Bifurcación completa: `if - else`
+
+Cuando necesitamos ejecutar un bloque de código si la condición es `TRUE` y un bloque alternativo si es `FALSE`, añadimos la cláusula `else`:
+
+```{r}
+set.seed(42)
+x <- c(3, 4, 1, 6, 7, 8, 1, 6)
+
+if (length(x) %% 2 == 0) {
+  cat("El vector tiene un número PAR de elementos (", length(x), ")\n", sep = "")
+} else {
+  cat("El vector tiene un número IMPAR de elementos\n")
+}
+```
+
+*(Nota de sintaxis: En scripts de R, la palabra `else` debe ubicarse en la misma línea donde cierra la llave `}` del `if` para que el intérprete no dé por terminada la sentencia).*
+
+## Asignación Condicional en Línea (Particularidad de R)
+
+En **R**, `if ... else` es en realidad una función que devuelve un valor. Esto permite asignar el resultado de toda la estructura directamente a una variable:
+
+```{r}
+set.seed(10)
+moneda <- sample(c("C", "S"), size = 1)
+
+# Forma clásica en otros lenguajes:
+if (moneda == "S") {
+  val_clasico <- 1
+} else {
+  val_clasico <- 0
+}
+
+# Forma compacta e idiomática en R:
+val_compacto <- if (moneda == "S") 1 else 0
+cat("Resultado:", moneda, "| Valor asignado:", val_compacto, "\n")
+```
+
+## Condiciones Múltiples Encadenadas: `else if`
+
+Para evaluar más de dos escenarios mutuamente excluyentes, encadenamos sentencias `else if`. Es fundamental **evaluar primero los casos especiales** (`NaN`, `Inf`):
+
+```{r}
+set.seed(123)
+r <- c(1.4, 0.0)
+x <- r[1] / r[2]
+
+if (is.nan(x)) {
+  cat("x es una indeterminación (NaN)\n")
+} else if (is.infinite(x)) {
+  cat("x es infinito (", x, ")\n", sep = "")
+} else if (x > 0) {
+  cat("x es estrictamente positivo\n")
+} else if (x < 0) {
+  cat("x es estrictamente negativo\n")
+} else {
+  cat("x es exactamente cero\n")
+}
+```
+
+## Validación de Argumentos: `stop()` y `warning()`
+
+Dentro de nuestras funciones estadísticas usamos `if` junto con `stop()` (para abortar ante entradas inválidas) o `warning()` (para advertir sin detener el cálculo):
+
+```{r}
+#| error: true
+traza <- function(X) {
+  if (!is.matrix(X)) stop("El objeto entregado no es una matriz.")
+  if (nrow(X) != ncol(X)) {
+    warning("La matriz no es cuadrada; se sumó la diagonal principal.")
+  }
+  return(sum(diag(X)))
+}
+
+M_rect <- matrix(1:6, nrow = 3, ncol = 2)
+traza(M_rect)
+traza(c(1, 2, 3)) # Provoca el error controlado por stop()
+```
+
+## Caso de Estudio: Media Aritmética para Datos Agrupados
+
+Programamos una función que recibe un objeto de clase `"histogram"` (generado por `hist()`) o un vector numérico, y calcula la media aproximada por marcas de clase:
+$$\bar{X}_a = \frac{\sum_{i=1}^k M_i \cdot f_i}{n}$$
+
+```{r}
+media_agrupados <- function(h) {
+  if (is.numeric(h)) h <- hist(h, plot = FALSE)
+  if (!inherits(h, "histogram")) {
+    stop("Se requiere un objeto de clase 'histogram' o un vector numérico.")
+  }
+  sum(h$mids * h$counts) / sum(h$counts)
+}
+
+set.seed(2026)
+muestra <- rnorm(100, mean = 10, sd = 1)
+cat("Media muestral exacta:", round(mean(muestra), 4), 
+    "| Media agrupada:", round(media_agrupados(muestra), 4), "\n")
+```
+
+## Selección Múltiple con `switch()`
+
+Cuando una variable de control se compara contra múltiples nombres exactos (cadenas de texto) o posiciones enteras, `switch()` es más legible y limpio que anidar muchos `else if`:
+
+```{r}
+calcular_parametro <- function(tipo) {
+  switch(
+    tipo,
+    alpha = 1,
+    beta  = sqrt(4),
+    gamma = {
+      a <- sin(pi / 3)
+      4 * a^2
+    },
+    "Opción no reconocida" # Valor por defecto (sin nombre) si ninguno coincide
+  )
+}
+
+c(alpha = calcular_parametro("alpha"), 
+  gamma = calcular_parametro("gamma"), 
+  otro  = calcular_parametro("delta"))
+```
+
+## Aplicación: Simulador de Distribuciones con `switch()`
+
+Comparamos la elegancia de `switch()` para generar $n$ números aleatorios según la familia de distribución solicitada (`"Norm"`, `"Unif"` o `"Expon"`):
+
+```{r}
+datos_aleatorios <- function(n = 10, distrib = "Norm") {
+  switch(
+    distrib,
+    Norm  = rnorm(n, mean = 0, sd = 1),
+    Unif  = runif(n, min = 0, max = 1),
+    Expon = rexp(n, rate = 1),
+    stop("La distribución debe pertenecer a: c('Norm', 'Unif', 'Expon')")
+  )
+}
+
+set.seed(7)
+round(datos_aleatorios(5, distrib = "Expon"), 4)
+```
+
+# 2. Ejecución Condicional Vectorizada (`ifelse`)
+
+## La función vectorizada `ifelse()`
+
+Dado que las operaciones en **R** son vectorizadas, disponemos de `ifelse(test, yes, no)` para evaluar un **vector completo de condiciones** elemento a elemento:
+
+- `test`: Vector lógico (o de `1` y `0`).
+- `yes`: Valores devueltos en las posiciones donde `test` es `TRUE`.
+- `no`: Valores devueltos en las posiciones donde `test` es `FALSE`.
+
+```{r}
+set.seed(15)
+lanzamientos <- rbinom(n = 8, size = 1, prob = 0.5)
+etiquetas <- ifelse(lanzamientos == 1, "Sello", "Cara")
+
+nums <- c(3, 4, 1, 6, 7, 8, NA)
+paridad <- ifelse(nums %% 2 == 0, "Par", "Impar") # Los NA se preservan como NA
+rbind(Numeros = nums, Paridad = paridad)
+```
+
+## Aplicación Estadística: Evaluación de una FDA por Tramos
+
+El número de errores $X$ en un byte tiene la siguiente Función de Distribución Acumulada ($F_X(x) = P(X \le x)$):
+$$F_X(x) = \begin{cases} 0, & x < 1 \\ 0.7, & 1 \le x < 4 \\ 0.9, & 4 \le x < 7 \\ 1, & x \ge 7 \end{cases}$$
+
+Si usamos `if / else if`, la función solo sirve para un escalar. Con **`ifelse()` anidado** obtenemos una función totalmente vectorizada (nota: usamos `&` simple y no `&&`):
+
+```{r}
+F_dist <- function(x) {
+  ifelse(x < 1, 0,
+    ifelse(x < 4, 0.7,
+      ifelse(x < 7, 0.9, 1)
+    )
+  )
+}
+
+puntos <- c(0.5, 1, 2.5, 4, 5, 7, 10)
+rbind(x = puntos, "F_X(x)" = F_dist(puntos))
+```
+
+# 3. Estructuras Repetitivas: Bucles `repeat`, `while` y `for`
+
+## El Bucle `repeat` y las sentencias `break` / `next`
+
+- **`repeat`** ejecuta un bloque de código infinitamente hasta encontrar explícitamente la instrucción **`break`** (equivale al ciclo *do-while* de otros lenguajes: **siempre se ejecuta al menos una vez**).
+- **`next`** omite el resto de la iteración actual y salta inmediatamente a la siguiente.
+
+```{r}
+set.seed(19)
+acciones <- c("Estudiar", "Ver TV", "Jugar", "Robar un banco", "Parar")
+
+repeat {
+  act <- sample(acciones, 1)
+  if (act == "Robar un banco") {
+    cat(" -> [Omitido con next]:", act, "\n")
+    next
+  }
+  cat("Acción ejecutada:", act, "\n")
+  if (act == "Parar") break
+}
+```
+
+## Simulación de una V.A. Geométrica con `repeat`
+
+:::{#exm-GeometricaRepeat}
+Se inspeccionan latas de una línea de llenado donde la probabilidad de incumplir especificaciones es $p = 0.20$. ¿Cuántas latas se inspeccionan hasta hallar la primera defectuosa?
+:::
+
+```{r}
+set.seed(42)
+p <- 0.20
+x <- 0 # Contador de inspecciones
+
+repeat {
+  resultado <- sample(c("Cumple", "NoCumple"), size = 1, prob = c(1 - p, p))
+  x <- x + 1
+  cat("Inspección", x, ":", resultado, "\n")
+  if (resultado == "NoCumple") break
+}
+cat("Total de latas examinadas (Geométrica):", x, "\n")
+```
+
+## El Bucle `while`
+
+A diferencia de `repeat`, el bucle **`while (condicion)`** evalúa la condición **antes** de entrar al cuerpo del ciclo. Si la condición es `FALSE` desde el inicio, el bloque **nunca se ejecuta**.
+
+- **Regla práctica:** Si el código debe ejecutarse mínimo una vez, use `repeat`; de lo contrario, use `while`.
+
+```{r}
+set.seed(42)
+p <- 0.20
+x <- 0
+resultado <- "Cumple"
+
+while (resultado == "Cumple") {
+  resultado <- sample(c("Cumple", "NoCumple"), size = 1, prob = c(1 - p, p))
+  x <- x + 1
+}
+cat("Ensayos realizados hasta el primer fallo (con while):", x, "\n")
+```
+
+## El Bucle `for`
+
+El bucle **`for`** se emplea cuando conocemos de antemano sobre qué secuencia de elementos deseamos iterar. Recorre un vector o lista asignando a la variable **iteradora** un elemento en cada paso:
+
+```{r}
+# 1. Iterando sobre secuencias numéricas y caracteres
+for (i in 1:3) {
+  cat("Mes", i, ":", month.name[i], "| Cuadrado:", i^2, "\n")
+}
+
+# 2. Uso de next para saltar negativos al calcular raíces cuadradas
+valores <- c(4, -1, 9, -4, 16)
+for (v in valores) {
+  if (v < 0) next
+  cat("Raíz de", v, "=", sqrt(v), "  ")
+}
+```
+
+## Buenas Prácticas en R: Vectorización y Pre-asignación
+
+Los bucles `for` en R tienen fama de lentos cuando se usan incorrectamente:
+
+1. **Prefiera siempre operaciones vectorizadas:**
+   - Para filtrar números pares: `x[x %% 2 == 0]` es órdenes de magnitud más rápido que recorrer `x` con un `for`.
+2. **Pre-asigne siempre la memoria antes de un bucle:**
+   - **Mala práctica (crecimiento dinámico):** `medias <- numeric(0)` y hacer `medias[i] <- ...` obliga a R a clonar el vector entero en cada iteración.
+   - **Buena práctica (pre-asignación):** Crear el vector con su longitud definitiva `medias <- numeric(N)` antes de iniciar el `for`.
+
+# 4. Aplicaciones en Estadística Computacional
+
+## 1. Simulación Monte Carlo de una Distribución Binomial
+
+Simulamos el lanzamiento de $n = 4$ monedas equilibradas ($p = 0.5$), contamos el número de sellos y repetimos el experimento $R = 10000$ veces para contrastar las frecuencias empíricas frente a las teóricas:
+
+```{r}
+set.seed(123)
+n <- 4; p <- 0.5; R <- 10000
+y <- numeric(R) # Vector pre-asignado de longitud R
+
+for (j in 1:R) {
+  monedas <- sample(c("C", "S"), size = n, replace = TRUE, prob = c(1 - p, p))
+  y[j] <- sum(monedas == "S")
+}
+
+rbind(Empirica = prop.table(table(y)),
+      Teorica  = round(dbinom(0:n, size = n, prob = p), 4))
+```
+
+## 2. Verificación del Teorema Central del Límite (`for` anidados)
+
+Generamos $M = 400$ muestras de una distribución $\text{Uniforme}(-2, 2)$ para distintos tamaños muestrales $n \in \{5, 20, 60, 120\}$ usando dos bucles `for` anidados:
+
+```{r}
+#| fig-width: 7.5
+#| fig-height: 4.0
+set.seed(2026)
+M <- 400
+tamanos_n <- c(5, 20, 60, 120)
+par(mfrow = c(2, 2), mar = c(3.5, 3.5, 2.2, 1))
+
+for (n in tamanos_n) {
+  medias <- numeric(M)
+  for (i in 1:M) {
+    medias[i] <- mean(runif(n, min = -2, max = 2))
+  }
+  hist(medias, freq = FALSE, col = "skyblue", border = "white",
+       main = paste("Distribución de medias (n =", n, ")"), xlab = "Media muestral")
+  curve(dnorm(x, mean = 0, sd = sqrt(16 / (12 * n))), col = "red", lwd = 2, add = TRUE)
+}
+```
+
+## 3. Estimación Bootstrap No Paramétrica
+
+Dada una muestra pequeña de tamaño $n$ de una población desconocida, extraemos $B = 1000$ muestras con reemplazo de tamaño $n$ para estimar el error estándar de la media ($\hat{SE}_{\text{boot}}$):
+
+```{r}
+#| fig-width: 6.5
+#| fig-height: 3.4
+set.seed(99)
+estaturas <- c(1.82, 1.64, 1.65, 1.64, 1.76, 1.65, 1.57, 1.60, 1.62, 1.70)
+n <- length(estaturas); B <- 1000
+medias_boot <- numeric(B)
+
+for (i in 1:B) {
+  medias_boot[i] <- mean(sample(estaturas, size = n, replace = TRUE))
+}
+
+hist(medias_boot, col = "steelblue", border = "white",
+     main = paste("Distribución Bootstrap (Media =", round(mean(medias_boot), 4), 
+                  "| SE =", round(sd(medias_boot), 4), ")"),
+     xlab = "Medias Bootstrap (m)")
+abline(v = mean(estaturas), col = "red", lwd = 2, lty = 2)
+```
+
+## 4. Longitud de Corrida ($ARL$) en Carta de Control $\bar{X}$
+
+Combinamos **`for`** y **`while`** para simular una carta de control Shewhart $\bar{X}$ ($n=4$, $\mu=0$, $\sigma=1$, límites $\pm 3\sigma/\sqrt{n}$) cuando ocurre un desplazamiento $\delta = 0.7\sigma$ en la media del proceso:
+
+```{r}
+#| fig-width: 7.0
+#| fig-height: 3.4
+set.seed(45)
+n <- 4; mu <- 0; sigma <- 1; delta <- 0.7
+LCI <- mu - 3 * sigma / sqrt(n); LCS <- mu + 3 * sigma / sqrt(n)
+
+# Simulación de una corrida hasta salir de control
+medias_proceso <- numeric(0); en_control <- TRUE; t_corrida <- 0
+while (en_control) {
+  t_corrida <- t_corrida + 1
+  x_bar <- mean(rnorm(n, mean = mu + delta, sd = sigma))
+  medias_proceso[t_corrida] <- x_bar
+  en_control <- (x_bar > LCI) && (x_bar < LCS)
+}
+
+plot(medias_proceso, type = "b", pch = 19, col = "navy",
+     ylim = c(LCI - 0.3, LCS + 0.5), xlab = "Número de muestra (t)", ylab = "Media",
+     main = paste("Carta X-barra: Señal de fuera de control en corrida t =", t_corrida))
+abline(h = c(LCI, LCS), col = "red", lty = 2, lwd = 2)
+abline(h = mu, col = "darkgreen", lwd = 1.5)
+```
+
+## Cálculo Monte Carlo del $ARL$ Promedio (`for` + `while`)
+
+Repitiendo el ciclo `while` anterior $m = 1000$ veces dentro de un bucle `for`, estimamos la Longitud Promedio de Corrida ($ARL_1$ con $\delta = 0.7$):
+
+```{r}
+set.seed(101)
+m <- 1000
+longitudes <- numeric(m)
+
+for (j in 1:m) {
+  cont <- 0
+  cond <- TRUE
+  while (cond) {
+    cont <- cont + 1
+    media_m <- mean(rnorm(n, mean = mu + delta, sd = sigma))
+    cond <- (media_m > LCI) && (media_m < LCS)
+  }
+  longitudes[j] <- cont
+}
+
+cat("ARL_1 estimado (Monte Carlo):", round(mean(longitudes), 2), "corridas |",
+    "ARL_1 teórico:", round(1 / (pnorm(LCI, mu + delta, sigma/sqrt(n)) + 
+                                pnorm(LCS, mu + delta, sigma/sqrt(n), lower.tail = FALSE)), 2), "\n")
+```
+
+# 5. Ejercicios Propuestos
+
+## Ejercicios de Práctica Computacional
+
+1. **Simulación de una Binomial Negativa (`repeat` / `while`):**
+   - Modifique el código de inspección de latas defectuosas ($p = 0.10$) para que el experimento no se detenga en el primer fallo, sino cuando se acumulen exactamente $r = 3$ latas que no cumplen las especificaciones.
+2. **Medidas de Tendencia Central para Datos Agrupados:**
+   - Extienda la función `media_agrupados()` para programar las funciones `mediana_agrupados(h)` y `moda_agrupados(h)` a partir de los componentes `breaks`, `counts` y `mids` de un objeto `hist()`.
+3. **Convergencia de la Serie Geométrica (`for`):**
+   - Verifique computacionalmente que $\sum_{x=1}^n (1-p)^{x-1}p \to 1$ cuando $n \to \infty$, evaluando y graficando la suma parcial para una malla de valores `n <- seq(10, 500, by = 10)` con $p = 0.02$.
+   

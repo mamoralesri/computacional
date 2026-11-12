@@ -1,0 +1,584 @@
+---
+title: "Inferencia Estadística con R"
+subtitle: "Intervalos de confianza, pruebas de hipótesis, normalidad y potencia"
+date: today
+date-format: "DD/MM/YYYY"
+lang: es
+author: 
+  - name: Mario Morales
+    orcid: 0000-0001-8814-0179
+    email: mamorales@correo.unicordoba.edu.co
+    url: https://mariomorales.xyz/
+    affiliations:
+      - name: Universidad de Córdoba, Montería
+execute:
+  echo: true
+  warning: false
+  message: false
+
+format: 
+  revealjs:
+    theme: default 
+    css: estilos2.css
+    include-before-body: logo2.html
+    mainfont: "Arial" 
+    slide-level: 2
+    center: false
+    code-fold: true
+    slide-number: true
+    code-line-numbers: true
+    highlight-style: arrow
+    transition: fade
+    scrollable: true
+    chalkboard: true
+    fig-width: 6.5
+    fig-height: 3.5
+    fig-align: center
+
+  beamer:
+    aspectratio: 169
+    theme: default
+    fonttheme: default
+    fontsize: 10pt
+    navigation: horizontal
+    number-sections: false
+    slide-level: 2
+    keep-tex: true
+    highlight-style: tango
+    output-location: slide
+    fig-width: 5.8
+    fig-height: 2.8
+    fig-align: center
+    include-in-header: preambulo_unicor.tex
+---
+
+
+```{r}
+#| echo: false
+
+# 1. Forzar fondo blanco opaco en todos los dispositivos gráficos de R (PDF y PNG)
+knitr::opts_chunk$set(dev.args = list(bg = "white"))
+
+# Hook para asegurar que R base (plot, hist, qqnorm, etc.) use siempre lienzo blanco
+knitr::knit_hooks$set(bg_blanco = function(before, options, envir) {
+  if (before) par(bg = "white")
+})
+knitr::opts_chunk$set(bg_blanco = TRUE)
+
+# 2. Si compilamos a Beamer (LaTeX), separar el gráfico en una diapositiva nueva
+if (knitr::is_latex_output()) {
+  knitr::opts_chunk$set(out.height = "82%", fig.align = "center")
+  
+  hook_plot_original <- knitr::knit_hooks$get("plot")
+  knitr::knit_hooks$set(plot = function(x, options) {
+    paste0(
+      "\n\n```{=latex}\n\\end{frame}\n\\begin{frame}[fragile]\n```\n\n",
+      hook_plot_original(x, options)
+    )
+  })
+}
+``` 
+
+
+
+
+## Ecosistema de R para Inferencia Estadística
+
+Una de las grandes ventajas de **R** es que sus funciones de inferencia calculan **simultáneamente** el estadístico de prueba, el valor-$p$, la estimación puntual y el **intervalo de confianza** (bilateral o unilateral):
+
+1. **Paquete `stats` (R base):** Incluye de forma nativa `t.test()`, `prop.test()`, `binom.test()`, `var.test()`, `bartlett.test()`, `shapiro.test()` y `power.t.test()`.
+2. **Paquete `BSDA` (o `PASWR2`):** Proporciona `z.test()`, `zsum.test()` y `tsum.test()`, ideales cuando el problema entrega datos resumidos ($\bar{x}, s, n$) o varianzas poblacionales conocidas.
+3. **Paquete `nortest`:** Amplía las pruebas de normalidad con `lillie.test()` (Kolmogorov-Smirnov corregida) y `ad.test()` (Anderson-Darling).
+4. **Paquete `EnvStats` y `car`:** Aportan `varTest()` para inferencia en una varianza ($\sigma^2$) y `leveneTest()` para homocedasticidad robusta.
+
+# 1. Verificación del Supuesto de Normalidad
+
+## Importancia y Métodos Gráficos en R
+
+Los procedimientos paramétricos ($Z$, $t$, $\chi^2$, $F$) requieren que los datos provengan de una distribución aproximadamente normal, especialmente cuando el tamaño de muestra $n$ es pequeño.
+
+- **Gráfico Cuantil-Cuantil (`qqnorm` y `qqline`):** Grafica los cuantiles muestrales frente a los cuantiles teóricos de una $N(0,1)$.
+- **Función de Distribución Empírica (`ecdf`):** Compara la curva escalonada muestral $F_n(x)$ con la curva teórica `pnorm`.
+- **Histograma con densidad superpuesta:** Permite inspeccionar simetría, modas y colas.
+
+## Gráfico QQ-Plot: Muestra Exponencial vs Normal
+
+Si simulamos $n = 100$ datos de una distribución exponencial y los confrontamos contra la campana normal, observamos una clara desviación sistemática de la recta:
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.3
+#| fig-align: center
+set.seed(123)
+x_sim <- rexp(100, rate = 1)
+
+qqnorm(x_sim, main = "QQ-Plot: Muestra Exponencial vs Normal",
+       xlab = "Cuantiles teóricos N(0,1)", ylab = "Cuantiles muestrales",
+       pch = 19, col = "steelblue")
+qqline(x_sim, col = "red", lwd = 2)
+```
+
+## Caso de Estudio: Aleación de Aluminio-Litio
+
+**Ejemplo (Montgomery & Runger):** Se evalúa la resistencia a la tensión (psi) de $n = 80$ muestras de una aleación de aluminio-litio para elementos estructurales de aeronaves.
+
+```{r}
+x_al <- c(
+  105,  97, 245, 163, 207, 134, 218, 199, 160, 196, 221, 154, 228, 131, 180, 178,
+  157, 151, 175, 201, 183, 153, 174, 154, 190,  76, 101, 142, 149, 200, 186, 174,
+  199, 115, 193, 167, 171, 163,  87, 176, 121, 120, 181, 160, 194, 184, 165, 145,
+  160, 150, 181, 168, 158, 208, 133, 135, 172, 171, 237, 170, 180, 167, 176, 158,
+  156, 229, 158, 148, 150, 118, 143, 141, 110, 133, 123, 146, 169, 158, 135, 149
+)
+summary(x_al)
+```
+
+## Histograma y Densidad Normal Ajustada
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.3
+#| fig-align: center
+hist(x_al, freq = FALSE, col = "skyblue", border = "white",
+     main = "Resistencia a la tensión (psi) vs Densidad Normal",
+     xlab = "Resistencia (psi)", ylab = "Densidad")
+curve(dnorm(x, mean = mean(x_al), sd = sd(x_al)), 
+      col = "red", lwd = 2.5, add = TRUE)
+legend("topright", legend = c("Muestra", "Ajuste Normal"),
+       fill = c("skyblue", NA), border = c("white", NA),
+       lty = c(NA, 1), lwd = c(NA, 2.5), col = c(NA, "red"), bty = "n")
+```
+
+## QQ-Plot y Distribución Empírica (`ecdf`)
+
+```{r}
+#| fig-width: 8.5
+#| fig-height: 4.2
+#| fig-align: center
+#| results: hide
+par(mfrow = c(1, 2))
+
+# 1. Gráfico Cuantil-Cuantil
+qqnorm(x_al, main = "QQ-Plot Normal", pch = 19, col = "steelblue")
+qqline(x_al, col = "red", lwd = 2)
+
+# 2. FDA Empírica vs Teórica
+plot(ecdf(x_al), main = "FDA Empírica vs Teórica", 
+     xlab = "psi", ylab = "Probabilidad acumulada", col = "black")
+curve(pnorm(x, mean = mean(x_al), sd = sd(x_al)), 
+      col = "red", lwd = 2, lty = 2, add = TRUE)
+```
+
+## Pruebas Formales de Normalidad en R
+
+Para contrastar $H_0: X \sim N(\mu, \sigma^2)$ contra $H_1: X \nsim N(\mu, \sigma^2)$, contamos con las siguientes funciones en R:
+
+| Prueba | Función y Paquete | Observación metodológica |
+| :--- | :--- | :--- |
+| **Shapiro-Wilk** | `shapiro.test(x)` (`stats`) | Nativa en R; excelente potencia para $3 \le n \le 5000$. |
+| **Lilliefors (KS)** | `lillie.test(x)` (`nortest`) | Corrige `ks.test` cuando $\mu$ y $\sigma$ se estiman de la muestra. |
+| **Anderson-Darling** | `ad.test(x)` (`nortest`) | Mayor sensibilidad en las colas de la distribución. |
+| **Jarque-Bera / D'Agostino** | `jarque.bera.test(x)` (`tseries`) | Basada en asimetría y curtosis muestral. |
+
+## Ejecución de las Pruebas de Normalidad en R
+
+```{r}
+# 1. Prueba de Shapiro-Wilk (R base)
+shapiro.test(x_al)
+
+# 2. Prueba de Anderson-Darling y Lilliefors (si está instalado 'nortest')
+if (requireNamespace("nortest", quietly = TRUE)) {
+  print(nortest::ad.test(x_al))
+  print(nortest::lillie.test(x_al))
+}
+```
+
+::: callout-warning
+### Cuidado con `ks.test(x, "pnorm", mean(x), sd(x))`
+Al igual que en Python, en R no se debe usar `ks.test()` pasándole la media y desviación muestral porque los valores críticos cambian; se debe emplear `nortest::lillie.test(x)`.
+:::
+
+# 2. Conceptos Generales: Hipótesis, Errores y Potencia
+
+## Estructura de una Prueba y Tipos de Alternativa
+
+Una **hipótesis estadística** es una proposición sobre uno o más parámetros poblacionales. Para un parámetro $\theta$ y un valor hipotético $\theta_0$, la opción `alternative` en todas las funciones de R define tanto la cola de la prueba como la forma del intervalo de confianza $(1-\alpha)100\%$:
+
+| Tipo de sistema | Hipótesis Alternativa ($H_1$) | Argumento en R | Región de rechazo | Intervalo de confianza en R |
+| :--- | :--- | :--- | :--- | :--- |
+| **Bilateral** | $H_1: \theta \neq \theta_0$ | `"two.sided"` |Dos colas ($\alpha/2$) | $[L_i, \; L_s]$ |
+| **Cola superior** | $H_1: \theta > \theta_0$ | `"greater"` | Cola derecha ($\alpha$) | $[L_i, \; \infty)$ (Unilateral inferior) |
+| **Cola inferior** | $H_1: \theta < \theta_0$ | `"less"` | Cola izquierda ($\alpha$) | $(-\infty, \; L_s]$ (Unilateral superior) |
+
+## Errores Tipo I ($\alpha$), Tipo II ($\beta$) y Potencia ($1-\beta$)
+
+- **Error Tipo I ($\alpha$):** Rechazar $H_0$ cuando $H_0$ es verdadera: $\alpha = P(\text{Rechazar } H_0 \mid H_0 \text{ cierta})$.
+- **Error Tipo II ($\beta$):** No rechazar $H_0$ cuando $H_0$ es falsa: $\beta = P(\text{No rechazar } H_0 \mid H_1 \text{ cierta})$.
+- **Potencia de la prueba ($\pi = 1 - \beta$):** Probabilidad de rechazar correctamente $H_0$ cuando la alternativa es verdadera.
+
+:::{#exm-PropulsorErrores}
+La rapidez de combustión de un propulsor sigue una distribución normal con $\sigma = 2.5\text{ cm/s}$. Se desea probar $H_0: \mu = 50$ vs $H_1: \mu \neq 50$ con $n = 10$ especímenes, aceptando $H_0$ si $48.5 \le \bar{X} \le 51.5$. Calcule en R: (a) $\alpha$, y (b) $\beta$ si en realidad $\mu = 52$.
+:::
+
+## Cálculo Computacional de $\alpha$ y $\beta$ en R
+
+```{r}
+mu0 <- 50; sigma <- 2.5; n <- 10
+ee <- sigma / sqrt(n)
+
+# 1. Probabilidad de Error Tipo I (alpha): P(X_bar < 48.5 o X_bar > 51.5 | mu = 50)
+alpha <- pnorm(48.5, mean = mu0, sd = ee) + 
+         pnorm(51.5, mean = mu0, sd = ee, lower.tail = FALSE)
+
+# 2. Probabilidad de Error Tipo II (beta) cuando el verdadero mu = 52:
+# P(48.5 <= X_bar <= 51.5 | mu = 52)
+mu_real <- 52
+beta_n10 <- pnorm(51.5, mean = mu_real, sd = ee) - 
+            pnorm(48.5, mean = mu_real, sd = ee)
+
+# 3. ¿Qué ocurre si aumentamos la muestra a n = 16?
+ee_16 <- sigma / sqrt(16)
+beta_n16 <- pnorm(51.5, mean = mu_real, sd = ee_16) - 
+            pnorm(48.5, mean = mu_real, sd = ee_16)
+
+cat(sprintf("Con n = 10: alpha = %.4f | beta = %.4f | Potencia = %.4f\n", 
+            alpha, beta_n10, 1 - beta_n10))
+cat(sprintf("Con n = 16: beta disminuye a %.4f | Potencia sube a %.4f\n", 
+            beta_n16, 1 - beta_n16))
+```
+
+## Función de Potencia y Curvas en R
+
+Para probar $H_0: \mu = 20$ vs $H_1: \mu > 20$ con $n = 49$ y $\sigma = 0.75$, evaluamos la función de potencia $\pi(\mu) = P_\mu(\bar{X} > x_0)$ para tres valores críticos: $x_0 \in \{20.27, 20.24, 20.21\}$:
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.0
+#| fig-align: center
+medias <- seq(19.9, 20.6, length.out = 300)
+ee <- 0.75 / sqrt(49)
+
+pot1 <- pnorm(20.27, mean = medias, sd = ee, lower.tail = FALSE)
+pot2 <- pnorm(20.24, mean = medias, sd = ee, lower.tail = FALSE)
+pot3 <- pnorm(20.21, mean = medias, sd = ee, lower.tail = FALSE)
+
+plot(medias, pot1, type = "l", lwd = 2, col = "blue",
+     xlab = expression(mu), ylab = expression(pi(mu)),
+     main = "Curvas de la Función de Potencia")
+lines(medias, pot2, lwd = 2, col = "red", lty = 2)
+lines(medias, pot3, lwd = 2, col = "darkgreen", lty = 3)
+abline(v = 20, lty = 4, col = "gray40")
+legend("topleft", legend = c("x0 = 20.27", "x0 = 20.24", "x0 = 20.21"),
+       col = c("blue", "red", "darkgreen"), lty = 1:3, lwd = 2, bty = "n")
+```
+
+# 3. Inferencia sobre la Media con $\sigma^2$ Conocida (Pruebas Z)
+
+## Intervalo y Prueba Z para Una Muestra
+
+Cuando conocemos la varianza poblacional $\sigma^2$, el estadístico de prueba e intervalo de confianza bilateral al $(1-\alpha)100\%$ son:
+$$Z_0 = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}} \sim N(0,1), \qquad \bar{X} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}$$
+
+:::{#exm-ConcretoZ}
+Un ingeniero analiza la resistencia a la compresión de un material ($H_0: \mu = 3500$ vs $H_1: \mu \neq 3500$) con varianza conocida $\sigma^2 = 1000\text{ psi}^2$. En una muestra de $n = 12$ especímenes obtiene $\bar{x} = 3250\text{ psi}$. Use $\alpha = 0.05$.
+:::
+
+## Solución en R con `BSDA::zsum.test` y R Base
+
+En R utilizamos la función `zsum.test()` del paquete **`BSDA`** (sucesor de `PASWR`), la cual entrega la prueba de hipótesis y el intervalo de confianza simultáneamente:
+
+```{r}
+# 1. Cálculo directo en R base
+n <- 12; xbar <- 3250; mu0 <- 3500; sigma <- sqrt(1000); alpha <- 0.05
+z0 <- (xbar - mu0) / (sigma / sqrt(n))
+pval <- 2 * pnorm(abs(z0), lower.tail = FALSE)
+ic <- xbar + c(-1, 1) * qnorm(1 - alpha/2) * (sigma / sqrt(n))
+cat(sprintf("R base -> Z0 = %.4f | p-valor = %.4e | IC 95%%: [%.3f, %.3f]\n\n", 
+            z0, pval, ic[1], ic[2]))
+
+# 2. Usando zsum.test del paquete BSDA
+if (requireNamespace("BSDA", quietly = TRUE)) {
+  BSDA::zsum.test(mean.x = 3250, sigma.x = sqrt(1000), n.x = 12,
+                  mu = 3500, alternative = "two.sided", conf.level = 0.95)
+}
+```
+
+## Intervalos y Pruebas Z Unilaterales en R
+
+Cambiando el argumento `alternative` en `zsum.test` obtenemos los intervalos unilaterales al $99\%$ ($\alpha = 0.01$):
+
+```{r}
+if (requireNamespace("BSDA", quietly = TRUE)) {
+  # Unilateral superior: (-Inf, Ls] -> alternative = "less"
+  res_less <- BSDA::zsum.test(mean.x = 3250, sigma.x = sqrt(1000), n.x = 12,
+                              mu = 3500, alternative = "less", conf.level = 0.99)
+  cat("IC 99% Unilateral Superior:", res_less$conf.int, "\n")
+  
+  # Unilateral inferior: [Li, Inf) -> alternative = "greater"
+  res_great <- BSDA::zsum.test(mean.x = 3250, sigma.x = sqrt(1000), n.x = 12,
+                               mu = 3500, alternative = "greater", conf.level = 0.99)
+  cat("IC 99% Unilateral Inferior:", res_great$conf.int, "\n")
+}
+```
+
+## Inferencia Z para Dos Medias ($\sigma_1^2, \sigma_2^2$ conocidas o $n_1, n_2 \ge 30$)
+
+Para comparar dos poblaciones independientes con varianzas conocidas (o muestras grandes), el pivote y el intervalo son:
+$$Z_0 = \frac{(\bar{X}_1 - \bar{X}_2) - \delta_0}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}}, \qquad (\bar{X}_1 - \bar{X}_2) \pm z_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}$$
+
+```{r}
+# Ejemplo: Comparación de dos diseños de producción (n1 = n2 = 150, alpha = 0.01)
+# Viejo diseño: media = 3.51, s = 0.79 | Nuevo diseño: media = 3.32, s = 0.73
+if (requireNamespace("BSDA", quietly = TRUE)) {
+  BSDA::zsum.test(mean.x = 3.51, sigma.x = 0.79, n.x = 150,
+                  mean.y = 3.32, sigma.y = 0.73, n.y = 150,
+                  mu = 0, alternative = "two.sided", conf.level = 0.99)
+}
+```
+
+*Como el intervalo de confianza al $99\%$ $[-0.0362, \; 0.4162]$ contiene al cero (y el valor-$p > 0.01$), no existe diferencia significativa entre ambos diseños.*
+
+# 4. Inferencia sobre la Media con $\sigma^2$ Desconocida (Pruebas T)
+
+## Prueba T e IC para Una Muestra (`t.test`)
+
+Cuando la población es normal con varianza $\sigma^2$ **desconocida**, estimamos $\sigma$ mediante la desviación muestral $S$ y empleamos la distribución $t$ de Student con $n-1$ grados de libertad:
+$$T_0 = \frac{\bar{X} - \mu_0}{S/\sqrt{n}} \sim t_{n-1}, \qquad \bar{X} \pm t_{\alpha/2, n-1}\frac{S}{\sqrt{n}}$$
+
+:::{#exm-ConcretoT}
+Se examinan $n = 12$ especímenes de concreto: `2216, 2237, 2249, 2204, 2225, 2301, 2281, 2263, 2318, 2255, 2275, 2295`. Pruebe $H_0: \mu = 2250$ vs $H_1: \mu \neq 2250$ y estime $\mu$ con una confianza del $95\%$.
+:::
+
+## Ejecución con `t.test()` en R
+
+La función nativa `t.test()` recibe el vector de datos y entrega tanto el contraste de hipótesis como el intervalo de confianza exacto:
+
+```{r}
+x <- c(2216, 2237, 2249, 2204, 2225, 2301, 2281, 2263, 2318, 2255, 2275, 2295)
+
+# Prueba bilateral e IC del 95% en una sola llamada
+res_t1 <- t.test(x, mu = 2250, alternative = "two.sided", conf.level = 0.95)
+res_t1
+```
+
+
+## Extracción programática de componentes del objeto 'htest'
+
+```{r}
+#| echo: true 
+cat(sprintf("Estadístico t = %.4f | p-valor = %.4f | IC 95%%: [%.3f, %.3f]\n",
+            res_t1$statistic, res_t1$p.value, res_t1$conf.int[1], res_t1$conf.int[2]))
+```
+
+## Dos Muestras Independientes: Varianzas Iguales ($\sigma_1^2 = \sigma_2^2$)
+
+Si las poblaciones son independientes y asumimos varianzas iguales (`var.equal = TRUE`), se emplea la varianza ponderada común $S_p^2 = \frac{(n_1-1)S_1^2 + (n_2-1)S_2^2}{n_1+n_2-2}$ con $v = n_1 + n_2 - 2$ grados de libertad:
+$$T_0 = \frac{(\bar{X}_1 - \bar{X}_2) - \delta_0}{S_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}} \sim t_{n_1+n_2-2}$$
+
+```{r}
+# Ejemplo: Comparación de la resistencia de dos materiales (n1 = n2 = 10)
+m1 <- c(9.9, 9.4, 9.3, 9.6, 10.2, 10.6, 10.3, 10.0, 10.3, 10.1)
+m2 <- c(10.2, 10.6, 10.7, 10.4, 10.5, 10.0, 10.2, 10.7, 10.4, 10.3)
+
+t.test(m1, m2, var.equal = TRUE, alternative = "two.sided", conf.level = 0.95)
+```
+
+
+
+## Dos Muestras Independientes: Varianzas Distintas ($\sigma_1^2 \neq \sigma_2^2$)
+
+Cuando no se puede suponer homocedasticidad, R aplica **por defecto** (`var.equal = FALSE`) la prueba $t$ de Welch con los grados de libertad aproximados de Satterthwaite ($v$):
+$$T^* = \frac{(\bar{X}_1 - \bar{X}_2) - \delta_0}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}}, \qquad v = \frac{\left(\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}\right)^2}{\frac{(s_1^2/n_1)^2}{n_1-1} + \frac{(s_2^2/n_2)^2}{n_2-1}}$$
+
+::: callout-note
+### Ventaja frente a `scipy.stats` en Python
+En R, `t.test()` permite contrastar directamente diferencias hipotéticas no nulas ($\mu = \delta_0 \neq 0$) incluso con varianzas desiguales (`var.equal = FALSE`).
+:::
+
+## Ejemplo con Varianzas Distintas y $\delta_0 = 15$
+
+:::{#exm-TuberiasWelch}
+Se comparan dos tipos de tubería plástica ($n_1 = n_2 = 10$). ¿Apoyan los datos la afirmación de que la característica en el tipo 2 supera en más de 15 unidades a la del tipo 1 ($H_0: \mu_2 - \mu_1 = 15$ vs $H_1: \mu_2 - \mu_1 > 15$)? Use $\alpha = 0.05$.
+:::
+
+```{r}
+t1 <- c(24.7, 24.8, 24.9, 24.7, 24.5, 24.9, 24.6, 23.9, 24.9, 24.8)
+t2 <- c(41.7, 42.3, 41.6, 39.5, 41.9, 42.8, 42.4, 39.9, 40.8, 29.6)
+
+# var.equal = FALSE es el valor por defecto en R
+t.test(t2, t1, alternative = "greater", mu = 15, var.equal = FALSE, conf.level = 0.95)
+```
+
+## Prueba T e IC para Muestras Pareadas (`paired = TRUE`)
+
+Cuando las observaciones provienen de los mismos individuos o especímenes medidos bajo dos condiciones, las muestras **no son independientes**. Trabajamos con las diferencias $D_j = X_{1j} - X_{2j}$ ($j = 1, \dots, n$):
+$$T_0 = \frac{\bar{D} - \mu_D}{S_D / \sqrt{n}} \sim t_{n-1}, \qquad \bar{D} \pm t_{\alpha/2, n-1}\frac{S_D}{\sqrt{n}}$$
+
+```{r}
+# Ejemplo: Nivel de impureza en 8 aleaciones de acero con dos pruebas analíticas (alpha = 0.01)
+p1 <- c(1.2, 1.3, 1.5, 1.4, 1.7, 1.8, 1.4, 1.3)
+p2 <- c(1.4, 1.7, 1.5, 1.3, 2.0, 2.1, 1.7, 1.6)
+
+t.test(p1, p2, paired = TRUE, alternative = "two.sided", conf.level = 0.99)
+```
+
+# 5. Inferencia sobre Proporciones ($\pi$ y $\pi_1 - \pi_2$)
+
+## Prueba e Intervalo para Una Proporción Poblacional ($\pi$)
+
+Si $X \sim \text{Bin}(n, \pi)$ y $n$ es grande, la proporción muestral $\hat{p} = X/n$ es aproximadamente normal:
+$$Z_0 = \frac{\hat{p} - \pi_0}{\sqrt{\frac{\pi_0(1-\pi_0)}{n}}}, \qquad \text{IC de Wald: } \hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$$
+
+::: callout-tip
+### Intervalo de Wilson en `prop.test()`
+La función nativa `prop.test(x, n, p = pi0, correct = FALSE)` utiliza el estadístico $\chi^2_1 = Z_0^2$ y construye el **intervalo cuadrático de score de Wilson**, que tiene mejor cobertura que el intervalo clásico de Wald cuando $\hat{p}$ es cercano a 0 o a 1.
+:::
+
+## Ejemplos de Una Proporción en R
+
+```{r}
+# Ejemplo 1 (Mercadeo): X = 36 conocen el producto de n = 300. 
+# Probar H0: pi = 0.10 vs H1: pi > 0.10 con alpha = 0.04 (conf.level = 0.96)
+prop.test(x = 36, n = 300, p = 0.10, alternative = "greater", 
+          conf.level = 0.96, correct = FALSE)
+
+# Ejemplo 2 (Defectuosos): X = 19 defectuosos en n = 200 unidades (H0: pi = 0.05)
+prop.test(x = 19, n = 200, p = 0.05, alternative = "two.sided", 
+          conf.level = 0.95, correct = FALSE)
+```
+
+## Comparación de Dos Proporciones Independientes ($\pi_1 - \pi_2$)
+
+Para comparar las proporciones de dos poblaciones independientes a partir de conteos $(X_1, n_1)$ y $(X_2, n_2)$, pasamos vectores a la misma función `prop.test()`:
+
+```{r}
+# Ejemplo: Hábitos de compra con tarjeta de crédito
+# Hombres: 79 de 100 | Mujeres: 84 de 100 | Nivel de confianza: 95%
+prop.test(x = c(79, 84), n = c(100, 100), alternative = "two.sided",
+          conf.level = 0.95, correct = FALSE)
+```
+
+*Como el intervalo $[-0.1574, \; 0.0574]$ contiene al cero y el valor-$p = 0.3627 > 0.05$, se concluye que no existe diferencia significativa entre hombres y mujeres.*
+
+# 6. Inferencia sobre Varianzas ($\sigma^2$ y $\sigma_1^2/\sigma_2^2$)
+
+## Inferencia para la Varianza de Una Población Normal ($\sigma^2$)
+
+Bajo normalidad, el estadístico pivote $(n-1)S^2 / \sigma_0^2$ sigue una distribución $\chi^2_{n-1}$:
+$$\chi^2_0 = \frac{(n-1)S^2}{\sigma_0^2}, \qquad IC_{1-\alpha}(\sigma^2) = \left[ \frac{(n-1)S^2}{\chi^2_{\alpha/2, n-1}}, \; \frac{(n-1)S^2}{\chi^2_{1-\alpha/2, n-1}} \right]$$
+*(Donde $\chi^2_{\alpha/2, n-1}$ denota el cuantil que deja área $\alpha/2$ en la cola superior).*
+
+En R podemos calcularlo con las funciones base `qchisq`/`pchisq` o directamente con **`EnvStats::varTest()`**:
+
+## Cálculos para $\sigma^2$ en R (Base y `EnvStats`)
+
+```{r}
+# Ejemplo 1 (Remaches): n = 15, s = 0.008. Probar H0: sigma^2 = 0.01^2 vs H1: sigma^2 > 0.01^2
+n <- 15; s <- 0.008; s0 <- 0.01
+chi2_0 <- (n - 1) * s^2 / s0^2
+pval_chi <- pchisq(chi2_0, df = n - 1, lower.tail = FALSE)
+cat(sprintf("Remaches -> Chi2_0 = %.4f | Valor crítico (1%%) = %.4f | p-valor = %.4f\n\n",
+            chi2_0, qchisq(0.99, df = n - 1), pval_chi))
+
+# Ejemplo 2 (Viscosidad de polímero): IC del 95% y prueba H0: sigma = 20 (sigma^2 = 400)
+d <- c(724, 718, 776, 760, 745, 759, 795, 756, 742, 740, 761, 749, 739, 747, 742)
+n_d <- length(d); S2 <- var(d)
+ic_var <- (n_d - 1) * S2 / qchisq(c(0.975, 0.025), df = n_d - 1)
+cat(sprintf("Viscosidad (R base) -> S^2 = %.4f | IC 95%% para sigma^2: [%.2f, %.2f]\n",
+            S2, ic_var[1], ic_var[2]))
+
+if (requireNamespace("EnvStats", quietly = TRUE)) {
+  res_v <- EnvStats::varTest(d, sigma.squared = 400, alternative = "two.sided")
+  cat(sprintf("Con EnvStats::varTest -> p-valor = %.4f | IC 95%%: [%.2f, %.2f]\n",
+              res_v$p.value, res_v$conf.int[1], res_v$conf.int[2]))
+}
+```
+
+## Comparación de Dos Varianzas ($\sigma_1^2 / \sigma_2^2$) con `var.test()`
+
+Para dos poblaciones normales independientes, el cociente $F_0 = S_1^2 / S_2^2 \sim F_{n_1-1, n_2-1}$ permite contrastar $H_0: \sigma_1^2 = \sigma_2^2$ y estimar la razón $\sigma_1^2/\sigma_2^2$. En R usamos la función nativa **`var.test()`**:
+
+```{r}
+# Ejemplo: Rapidez de acción de dos soluciones químicas en obleas de silicio
+x1 <- c(9.9, 10.6, 9.4, 10.3, 9.3, 10.0, 9.6, 10.3, 10.2, 10.1)
+x2 <- c(10.2, 10.0, 10.6, 10.2, 10.7, 10.7, 10.4, 10.4, 10.5, 10.3)
+
+var.test(x1, x2, ratio = 1, alternative = "two.sided", conf.level = 0.95)
+```
+
+## Alternativas Asintóticas y Robustas para Varianzas
+
+1. **Cuando $n$ es grande ($n \ge 35$) sin normalidad:** Por el teorema de distribución asintótica de $S$, sabemos que $S \stackrel{a}{\sim} N\left(\sigma, \frac{\sigma^2}{2n}\right)$, lo que permite usar:
+   - Una población: $Z_0 = \frac{S - \sigma_0}{\sigma_0 / \sqrt{2n}}$
+   - Dos poblaciones: $Z_0 = \frac{S_1 - S_2}{S_p \sqrt{\frac{1}{2n_1} + \frac{1}{2n_2}}}$
+2. **Pruebas de Bartlett y Levene en R:** Para contrastar igualdad de varianzas en 2 o más grupos:
+
+```{r}
+# Prueba de Bartlett (sensible a no normalidad) en R base:
+bartlett.test(list(Solucion1 = x1, Solucion2 = x2))
+
+# Prueba de Levene (robusta ante falta de normalidad) con el paquete 'car':
+if (requireNamespace("car", quietly = TRUE)) {
+  datos_ob <- data.frame(rapidez = c(x1, x2), 
+                         solucion = factor(rep(c("S1", "S2"), each = 10)))
+  print(car::leveneTest(rapidez ~ solucion, data = datos_ob))
+}
+```
+
+# 7. Tamaño de Muestra y Análisis de Potencia en R
+
+## Selección del Tamaño de Muestra por Error Máximo ($E$)
+
+Si deseamos que el error de estimación $E = \vert{}\hat{\theta} - \theta\vert{}$ no supere un margen prefijado con una confianza de $(1-\alpha)100\%$:
+
+| Parámetro a estimar | Población Infinita | Población Finita de tamaño $N$ |
+| :--- | :--- | :--- |
+| **Media ($\mu$)** | $n_0 = \left(\frac{z_{\alpha/2}\sigma}{E}\right)^2$ | $n = \frac{n_0}{1 + \frac{n_0}{N}}$ |
+| **Proporción ($\pi$)** | $n_0 = \frac{z_{\alpha/2}^2 \pi(1-\pi)}{E^2}$ *(usar $\pi=0.5$ si se desconoce)* | $n = \frac{n_0}{1 + \frac{n_0}{N}}$ |
+
+```{r}
+# Función general en R para tamaño de muestra de una media o proporción
+n_muestra <- function(E, conf.level = 0.95, sigma = NULL, p = 0.5, N = Inf) {
+  z <- qnorm(1 - (1 - conf.level) / 2)
+  n0 <- if (!is.null(sigma)) (z * sigma / E)^2 else (z^2 * p * (1 - p)) / E^2
+  n_final <- if (is.infinite(N)) n0 else n0 / (1 + n0 / N)
+  return(ceiling(n_final))
+}
+
+cat("Ejemplo Bombillos (sigma=25, E=5, 95%): n =", n_muestra(E = 5, sigma = 25), "\n")
+cat("Ejemplo Comunidad finita (N=10000, sigma=sqrt(6), E=0.2): n =", 
+    n_muestra(E = 0.2, sigma = sqrt(6), N = 10000), "\n")
+cat("Ejemplo Cascos (piloto p=18/50=0.36, E=0.02, 95%): n =", 
+    n_muestra(E = 0.02, p = 0.36), "| Conservador (p=0.5): n =", n_muestra(E = 0.02, p = 0.5), "\n")
+```
+
+## Tamaño de Muestra por Potencia con `power.t.test()`
+
+Al igual que `statsmodels` en Python, **R base** cuenta con la función **`power.t.test()`** (y `power.prop.test()`). Basta dejar en `NULL` cualquiera de los cuatro parámetros (`n`, `delta`, `sd`, `sig.level`, `power`) para que R lo despeje automáticamente:
+
+```{r}
+# Comparar dos grupos independientes para detectar media desviación estándar (delta = 0.5, sd = 1)
+# con alpha = 0.05 y potencias de 80% y 90%:
+pot_80 <- power.t.test(delta = 0.5, sd = 1, sig.level = 0.05, 
+                       power = 0.80, type = "two.sample", alternative = "two.sided")
+pot_90 <- power.t.test(delta = 0.5, sd = 1, sig.level = 0.05, 
+                       power = 0.90, type = "two.sample", alternative = "two.sided")
+
+cat(sprintf("Con potencia del 80%%: n = %d por grupo (exacto: %.2f)\n", 
+            ceiling(pot_80$n), pot_80$n))
+cat(sprintf("Con potencia del 90%%: n = %d por grupo (exacto: %.2f)\n", 
+            ceiling(pot_90$n), pot_90$n))
+```
+
+## Resumen de Funciones de Inferencia en R
+
+| Objetivo Inferencial | Función en R | Paquete |
+| :--- | :--- | :--- |
+| Normalidad (muestras pequeñas/medianas) | `shapiro.test(x)` / `lillie.test(x)` | `stats` / `nortest` |
+| Media $\mu$ o $\mu_1-\mu_2$ ($\sigma$ conocida, datos resumidos) | `zsum.test(...)` | `BSDA` |
+| Media $\mu$ o $\mu_1-\mu_2$ ($\sigma$ desconocida, datos resumidos) | `tsum.test(...)` | `BSDA` |
+| Media $\mu$ (1 muestra), $\mu_1-\mu_2$ (2 muestras o pareadas) | `t.test(x, y, paired=..., var.equal=...)` | `stats` |
+| Proporción $\pi$ (1 muestra) o $\pi_1-\pi_2$ (2 muestras) | `prop.test(x, n, p=..., correct=FALSE)` | `stats` |
+| Varianza $\sigma^2$ de 1 población normal | `varTest(x, sigma.squared=...)` | `EnvStats` |
+| Cociente de varianzas $\sigma_1^2/\sigma_2^2$ | `var.test(x, y)` | `stats` |
+| Tamaño de muestra y potencia (medias y proporciones) | `power.t.test(...)` / `power.prop.test(...)` | `stats` |

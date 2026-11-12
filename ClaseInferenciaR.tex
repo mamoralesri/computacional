@@ -1,0 +1,1485 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  ignorenonframetext,
+  aspectratio=169,
+  spanish,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolshorizontal
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+
+\usetheme[]{default}
+\usefonttheme[]{default}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\setbeamertemplate{headline}{} % Elimina la cabecera del tema Madrid
+\setbeamertemplate{section in head/foot}{} % Limpia la numeración de secciones
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\logo{%
+  \begin{tabular}{c}
+    \includegraphics[height=1.2cm]{EscudoU.png}
+  \end{tabular}%
+}
+
+% --- CONFIGURACIÓN DE COLORES INSTITUCIONALES ---
+\definecolor{UnicorGreen}{HTML}{024426}
+\definecolor{UnicorText}{HTML}{F9F9F9}
+\definecolor{UnicorWhite}{HTML}{FFFFFF}
+\definecolor{UnicorGold}{HTML}{D1B061}
+
+% Aplicación al fondo y texto general
+\setbeamercolor{background canvas}{bg=UnicorGreen}
+\setbeamercolor{normal text}{fg=UnicorText}
+
+% Aplicación a títulos y cabeceras
+\setbeamercolor{frametitle}{fg=UnicorWhite}
+\setbeamercolor{framesubtitle}{fg=UnicorWhite}
+
+% Aplicación a viñetas y estructura
+\setbeamercolor{structure}{fg=UnicorWhite}
+\setbeamercolor{itemize item}{fg=UnicorWhite}
+\setbeamercolor{itemize subitem}{fg=UnicorWhite}
+\setbeamercolor{enumerate item}{fg=UnicorWhite}
+
+% Forzar a LaTeX a repintar el texto general al iniciar el documento
+\AtBeginDocument{\usebeamercolor[fg]{normal text}}
+
+% Aplicación a hipervínculos
+\hypersetup{colorlinks=true, urlcolor=UnicorGold, linkcolor=UnicorWhite} 
+
+% --- ACTIVAR ESTILO DE BLOQUES Y SOMBRAS (ESTILO MADRID) ---
+\useinnertheme[shadow=true]{rounded}
+
+% --- COLORES DEL RECUADRO DEL TÍTULO PRINCIPAL ---
+\setbeamercolor{title}{bg=UnicorGold, fg=UnicorGreen}
+
+% --- COLORES PARA TEOREMAS, DEFINICIONES Y BLOQUES ---
+\setbeamercolor{block title}{bg=UnicorGold, fg=UnicorGreen}
+\setbeamercolor{block body}{bg=UnicorWhite, fg=UnicorGreen}
+
+% --- CAJAS DE CÓDIGO LEGIBLES SOBRE EL FONDO VERDE OSCURO ---
+\definecolor{shadecolor}{RGB}{248,248,248}
+
+\AtBeginDocument{
+  \author{%
+    \begin{tabular}{c}
+      Mario A. Morales Rivera \\
+      \footnotesize \texttt{mamorales@correo.unicordoba.edu.co} \\
+      \footnotesize Universidad de Córdoba
+    \end{tabular}
+  }
+  \institute{} 
+}
+
+% --- LIMPIAR DIAPOSITIVAS DE SECCIÓN (ELIMINAR "SECTION X") ---
+\setbeamertemplate{section page}{
+  \begin{center}
+    \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{title}
+      \usebeamerfont{title}\insertsection\par
+    \end{beamercolorbox}
+  \end{center}
+}
+
+% --- CORRECCIÓN DE COLOR Y TAMAÑO EN CAJAS DE CÓDIGO (KNITR/QUARTO) ---
+\definecolor{shadecolor}{RGB}{248,248,248}
+\definecolor{codefg}{HTML}{1A1A1A}
+\setlength{\FrameSep}{4pt}
+\setlength{\OuterFrameSep}{2pt}
+\makeatletter
+\AtBeginDocument{%
+  \ifdefined\Shaded
+    \appto\Shaded{\color{codefg}\scriptsize}%
+  \fi
+}
+\makeatother
+
+% --- EVITAR CONFLICTO DE ENTORNOS DE TEOREMA/EJEMPLO ENTRE BEAMER Y QUARTO ---
+
+\let\example\relax
+\let\endexample\relax
+\let\theorem\relax
+\let\endtheorem\relax
+\let\definition\relax
+\let\enddefinition\relax 
+\let\solution\relax
+\let\endsolution\relax
+
+
+
+
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Tabla de contenidos}
+\else
+  \newcommand\contentsname{Tabla de contenidos}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Listado de Figuras}
+\else
+  \newcommand\listfigurename{Listado de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Listado de Tablas}
+\else
+  \newcommand\listtablename{Listado de Tablas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabla}
+\else
+  \newcommand\tablename{Tabla}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listado}
+\newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}
+\usepackage{amsthm}
+\theoremstyle{definition}
+\newtheorem{example}{Ejemplo}[section]
+\theoremstyle{remark}
+\AtBeginDocument{\renewcommand*{\proofname}{Prueba}}
+\newtheorem*{remark}{Observación}
+\newtheorem*{solution}{Solución}
+\newtheorem{refremark}{Observación}[section]
+\newtheorem{refsolution}{Solución}[section]
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Inferencia Estadística con R},
+  pdfauthor={Mario Morales},
+  pdflang={es},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Inferencia Estadística con R}
+\subtitle{Intervalos de confianza, pruebas de hipótesis, normalidad y
+potencia}
+\author{Mario Morales}
+\date{12/11/2026}
+
+\begin{document}
+\frame{\titlepage}
+
+
+\begin{frame}[fragile]{Ecosistema de R para Inferencia Estadística}
+\phantomsection\label{ecosistema-de-r-para-inferencia-estaduxedstica}
+Una de las grandes ventajas de \textbf{R} es que sus funciones de
+inferencia calculan \textbf{simultáneamente} el estadístico de prueba,
+el valor-\(p\), la estimación puntual y el \textbf{intervalo de
+confianza} (bilateral o unilateral):
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Paquete \texttt{stats} (R base):} Incluye de forma nativa
+  \texttt{t.test()}, \texttt{prop.test()}, \texttt{binom.test()},
+  \texttt{var.test()}, \texttt{bartlett.test()}, \texttt{shapiro.test()}
+  y \texttt{power.t.test()}.
+\item
+  \textbf{Paquete \texttt{BSDA} (o \texttt{PASWR2}):} Proporciona
+  \texttt{z.test()}, \texttt{zsum.test()} y \texttt{tsum.test()},
+  ideales cuando el problema entrega datos resumidos (\(\bar{x}, s, n\))
+  o varianzas poblacionales conocidas.
+\item
+  \textbf{Paquete \texttt{nortest}:} Amplía las pruebas de normalidad
+  con \texttt{lillie.test()} (Kolmogorov-Smirnov corregida) y
+  \texttt{ad.test()} (Anderson-Darling).
+\item
+  \textbf{Paquete \texttt{EnvStats} y \texttt{car}:} Aportan
+  \texttt{varTest()} para inferencia en una varianza (\(\sigma^2\)) y
+  \texttt{leveneTest()} para homocedasticidad robusta.
+\end{enumerate}
+\end{frame}
+
+\section{1. Verificación del Supuesto de
+Normalidad}\label{verificaciuxf3n-del-supuesto-de-normalidad}
+
+\begin{frame}[fragile]{Importancia y Métodos Gráficos en R}
+\phantomsection\label{importancia-y-muxe9todos-gruxe1ficos-en-r}
+Los procedimientos paramétricos (\(Z\), \(t\), \(\chi^2\), \(F\))
+requieren que los datos provengan de una distribución aproximadamente
+normal, especialmente cuando el tamaño de muestra \(n\) es pequeño.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Gráfico Cuantil-Cuantil (\texttt{qqnorm} y \texttt{qqline}):}
+  Grafica los cuantiles muestrales frente a los cuantiles teóricos de
+  una \(N(0,1)\).
+\item
+  \textbf{Función de Distribución Empírica (\texttt{ecdf}):} Compara la
+  curva escalonada muestral \(F_n(x)\) con la curva teórica
+  \texttt{pnorm}.
+\item
+  \textbf{Histograma con densidad superpuesta:} Permite inspeccionar
+  simetría, modas y colas.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Gráfico QQ-Plot: Muestra Exponencial vs Normal}
+\phantomsection\label{gruxe1fico-qq-plot-muestra-exponencial-vs-normal}
+Si simulamos \(n = 100\) datos de una distribución exponencial y los
+confrontamos contra la campana normal, observamos una clara desviación
+sistemática de la recta:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+\NormalTok{x\_sim }\OtherTok{\textless{}{-}} \FunctionTok{rexp}\NormalTok{(}\DecValTok{100}\NormalTok{, }\AttributeTok{rate =} \DecValTok{1}\NormalTok{)}
+
+\FunctionTok{qqnorm}\NormalTok{(x\_sim, }\AttributeTok{main =} \StringTok{"QQ{-}Plot: Muestra Exponencial vs Normal"}\NormalTok{,}
+       \AttributeTok{xlab =} \StringTok{"Cuantiles teóricos N(0,1)"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Cuantiles muestrales"}\NormalTok{,}
+       \AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{)}
+\FunctionTok{qqline}\NormalTok{(x\_sim, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\end{frame}
+\begin{frame}[fragile]
+
+\begin{center}
+\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{ClaseInferenciaR_files/figure-beamer/unnamed-chunk-2-1.pdf}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{Caso de Estudio: Aleación de Aluminio-Litio}
+\phantomsection\label{caso-de-estudio-aleaciuxf3n-de-aluminio-litio}
+\textbf{Ejemplo (Montgomery \& Runger):} Se evalúa la resistencia a la
+tensión (psi) de \(n = 80\) muestras de una aleación de aluminio-litio
+para elementos estructurales de aeronaves.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x\_al }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
+  \DecValTok{105}\NormalTok{,  }\DecValTok{97}\NormalTok{, }\DecValTok{245}\NormalTok{, }\DecValTok{163}\NormalTok{, }\DecValTok{207}\NormalTok{, }\DecValTok{134}\NormalTok{, }\DecValTok{218}\NormalTok{, }\DecValTok{199}\NormalTok{, }\DecValTok{160}\NormalTok{, }\DecValTok{196}\NormalTok{, }\DecValTok{221}\NormalTok{, }\DecValTok{154}\NormalTok{, }\DecValTok{228}\NormalTok{, }\DecValTok{131}\NormalTok{, }\DecValTok{180}\NormalTok{, }\DecValTok{178}\NormalTok{,}
+  \DecValTok{157}\NormalTok{, }\DecValTok{151}\NormalTok{, }\DecValTok{175}\NormalTok{, }\DecValTok{201}\NormalTok{, }\DecValTok{183}\NormalTok{, }\DecValTok{153}\NormalTok{, }\DecValTok{174}\NormalTok{, }\DecValTok{154}\NormalTok{, }\DecValTok{190}\NormalTok{,  }\DecValTok{76}\NormalTok{, }\DecValTok{101}\NormalTok{, }\DecValTok{142}\NormalTok{, }\DecValTok{149}\NormalTok{, }\DecValTok{200}\NormalTok{, }\DecValTok{186}\NormalTok{, }\DecValTok{174}\NormalTok{,}
+  \DecValTok{199}\NormalTok{, }\DecValTok{115}\NormalTok{, }\DecValTok{193}\NormalTok{, }\DecValTok{167}\NormalTok{, }\DecValTok{171}\NormalTok{, }\DecValTok{163}\NormalTok{,  }\DecValTok{87}\NormalTok{, }\DecValTok{176}\NormalTok{, }\DecValTok{121}\NormalTok{, }\DecValTok{120}\NormalTok{, }\DecValTok{181}\NormalTok{, }\DecValTok{160}\NormalTok{, }\DecValTok{194}\NormalTok{, }\DecValTok{184}\NormalTok{, }\DecValTok{165}\NormalTok{, }\DecValTok{145}\NormalTok{,}
+  \DecValTok{160}\NormalTok{, }\DecValTok{150}\NormalTok{, }\DecValTok{181}\NormalTok{, }\DecValTok{168}\NormalTok{, }\DecValTok{158}\NormalTok{, }\DecValTok{208}\NormalTok{, }\DecValTok{133}\NormalTok{, }\DecValTok{135}\NormalTok{, }\DecValTok{172}\NormalTok{, }\DecValTok{171}\NormalTok{, }\DecValTok{237}\NormalTok{, }\DecValTok{170}\NormalTok{, }\DecValTok{180}\NormalTok{, }\DecValTok{167}\NormalTok{, }\DecValTok{176}\NormalTok{, }\DecValTok{158}\NormalTok{,}
+  \DecValTok{156}\NormalTok{, }\DecValTok{229}\NormalTok{, }\DecValTok{158}\NormalTok{, }\DecValTok{148}\NormalTok{, }\DecValTok{150}\NormalTok{, }\DecValTok{118}\NormalTok{, }\DecValTok{143}\NormalTok{, }\DecValTok{141}\NormalTok{, }\DecValTok{110}\NormalTok{, }\DecValTok{133}\NormalTok{, }\DecValTok{123}\NormalTok{, }\DecValTok{146}\NormalTok{, }\DecValTok{169}\NormalTok{, }\DecValTok{158}\NormalTok{, }\DecValTok{135}\NormalTok{, }\DecValTok{149}
+\NormalTok{)}
+\FunctionTok{summary}\NormalTok{(x\_al)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   76.0   144.5   161.5   162.7   181.0   245.0 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Histograma y Densidad Normal Ajustada}
+\phantomsection\label{histograma-y-densidad-normal-ajustada}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{hist}\NormalTok{(x\_al, }\AttributeTok{freq =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{col =} \StringTok{"skyblue"}\NormalTok{, }\AttributeTok{border =} \StringTok{"white"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Resistencia a la tensión (psi) vs Densidad Normal"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Resistencia (psi)"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Densidad"}\NormalTok{)}
+\FunctionTok{curve}\NormalTok{(}\FunctionTok{dnorm}\NormalTok{(x, }\AttributeTok{mean =} \FunctionTok{mean}\NormalTok{(x\_al), }\AttributeTok{sd =} \FunctionTok{sd}\NormalTok{(x\_al)), }
+      \AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \FloatTok{2.5}\NormalTok{, }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{)}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topright"}\NormalTok{, }\AttributeTok{legend =} \FunctionTok{c}\NormalTok{(}\StringTok{"Muestra"}\NormalTok{, }\StringTok{"Ajuste Normal"}\NormalTok{),}
+       \AttributeTok{fill =} \FunctionTok{c}\NormalTok{(}\StringTok{"skyblue"}\NormalTok{, }\ConstantTok{NA}\NormalTok{), }\AttributeTok{border =} \FunctionTok{c}\NormalTok{(}\StringTok{"white"}\NormalTok{, }\ConstantTok{NA}\NormalTok{),}
+       \AttributeTok{lty =} \FunctionTok{c}\NormalTok{(}\ConstantTok{NA}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{lwd =} \FunctionTok{c}\NormalTok{(}\ConstantTok{NA}\NormalTok{, }\FloatTok{2.5}\NormalTok{), }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\ConstantTok{NA}\NormalTok{, }\StringTok{"red"}\NormalTok{), }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\end{frame}
+\begin{frame}[fragile]
+
+\begin{center}
+\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{ClaseInferenciaR_files/figure-beamer/unnamed-chunk-4-1.pdf}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{QQ-Plot y Distribución Empírica (\texttt{ecdf})}
+\phantomsection\label{qq-plot-y-distribuciuxf3n-empuxedrica-ecdf}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+
+\CommentTok{\# 1. Gráfico Cuantil{-}Cuantil}
+\FunctionTok{qqnorm}\NormalTok{(x\_al, }\AttributeTok{main =} \StringTok{"QQ{-}Plot Normal"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{)}
+\FunctionTok{qqline}\NormalTok{(x\_al, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+
+\CommentTok{\# 2. FDA Empírica vs Teórica}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{ecdf}\NormalTok{(x\_al), }\AttributeTok{main =} \StringTok{"FDA Empírica vs Teórica"}\NormalTok{, }
+     \AttributeTok{xlab =} \StringTok{"psi"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Probabilidad acumulada"}\NormalTok{, }\AttributeTok{col =} \StringTok{"black"}\NormalTok{)}
+\FunctionTok{curve}\NormalTok{(}\FunctionTok{pnorm}\NormalTok{(x, }\AttributeTok{mean =} \FunctionTok{mean}\NormalTok{(x\_al), }\AttributeTok{sd =} \FunctionTok{sd}\NormalTok{(x\_al)), }
+      \AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{, }\AttributeTok{add =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\end{frame}
+\begin{frame}[fragile]
+
+\begin{center}
+\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{ClaseInferenciaR_files/figure-beamer/unnamed-chunk-5-1.pdf}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile]{Pruebas Formales de Normalidad en R}
+\phantomsection\label{pruebas-formales-de-normalidad-en-r}
+Para contrastar \(H_0: X \sim N(\mu, \sigma^2)\) contra
+\(H_1: X \nsim N(\mu, \sigma^2)\), contamos con las siguientes funciones
+en R:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Prueba
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Función y Paquete
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Observación metodológica
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\textbf{Shapiro-Wilk} & \texttt{shapiro.test(x)} (\texttt{stats}) &
+Nativa en R; excelente potencia para \(3 \le n \le 5000\). \\
+\textbf{Lilliefors (KS)} & \texttt{lillie.test(x)} (\texttt{nortest}) &
+Corrige \texttt{ks.test} cuando \(\mu\) y \(\sigma\) se estiman de la
+muestra. \\
+\textbf{Anderson-Darling} & \texttt{ad.test(x)} (\texttt{nortest}) &
+Mayor sensibilidad en las colas de la distribución. \\
+\textbf{Jarque-Bera / D'Agostino} & \texttt{jarque.bera.test(x)}
+(\texttt{tseries}) & Basada en asimetría y curtosis muestral. \\
+\bottomrule\noalign{}
+\end{longtable}
+\end{frame}
+
+\begin{frame}[fragile]{Ejecución de las Pruebas de Normalidad en R}
+\phantomsection\label{ejecuciuxf3n-de-las-pruebas-de-normalidad-en-r}
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 1. Prueba de Shapiro{-}Wilk (R base)}
+\FunctionTok{shapiro.test}\NormalTok{(x\_al)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Shapiro-Wilk normality test
+
+data:  x_al
+W = 0.9917, p-value = 0.8911
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 2. Prueba de Anderson{-}Darling y Lilliefors (si está instalado \textquotesingle{}nortest\textquotesingle{})}
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{requireNamespace}\NormalTok{(}\StringTok{"nortest"}\NormalTok{, }\AttributeTok{quietly =} \ConstantTok{TRUE}\NormalTok{)) \{}
+  \FunctionTok{print}\NormalTok{(nortest}\SpecialCharTok{::}\FunctionTok{ad.test}\NormalTok{(x\_al))}
+  \FunctionTok{print}\NormalTok{(nortest}\SpecialCharTok{::}\FunctionTok{lillie.test}\NormalTok{(x\_al))}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Anderson-Darling normality test
+
+data:  x_al
+A = 0.27033, p-value = 0.6679
+
+
+    Lilliefors (Kolmogorov-Smirnov) normality test
+
+data:  x_al
+D = 0.057091, p-value = 0.7495
+\end{verbatim}
+
+\begin{tcolorbox}[enhanced jigsaw, leftrule=.75mm, titlerule=0mm, colbacktitle=quarto-callout-warning-color!10!white, colback=white, breakable, toprule=.15mm, colframe=quarto-callout-warning-color-frame, opacitybacktitle=0.6, bottomrule=.15mm, arc=.35mm, toptitle=1mm, bottomtitle=1mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Cuidado con \texttt{ks.test(x,\ "pnorm",\ mean(x),\ sd(x))}}, opacityback=0, left=2mm, rightrule=.15mm, coltitle=black]
+
+Al igual que en Python, en R no se debe usar \texttt{ks.test()}
+pasándole la media y desviación muestral porque los valores críticos
+cambian; se debe emplear \texttt{nortest::lillie.test(x)}.
+
+\end{tcolorbox}
+\end{frame}
+
+\section{2. Conceptos Generales: Hipótesis, Errores y
+Potencia}\label{conceptos-generales-hipuxf3tesis-errores-y-potencia}
+
+\begin{frame}[fragile]{Estructura de una Prueba y Tipos de Alternativa}
+\phantomsection\label{estructura-de-una-prueba-y-tipos-de-alternativa}
+Una \textbf{hipótesis estadística} es una proposición sobre uno o más
+parámetros poblacionales. Para un parámetro \(\theta\) y un valor
+hipotético \(\theta_0\), la opción \texttt{alternative} en todas las
+funciones de R define tanto la cola de la prueba como la forma del
+intervalo de confianza \((1-\alpha)100\%\):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tipo de sistema
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hipótesis Alternativa (\(H_1\))
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Argumento en R
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Región de rechazo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Intervalo de confianza en R
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\textbf{Bilateral} & \(H_1: \theta \neq \theta_0\) &
+\texttt{"two.sided"} & Dos colas (\(\alpha/2\)) & \([L_i, \; L_s]\) \\
+\textbf{Cola superior} & \(H_1: \theta > \theta_0\) & \texttt{"greater"}
+& Cola derecha (\(\alpha\)) & \([L_i, \; \infty)\) (Unilateral
+inferior) \\
+\textbf{Cola inferior} & \(H_1: \theta < \theta_0\) & \texttt{"less"} &
+Cola izquierda (\(\alpha\)) & \((-\infty, \; L_s]\) (Unilateral
+superior) \\
+\bottomrule\noalign{}
+\end{longtable}
+\end{frame}
+
+\begin{frame}{Errores Tipo I (\(\alpha\)), Tipo II (\(\beta\)) y
+Potencia (\(1-\beta\))}
+\phantomsection\label{errores-tipo-i-alpha-tipo-ii-beta-y-potencia-1-beta}
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Error Tipo I (\(\alpha\)):} Rechazar \(H_0\) cuando \(H_0\) es
+  verdadera:
+  \(\alpha = P(\text{Rechazar } H_0 \mid H_0 \text{ cierta})\).
+\item
+  \textbf{Error Tipo II (\(\beta\)):} No rechazar \(H_0\) cuando \(H_0\)
+  es falsa:
+  \(\beta = P(\text{No rechazar } H_0 \mid H_1 \text{ cierta})\).
+\item
+  \textbf{Potencia de la prueba (\(\pi = 1 - \beta\)):} Probabilidad de
+  rechazar correctamente \(H_0\) cuando la alternativa es verdadera.
+\end{itemize}
+
+\begin{example}[]\protect\hypertarget{exm-PropulsorErrores}{}\label{exm-PropulsorErrores}
+
+La rapidez de combustión de un propulsor sigue una distribución normal
+con \(\sigma = 2.5\text{ cm/s}\). Se desea probar \(H_0: \mu = 50\) vs
+\(H_1: \mu \neq 50\) con \(n = 10\) especímenes, aceptando \(H_0\) si
+\(48.5 \le \bar{X} \le 51.5\). Calcule en R: (a) \(\alpha\), y (b)
+\(\beta\) si en realidad \(\mu = 52\).
+
+\end{example}
+\end{frame}
+
+\begin{frame}[fragile]{Cálculo Computacional de \(\alpha\) y \(\beta\)
+en R}
+\phantomsection\label{cuxe1lculo-computacional-de-alpha-y-beta-en-r}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mu0 }\OtherTok{\textless{}{-}} \DecValTok{50}\NormalTok{; sigma }\OtherTok{\textless{}{-}} \FloatTok{2.5}\NormalTok{; n }\OtherTok{\textless{}{-}} \DecValTok{10}
+\NormalTok{ee }\OtherTok{\textless{}{-}}\NormalTok{ sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n)}
+
+\CommentTok{\# 1. Probabilidad de Error Tipo I (alpha): P(X\_bar \textless{} 48.5 o X\_bar \textgreater{} 51.5 | mu = 50)}
+\NormalTok{alpha }\OtherTok{\textless{}{-}} \FunctionTok{pnorm}\NormalTok{(}\FloatTok{48.5}\NormalTok{, }\AttributeTok{mean =}\NormalTok{ mu0, }\AttributeTok{sd =}\NormalTok{ ee) }\SpecialCharTok{+} 
+         \FunctionTok{pnorm}\NormalTok{(}\FloatTok{51.5}\NormalTok{, }\AttributeTok{mean =}\NormalTok{ mu0, }\AttributeTok{sd =}\NormalTok{ ee, }\AttributeTok{lower.tail =} \ConstantTok{FALSE}\NormalTok{)}
+
+\CommentTok{\# 2. Probabilidad de Error Tipo II (beta) cuando el verdadero mu = 52:}
+\CommentTok{\# P(48.5 \textless{}= X\_bar \textless{}= 51.5 | mu = 52)}
+\NormalTok{mu\_real }\OtherTok{\textless{}{-}} \DecValTok{52}
+\NormalTok{beta\_n10 }\OtherTok{\textless{}{-}} \FunctionTok{pnorm}\NormalTok{(}\FloatTok{51.5}\NormalTok{, }\AttributeTok{mean =}\NormalTok{ mu\_real, }\AttributeTok{sd =}\NormalTok{ ee) }\SpecialCharTok{{-}} 
+            \FunctionTok{pnorm}\NormalTok{(}\FloatTok{48.5}\NormalTok{, }\AttributeTok{mean =}\NormalTok{ mu\_real, }\AttributeTok{sd =}\NormalTok{ ee)}
+
+\CommentTok{\# 3. ¿Qué ocurre si aumentamos la muestra a n = 16?}
+\NormalTok{ee\_16 }\OtherTok{\textless{}{-}}\NormalTok{ sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{16}\NormalTok{)}
+\NormalTok{beta\_n16 }\OtherTok{\textless{}{-}} \FunctionTok{pnorm}\NormalTok{(}\FloatTok{51.5}\NormalTok{, }\AttributeTok{mean =}\NormalTok{ mu\_real, }\AttributeTok{sd =}\NormalTok{ ee\_16) }\SpecialCharTok{{-}} 
+            \FunctionTok{pnorm}\NormalTok{(}\FloatTok{48.5}\NormalTok{, }\AttributeTok{mean =}\NormalTok{ mu\_real, }\AttributeTok{sd =}\NormalTok{ ee\_16)}
+
+\FunctionTok{cat}\NormalTok{(}\FunctionTok{sprintf}\NormalTok{(}\StringTok{"Con n = 10: alpha = \%.4f | beta = \%.4f | Potencia = \%.4f}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{, }
+\NormalTok{            alpha, beta\_n10, }\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ beta\_n10))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Con n = 10: alpha = 0.0578 | beta = 0.2635 | Potencia = 0.7365
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\FunctionTok{sprintf}\NormalTok{(}\StringTok{"Con n = 16: beta disminuye a \%.4f | Potencia sube a \%.4f}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{, }
+\NormalTok{            beta\_n16, }\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ beta\_n16))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Con n = 16: beta disminuye a 0.2119 | Potencia sube a 0.7881
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Función de Potencia y Curvas en R}
+\phantomsection\label{funciuxf3n-de-potencia-y-curvas-en-r}
+Para probar \(H_0: \mu = 20\) vs \(H_1: \mu > 20\) con \(n = 49\) y
+\(\sigma = 0.75\), evaluamos la función de potencia
+\(\pi(\mu) = P_\mu(\bar{X} > x_0)\) para tres valores críticos:
+\(x_0 \in \{20.27, 20.24, 20.21\}\):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{medias }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\FloatTok{19.9}\NormalTok{, }\FloatTok{20.6}\NormalTok{, }\AttributeTok{length.out =} \DecValTok{300}\NormalTok{)}
+\NormalTok{ee }\OtherTok{\textless{}{-}} \FloatTok{0.75} \SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{49}\NormalTok{)}
+
+\NormalTok{pot1 }\OtherTok{\textless{}{-}} \FunctionTok{pnorm}\NormalTok{(}\FloatTok{20.27}\NormalTok{, }\AttributeTok{mean =}\NormalTok{ medias, }\AttributeTok{sd =}\NormalTok{ ee, }\AttributeTok{lower.tail =} \ConstantTok{FALSE}\NormalTok{)}
+\NormalTok{pot2 }\OtherTok{\textless{}{-}} \FunctionTok{pnorm}\NormalTok{(}\FloatTok{20.24}\NormalTok{, }\AttributeTok{mean =}\NormalTok{ medias, }\AttributeTok{sd =}\NormalTok{ ee, }\AttributeTok{lower.tail =} \ConstantTok{FALSE}\NormalTok{)}
+\NormalTok{pot3 }\OtherTok{\textless{}{-}} \FunctionTok{pnorm}\NormalTok{(}\FloatTok{20.21}\NormalTok{, }\AttributeTok{mean =}\NormalTok{ medias, }\AttributeTok{sd =}\NormalTok{ ee, }\AttributeTok{lower.tail =} \ConstantTok{FALSE}\NormalTok{)}
+
+\FunctionTok{plot}\NormalTok{(medias, pot1, }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"blue"}\NormalTok{,}
+     \AttributeTok{xlab =} \FunctionTok{expression}\NormalTok{(mu), }\AttributeTok{ylab =} \FunctionTok{expression}\NormalTok{(}\FunctionTok{pi}\NormalTok{(mu)),}
+     \AttributeTok{main =} \StringTok{"Curvas de la Función de Potencia"}\NormalTok{)}
+\FunctionTok{lines}\NormalTok{(medias, pot2, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{lines}\NormalTok{(medias, pot3, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"darkgreen"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{3}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \DecValTok{20}\NormalTok{, }\AttributeTok{lty =} \DecValTok{4}\NormalTok{, }\AttributeTok{col =} \StringTok{"gray40"}\NormalTok{)}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topleft"}\NormalTok{, }\AttributeTok{legend =} \FunctionTok{c}\NormalTok{(}\StringTok{"x0 = 20.27"}\NormalTok{, }\StringTok{"x0 = 20.24"}\NormalTok{, }\StringTok{"x0 = 20.21"}\NormalTok{),}
+       \AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"blue"}\NormalTok{, }\StringTok{"red"}\NormalTok{, }\StringTok{"darkgreen"}\NormalTok{), }\AttributeTok{lty =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\end{frame}
+\begin{frame}[fragile]
+
+\begin{center}
+\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{ClaseInferenciaR_files/figure-beamer/unnamed-chunk-8-1.pdf}
+\end{center}
+\end{frame}
+
+\section{\texorpdfstring{3. Inferencia sobre la Media con \(\sigma^2\)
+Conocida (Pruebas
+Z)}{3. Inferencia sobre la Media con \textbackslash sigma\^{}2 Conocida (Pruebas Z)}}\label{inferencia-sobre-la-media-con-sigma2-conocida-pruebas-z}
+
+\begin{frame}{Intervalo y Prueba Z para Una Muestra}
+\phantomsection\label{intervalo-y-prueba-z-para-una-muestra}
+Cuando conocemos la varianza poblacional \(\sigma^2\), el estadístico de
+prueba e intervalo de confianza bilateral al \((1-\alpha)100\%\) son:
+\[Z_0 = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}} \sim N(0,1), \qquad \bar{X} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\]
+
+\begin{example}[]\protect\hypertarget{exm-ConcretoZ}{}\label{exm-ConcretoZ}
+
+Un ingeniero analiza la resistencia a la compresión de un material
+(\(H_0: \mu = 3500\) vs \(H_1: \mu \neq 3500\)) con varianza conocida
+\(\sigma^2 = 1000\text{ psi}^2\). En una muestra de \(n = 12\)
+especímenes obtiene \(\bar{x} = 3250\text{ psi}\). Use
+\(\alpha = 0.05\).
+
+\end{example}
+\end{frame}
+
+\begin{frame}[fragile]{Solución en R con \texttt{BSDA::zsum.test} y R
+Base}
+\phantomsection\label{soluciuxf3n-en-r-con-bsdazsum.test-y-r-base}
+En R utilizamos la función \texttt{zsum.test()} del paquete
+\textbf{\texttt{BSDA}} (sucesor de \texttt{PASWR}), la cual entrega la
+prueba de hipótesis y el intervalo de confianza simultáneamente:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 1. Cálculo directo en R base}
+\NormalTok{n }\OtherTok{\textless{}{-}} \DecValTok{12}\NormalTok{; xbar }\OtherTok{\textless{}{-}} \DecValTok{3250}\NormalTok{; mu0 }\OtherTok{\textless{}{-}} \DecValTok{3500}\NormalTok{; sigma }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{1000}\NormalTok{); alpha }\OtherTok{\textless{}{-}} \FloatTok{0.05}
+\NormalTok{z0 }\OtherTok{\textless{}{-}}\NormalTok{ (xbar }\SpecialCharTok{{-}}\NormalTok{ mu0) }\SpecialCharTok{/}\NormalTok{ (sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n))}
+\NormalTok{pval }\OtherTok{\textless{}{-}} \DecValTok{2} \SpecialCharTok{*} \FunctionTok{pnorm}\NormalTok{(}\FunctionTok{abs}\NormalTok{(z0), }\AttributeTok{lower.tail =} \ConstantTok{FALSE}\NormalTok{)}
+\NormalTok{ic }\OtherTok{\textless{}{-}}\NormalTok{ xbar }\SpecialCharTok{+} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{) }\SpecialCharTok{*} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ alpha}\SpecialCharTok{/}\DecValTok{2}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ (sigma }\SpecialCharTok{/} \FunctionTok{sqrt}\NormalTok{(n))}
+\FunctionTok{cat}\NormalTok{(}\FunctionTok{sprintf}\NormalTok{(}\StringTok{"R base {-}\textgreater{} Z0 = \%.4f | p{-}valor = \%.4e | IC 95\%\%: [\%.3f, \%.3f]}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{, }
+\NormalTok{            z0, pval, ic[}\DecValTok{1}\NormalTok{], ic[}\DecValTok{2}\NormalTok{]))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+R base -> Z0 = -27.3861 | p-valor = 4.0124e-165 | IC 95%: [3232.108, 3267.892]
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 2. Usando zsum.test del paquete BSDA}
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{requireNamespace}\NormalTok{(}\StringTok{"BSDA"}\NormalTok{, }\AttributeTok{quietly =} \ConstantTok{TRUE}\NormalTok{)) \{}
+\NormalTok{  BSDA}\SpecialCharTok{::}\FunctionTok{zsum.test}\NormalTok{(}\AttributeTok{mean.x =} \DecValTok{3250}\NormalTok{, }\AttributeTok{sigma.x =} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{1000}\NormalTok{), }\AttributeTok{n.x =} \DecValTok{12}\NormalTok{,}
+                  \AttributeTok{mu =} \DecValTok{3500}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{, }\AttributeTok{conf.level =} \FloatTok{0.95}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    One-sample z-Test
+
+data:  Summarized x
+z = -27.386, p-value < 2.2e-16
+alternative hypothesis: true mean is not equal to 3500
+95 percent confidence interval:
+ 3232.108 3267.892
+sample estimates:
+mean of x 
+     3250 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Intervalos y Pruebas Z Unilaterales en R}
+\phantomsection\label{intervalos-y-pruebas-z-unilaterales-en-r}
+Cambiando el argumento \texttt{alternative} en \texttt{zsum.test}
+obtenemos los intervalos unilaterales al \(99\%\) (\(\alpha = 0.01\)):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{requireNamespace}\NormalTok{(}\StringTok{"BSDA"}\NormalTok{, }\AttributeTok{quietly =} \ConstantTok{TRUE}\NormalTok{)) \{}
+  \CommentTok{\# Unilateral superior: ({-}Inf, Ls] {-}\textgreater{} alternative = "less"}
+\NormalTok{  res\_less }\OtherTok{\textless{}{-}}\NormalTok{ BSDA}\SpecialCharTok{::}\FunctionTok{zsum.test}\NormalTok{(}\AttributeTok{mean.x =} \DecValTok{3250}\NormalTok{, }\AttributeTok{sigma.x =} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{1000}\NormalTok{), }\AttributeTok{n.x =} \DecValTok{12}\NormalTok{,}
+                              \AttributeTok{mu =} \DecValTok{3500}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"less"}\NormalTok{, }\AttributeTok{conf.level =} \FloatTok{0.99}\NormalTok{)}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"IC 99\% Unilateral Superior:"}\NormalTok{, res\_less}\SpecialCharTok{$}\NormalTok{conf.int, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  
+  \CommentTok{\# Unilateral inferior: [Li, Inf) {-}\textgreater{} alternative = "greater"}
+\NormalTok{  res\_great }\OtherTok{\textless{}{-}}\NormalTok{ BSDA}\SpecialCharTok{::}\FunctionTok{zsum.test}\NormalTok{(}\AttributeTok{mean.x =} \DecValTok{3250}\NormalTok{, }\AttributeTok{sigma.x =} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{1000}\NormalTok{), }\AttributeTok{n.x =} \DecValTok{12}\NormalTok{,}
+                               \AttributeTok{mu =} \DecValTok{3500}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"greater"}\NormalTok{, }\AttributeTok{conf.level =} \FloatTok{0.99}\NormalTok{)}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"IC 99\% Unilateral Inferior:"}\NormalTok{, res\_great}\SpecialCharTok{$}\NormalTok{conf.int, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+IC 99% Unilateral Superior: NA 3271.237 
+IC 99% Unilateral Inferior: 3228.763 NA 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Inferencia Z para Dos Medias
+(\(\sigma_1^2, \sigma_2^2\) conocidas o \(n_1, n_2 \ge 30\))}
+\phantomsection\label{inferencia-z-para-dos-medias-sigma_12-sigma_22-conocidas-o-n_1-n_2-ge-30}
+Para comparar dos poblaciones independientes con varianzas conocidas (o
+muestras grandes), el pivote y el intervalo son:
+\[Z_0 = \frac{(\bar{X}_1 - \bar{X}_2) - \delta_0}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}}, \qquad (\bar{X}_1 - \bar{X}_2) \pm z_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Ejemplo: Comparación de dos diseños de producción (n1 = n2 = 150, alpha = 0.01)}
+\CommentTok{\# Viejo diseño: media = 3.51, s = 0.79 | Nuevo diseño: media = 3.32, s = 0.73}
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{requireNamespace}\NormalTok{(}\StringTok{"BSDA"}\NormalTok{, }\AttributeTok{quietly =} \ConstantTok{TRUE}\NormalTok{)) \{}
+\NormalTok{  BSDA}\SpecialCharTok{::}\FunctionTok{zsum.test}\NormalTok{(}\AttributeTok{mean.x =} \FloatTok{3.51}\NormalTok{, }\AttributeTok{sigma.x =} \FloatTok{0.79}\NormalTok{, }\AttributeTok{n.x =} \DecValTok{150}\NormalTok{,}
+                  \AttributeTok{mean.y =} \FloatTok{3.32}\NormalTok{, }\AttributeTok{sigma.y =} \FloatTok{0.73}\NormalTok{, }\AttributeTok{n.y =} \DecValTok{150}\NormalTok{,}
+                  \AttributeTok{mu =} \DecValTok{0}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{, }\AttributeTok{conf.level =} \FloatTok{0.99}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Two-sample z-Test
+
+data:  Summarized x and y
+z = 2.1634, p-value = 0.03051
+alternative hypothesis: true difference in means is not equal to 0
+99 percent confidence interval:
+ -0.03622371  0.41622371
+sample estimates:
+mean of x mean of y 
+     3.51      3.32 
+\end{verbatim}
+
+\emph{Como el intervalo de confianza al \(99\%\)
+\([-0.0362, \; 0.4162]\) contiene al cero (y el valor-\(p > 0.01\)), no
+existe diferencia significativa entre ambos diseños.}
+\end{frame}
+
+\section{\texorpdfstring{4. Inferencia sobre la Media con \(\sigma^2\)
+Desconocida (Pruebas
+T)}{4. Inferencia sobre la Media con \textbackslash sigma\^{}2 Desconocida (Pruebas T)}}\label{inferencia-sobre-la-media-con-sigma2-desconocida-pruebas-t}
+
+\begin{frame}[fragile]{Prueba T e IC para Una Muestra (\texttt{t.test})}
+\phantomsection\label{prueba-t-e-ic-para-una-muestra-t.test}
+Cuando la población es normal con varianza \(\sigma^2\)
+\textbf{desconocida}, estimamos \(\sigma\) mediante la desviación
+muestral \(S\) y empleamos la distribución \(t\) de Student con \(n-1\)
+grados de libertad:
+\[T_0 = \frac{\bar{X} - \mu_0}{S/\sqrt{n}} \sim t_{n-1}, \qquad \bar{X} \pm t_{\alpha/2, n-1}\frac{S}{\sqrt{n}}\]
+
+\begin{example}[]\protect\hypertarget{exm-ConcretoT}{}\label{exm-ConcretoT}
+
+Se examinan \(n = 12\) especímenes de concreto:
+\texttt{2216,\ 2237,\ 2249,\ 2204,\ 2225,\ 2301,\ 2281,\ 2263,\ 2318,\ 2255,\ 2275,\ 2295}.
+Pruebe \(H_0: \mu = 2250\) vs \(H_1: \mu \neq 2250\) y estime \(\mu\)
+con una confianza del \(95\%\).
+
+\end{example}
+\end{frame}
+
+\begin{frame}[fragile]{Ejecución con \texttt{t.test()} en R}
+\phantomsection\label{ejecuciuxf3n-con-t.test-en-r}
+La función nativa \texttt{t.test()} recibe el vector de datos y entrega
+tanto el contraste de hipótesis como el intervalo de confianza exacto:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{2216}\NormalTok{, }\DecValTok{2237}\NormalTok{, }\DecValTok{2249}\NormalTok{, }\DecValTok{2204}\NormalTok{, }\DecValTok{2225}\NormalTok{, }\DecValTok{2301}\NormalTok{, }\DecValTok{2281}\NormalTok{, }\DecValTok{2263}\NormalTok{, }\DecValTok{2318}\NormalTok{, }\DecValTok{2255}\NormalTok{, }\DecValTok{2275}\NormalTok{, }\DecValTok{2295}\NormalTok{)}
+
+\CommentTok{\# Prueba bilateral e IC del 95\% en una sola llamada}
+\NormalTok{res\_t1 }\OtherTok{\textless{}{-}} \FunctionTok{t.test}\NormalTok{(x, }\AttributeTok{mu =} \DecValTok{2250}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{, }\AttributeTok{conf.level =} \FloatTok{0.95}\NormalTok{)}
+\NormalTok{res\_t1}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    One Sample t-test
+
+data:  x
+t = 0.96579, df = 11, p-value = 0.3549
+alternative hypothesis: true mean is not equal to 2250
+95 percent confidence interval:
+ 2237.317 2282.516
+sample estimates:
+mean of x 
+ 2259.917 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Extracción programática de componentes del objeto
+`htest'}
+\phantomsection\label{extracciuxf3n-programuxe1tica-de-componentes-del-objeto-htest}
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\FunctionTok{sprintf}\NormalTok{(}\StringTok{"Estadístico t = \%.4f | p{-}valor = \%.4f | IC 95\%\%: [\%.3f, \%.3f]}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{,}
+\NormalTok{            res\_t1}\SpecialCharTok{$}\NormalTok{statistic, res\_t1}\SpecialCharTok{$}\NormalTok{p.value, res\_t1}\SpecialCharTok{$}\NormalTok{conf.int[}\DecValTok{1}\NormalTok{], res\_t1}\SpecialCharTok{$}\NormalTok{conf.int[}\DecValTok{2}\NormalTok{]))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Estadístico t = 0.9658 | p-valor = 0.3549 | IC 95%: [2237.317, 2282.516]
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Dos Muestras Independientes: Varianzas Iguales
+(\(\sigma_1^2 = \sigma_2^2\))}
+\phantomsection\label{dos-muestras-independientes-varianzas-iguales-sigma_12-sigma_22}
+Si las poblaciones son independientes y asumimos varianzas iguales
+(\texttt{var.equal\ =\ TRUE}), se emplea la varianza ponderada común
+\(S_p^2 = \frac{(n_1-1)S_1^2 + (n_2-1)S_2^2}{n_1+n_2-2}\) con
+\(v = n_1 + n_2 - 2\) grados de libertad:
+\[T_0 = \frac{(\bar{X}_1 - \bar{X}_2) - \delta_0}{S_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}} \sim t_{n_1+n_2-2}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Ejemplo: Comparación de la resistencia de dos materiales (n1 = n2 = 10)}
+\NormalTok{m1 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{9.9}\NormalTok{, }\FloatTok{9.4}\NormalTok{, }\FloatTok{9.3}\NormalTok{, }\FloatTok{9.6}\NormalTok{, }\FloatTok{10.2}\NormalTok{, }\FloatTok{10.6}\NormalTok{, }\FloatTok{10.3}\NormalTok{, }\FloatTok{10.0}\NormalTok{, }\FloatTok{10.3}\NormalTok{, }\FloatTok{10.1}\NormalTok{)}
+\NormalTok{m2 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{10.2}\NormalTok{, }\FloatTok{10.6}\NormalTok{, }\FloatTok{10.7}\NormalTok{, }\FloatTok{10.4}\NormalTok{, }\FloatTok{10.5}\NormalTok{, }\FloatTok{10.0}\NormalTok{, }\FloatTok{10.2}\NormalTok{, }\FloatTok{10.7}\NormalTok{, }\FloatTok{10.4}\NormalTok{, }\FloatTok{10.3}\NormalTok{)}
+
+\FunctionTok{t.test}\NormalTok{(m1, m2, }\AttributeTok{var.equal =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{, }\AttributeTok{conf.level =} \FloatTok{0.95}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Two Sample t-test
+
+data:  m1 and m2
+t = -2.8278, df = 18, p-value = 0.01115
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -0.7494661 -0.1105339
+sample estimates:
+mean of x mean of y 
+     9.97     10.40 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Dos Muestras Independientes: Varianzas Distintas
+(\(\sigma_1^2 \neq \sigma_2^2\))}
+\phantomsection\label{dos-muestras-independientes-varianzas-distintas-sigma_12-neq-sigma_22}
+Cuando no se puede suponer homocedasticidad, R aplica \textbf{por
+defecto} (\texttt{var.equal\ =\ FALSE}) la prueba \(t\) de Welch con los
+grados de libertad aproximados de Satterthwaite (\(v\)):
+\[T^* = \frac{(\bar{X}_1 - \bar{X}_2) - \delta_0}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}}, \qquad v = \frac{\left(\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}\right)^2}{\frac{(s_1^2/n_1)^2}{n_1-1} + \frac{(s_2^2/n_2)^2}{n_2-1}}\]
+
+\begin{tcolorbox}[enhanced jigsaw, leftrule=.75mm, titlerule=0mm, colbacktitle=quarto-callout-note-color!10!white, colback=white, breakable, toprule=.15mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, bottomrule=.15mm, arc=.35mm, toptitle=1mm, bottomtitle=1mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Ventaja frente a \texttt{scipy.stats} en Python}, opacityback=0, left=2mm, rightrule=.15mm, coltitle=black]
+
+En R, \texttt{t.test()} permite contrastar directamente diferencias
+hipotéticas no nulas (\(\mu = \delta_0 \neq 0\)) incluso con varianzas
+desiguales (\texttt{var.equal\ =\ FALSE}).
+
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}[fragile]{Ejemplo con Varianzas Distintas y
+\(\delta_0 = 15\)}
+\phantomsection\label{ejemplo-con-varianzas-distintas-y-delta_0-15}
+\begin{example}[]\protect\hypertarget{exm-TuberiasWelch}{}\label{exm-TuberiasWelch}
+
+Se comparan dos tipos de tubería plástica (\(n_1 = n_2 = 10\)). ¿Apoyan
+los datos la afirmación de que la característica en el tipo 2 supera en
+más de 15 unidades a la del tipo 1 (\(H_0: \mu_2 - \mu_1 = 15\) vs
+\(H_1: \mu_2 - \mu_1 > 15\))? Use \(\alpha = 0.05\).
+
+\end{example}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{t1 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{24.7}\NormalTok{, }\FloatTok{24.8}\NormalTok{, }\FloatTok{24.9}\NormalTok{, }\FloatTok{24.7}\NormalTok{, }\FloatTok{24.5}\NormalTok{, }\FloatTok{24.9}\NormalTok{, }\FloatTok{24.6}\NormalTok{, }\FloatTok{23.9}\NormalTok{, }\FloatTok{24.9}\NormalTok{, }\FloatTok{24.8}\NormalTok{)}
+\NormalTok{t2 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{41.7}\NormalTok{, }\FloatTok{42.3}\NormalTok{, }\FloatTok{41.6}\NormalTok{, }\FloatTok{39.5}\NormalTok{, }\FloatTok{41.9}\NormalTok{, }\FloatTok{42.8}\NormalTok{, }\FloatTok{42.4}\NormalTok{, }\FloatTok{39.9}\NormalTok{, }\FloatTok{40.8}\NormalTok{, }\FloatTok{29.6}\NormalTok{)}
+
+\CommentTok{\# var.equal = FALSE es el valor por defecto en R}
+\FunctionTok{t.test}\NormalTok{(t2, t1, }\AttributeTok{alternative =} \StringTok{"greater"}\NormalTok{, }\AttributeTok{mu =} \DecValTok{15}\NormalTok{, }\AttributeTok{var.equal =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{conf.level =} \FloatTok{0.95}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Welch Two Sample t-test
+
+data:  t2 and t1
+t = 0.46975, df = 9.1084, p-value = 0.3248
+alternative hypothesis: true difference in means is greater than 15
+95 percent confidence interval:
+ 13.3197     Inf
+sample estimates:
+mean of x mean of y 
+    40.25     24.67 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Prueba T e IC para Muestras Pareadas
+(\texttt{paired\ =\ TRUE})}
+\phantomsection\label{prueba-t-e-ic-para-muestras-pareadas-paired-true}
+Cuando las observaciones provienen de los mismos individuos o
+especímenes medidos bajo dos condiciones, las muestras \textbf{no son
+independientes}. Trabajamos con las diferencias
+\(D_j = X_{1j} - X_{2j}\) (\(j = 1, \dots, n\)):
+\[T_0 = \frac{\bar{D} - \mu_D}{S_D / \sqrt{n}} \sim t_{n-1}, \qquad \bar{D} \pm t_{\alpha/2, n-1}\frac{S_D}{\sqrt{n}}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Ejemplo: Nivel de impureza en 8 aleaciones de acero con dos pruebas analíticas (alpha = 0.01)}
+\NormalTok{p1 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{1.2}\NormalTok{, }\FloatTok{1.3}\NormalTok{, }\FloatTok{1.5}\NormalTok{, }\FloatTok{1.4}\NormalTok{, }\FloatTok{1.7}\NormalTok{, }\FloatTok{1.8}\NormalTok{, }\FloatTok{1.4}\NormalTok{, }\FloatTok{1.3}\NormalTok{)}
+\NormalTok{p2 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{1.4}\NormalTok{, }\FloatTok{1.7}\NormalTok{, }\FloatTok{1.5}\NormalTok{, }\FloatTok{1.3}\NormalTok{, }\FloatTok{2.0}\NormalTok{, }\FloatTok{2.1}\NormalTok{, }\FloatTok{1.7}\NormalTok{, }\FloatTok{1.6}\NormalTok{)}
+
+\FunctionTok{t.test}\NormalTok{(p1, p2, }\AttributeTok{paired =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{, }\AttributeTok{conf.level =} \FloatTok{0.99}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Paired t-test
+
+data:  p1 and p2
+t = -3.4805, df = 7, p-value = 0.01026
+alternative hypothesis: true mean difference is not equal to 0
+99 percent confidence interval:
+ -0.426159965  0.001159965
+sample estimates:
+mean difference 
+        -0.2125 
+\end{verbatim}
+\end{frame}
+
+\section{\texorpdfstring{5. Inferencia sobre Proporciones (\(\pi\) y
+\(\pi_1 - \pi_2\))}{5. Inferencia sobre Proporciones (\textbackslash pi y \textbackslash pi\_1 - \textbackslash pi\_2)}}\label{inferencia-sobre-proporciones-pi-y-pi_1---pi_2}
+
+\begin{frame}[fragile]{Prueba e Intervalo para Una Proporción
+Poblacional (\(\pi\))}
+\phantomsection\label{prueba-e-intervalo-para-una-proporciuxf3n-poblacional-pi}
+Si \(X \sim \text{Bin}(n, \pi)\) y \(n\) es grande, la proporción
+muestral \(\hat{p} = X/n\) es aproximadamente normal:
+\[Z_0 = \frac{\hat{p} - \pi_0}{\sqrt{\frac{\pi_0(1-\pi_0)}{n}}}, \qquad \text{IC de Wald: } \hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}\]
+
+\begin{tcolorbox}[enhanced jigsaw, leftrule=.75mm, titlerule=0mm, colbacktitle=quarto-callout-tip-color!10!white, colback=white, breakable, toprule=.15mm, colframe=quarto-callout-tip-color-frame, opacitybacktitle=0.6, bottomrule=.15mm, arc=.35mm, toptitle=1mm, bottomtitle=1mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Intervalo de Wilson en \texttt{prop.test()}}, opacityback=0, left=2mm, rightrule=.15mm, coltitle=black]
+
+La función nativa
+\texttt{prop.test(x,\ n,\ p\ =\ pi0,\ correct\ =\ FALSE)} utiliza el
+estadístico \(\chi^2_1 = Z_0^2\) y construye el \textbf{intervalo
+cuadrático de score de Wilson}, que tiene mejor cobertura que el
+intervalo clásico de Wald cuando \(\hat{p}\) es cercano a 0 o a 1.
+
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}[fragile]{Ejemplos de Una Proporción en R}
+\phantomsection\label{ejemplos-de-una-proporciuxf3n-en-r}
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Ejemplo 1 (Mercadeo): X = 36 conocen el producto de n = 300. }
+\CommentTok{\# Probar H0: pi = 0.10 vs H1: pi \textgreater{} 0.10 con alpha = 0.04 (conf.level = 0.96)}
+\FunctionTok{prop.test}\NormalTok{(}\AttributeTok{x =} \DecValTok{36}\NormalTok{, }\AttributeTok{n =} \DecValTok{300}\NormalTok{, }\AttributeTok{p =} \FloatTok{0.10}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"greater"}\NormalTok{, }
+          \AttributeTok{conf.level =} \FloatTok{0.96}\NormalTok{, }\AttributeTok{correct =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    1-sample proportions test without continuity correction
+
+data:  36 out of 300, null probability 0.1
+X-squared = 1.3333, df = 1, p-value = 0.1241
+alternative hypothesis: true p is greater than 0.1
+96 percent confidence interval:
+ 0.09093849 1.00000000
+sample estimates:
+   p 
+0.12 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Ejemplo 2 (Defectuosos): X = 19 defectuosos en n = 200 unidades (H0: pi = 0.05)}
+\FunctionTok{prop.test}\NormalTok{(}\AttributeTok{x =} \DecValTok{19}\NormalTok{, }\AttributeTok{n =} \DecValTok{200}\NormalTok{, }\AttributeTok{p =} \FloatTok{0.05}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{, }
+          \AttributeTok{conf.level =} \FloatTok{0.95}\NormalTok{, }\AttributeTok{correct =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    1-sample proportions test without continuity correction
+
+data:  19 out of 200, null probability 0.05
+X-squared = 8.5263, df = 1, p-value = 0.0035
+alternative hypothesis: true p is not equal to 0.05
+95 percent confidence interval:
+ 0.0616631 0.1436016
+sample estimates:
+    p 
+0.095 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Comparación de Dos Proporciones Independientes
+(\(\pi_1 - \pi_2\))}
+\phantomsection\label{comparaciuxf3n-de-dos-proporciones-independientes-pi_1---pi_2}
+Para comparar las proporciones de dos poblaciones independientes a
+partir de conteos \((X_1, n_1)\) y \((X_2, n_2)\), pasamos vectores a la
+misma función \texttt{prop.test()}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Ejemplo: Hábitos de compra con tarjeta de crédito}
+\CommentTok{\# Hombres: 79 de 100 | Mujeres: 84 de 100 | Nivel de confianza: 95\%}
+\FunctionTok{prop.test}\NormalTok{(}\AttributeTok{x =} \FunctionTok{c}\NormalTok{(}\DecValTok{79}\NormalTok{, }\DecValTok{84}\NormalTok{), }\AttributeTok{n =} \FunctionTok{c}\NormalTok{(}\DecValTok{100}\NormalTok{, }\DecValTok{100}\NormalTok{), }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{,}
+          \AttributeTok{conf.level =} \FloatTok{0.95}\NormalTok{, }\AttributeTok{correct =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    2-sample test for equality of proportions without continuity correction
+
+data:  c(79, 84) out of c(100, 100)
+X-squared = 0.82905, df = 1, p-value = 0.3625
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ -0.15740531  0.05740531
+sample estimates:
+prop 1 prop 2 
+  0.79   0.84 
+\end{verbatim}
+
+\emph{Como el intervalo \([-0.1574, \; 0.0574]\) contiene al cero y el
+valor-\(p = 0.3627 > 0.05\), se concluye que no existe diferencia
+significativa entre hombres y mujeres.}
+\end{frame}
+
+\section{\texorpdfstring{6. Inferencia sobre Varianzas (\(\sigma^2\) y
+\(\sigma_1^2/\sigma_2^2\))}{6. Inferencia sobre Varianzas (\textbackslash sigma\^{}2 y \textbackslash sigma\_1\^{}2/\textbackslash sigma\_2\^{}2)}}\label{inferencia-sobre-varianzas-sigma2-y-sigma_12sigma_22}
+
+\begin{frame}[fragile]{Inferencia para la Varianza de Una Población
+Normal (\(\sigma^2\))}
+\phantomsection\label{inferencia-para-la-varianza-de-una-poblaciuxf3n-normal-sigma2}
+Bajo normalidad, el estadístico pivote \((n-1)S^2 / \sigma_0^2\) sigue
+una distribución \(\chi^2_{n-1}\):
+\[\chi^2_0 = \frac{(n-1)S^2}{\sigma_0^2}, \qquad IC_{1-\alpha}(\sigma^2) = \left[ \frac{(n-1)S^2}{\chi^2_{\alpha/2, n-1}}, \; \frac{(n-1)S^2}{\chi^2_{1-\alpha/2, n-1}} \right]\]
+\emph{(Donde \(\chi^2_{\alpha/2, n-1}\) denota el cuantil que deja área
+\(\alpha/2\) en la cola superior).}
+
+En R podemos calcularlo con las funciones base
+\texttt{qchisq}/\texttt{pchisq} o directamente con
+\textbf{\texttt{EnvStats::varTest()}}:
+\end{frame}
+
+\begin{frame}[fragile]{Cálculos para \(\sigma^2\) en R (Base y
+\texttt{EnvStats})}
+\phantomsection\label{cuxe1lculos-para-sigma2-en-r-base-y-envstats}
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Ejemplo 1 (Remaches): n = 15, s = 0.008. Probar H0: sigma\^{}2 = 0.01\^{}2 vs H1: sigma\^{}2 \textgreater{} 0.01\^{}2}
+\NormalTok{n }\OtherTok{\textless{}{-}} \DecValTok{15}\NormalTok{; s }\OtherTok{\textless{}{-}} \FloatTok{0.008}\NormalTok{; s0 }\OtherTok{\textless{}{-}} \FloatTok{0.01}
+\NormalTok{chi2\_0 }\OtherTok{\textless{}{-}}\NormalTok{ (n }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ s}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{/}\NormalTok{ s0}\SpecialCharTok{\^{}}\DecValTok{2}
+\NormalTok{pval\_chi }\OtherTok{\textless{}{-}} \FunctionTok{pchisq}\NormalTok{(chi2\_0, }\AttributeTok{df =}\NormalTok{ n }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{, }\AttributeTok{lower.tail =} \ConstantTok{FALSE}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\FunctionTok{sprintf}\NormalTok{(}\StringTok{"Remaches {-}\textgreater{} Chi2\_0 = \%.4f | Valor crítico (1\%\%) = \%.4f | p{-}valor = \%.4f}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{,}
+\NormalTok{            chi2\_0, }\FunctionTok{qchisq}\NormalTok{(}\FloatTok{0.99}\NormalTok{, }\AttributeTok{df =}\NormalTok{ n }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{), pval\_chi))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Remaches -> Chi2_0 = 8.9600 | Valor crítico (1%) = 29.1412 | p-valor = 0.8336
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Ejemplo 2 (Viscosidad de polímero): IC del 95\% y prueba H0: sigma = 20 (sigma\^{}2 = 400)}
+\NormalTok{d }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{724}\NormalTok{, }\DecValTok{718}\NormalTok{, }\DecValTok{776}\NormalTok{, }\DecValTok{760}\NormalTok{, }\DecValTok{745}\NormalTok{, }\DecValTok{759}\NormalTok{, }\DecValTok{795}\NormalTok{, }\DecValTok{756}\NormalTok{, }\DecValTok{742}\NormalTok{, }\DecValTok{740}\NormalTok{, }\DecValTok{761}\NormalTok{, }\DecValTok{749}\NormalTok{, }\DecValTok{739}\NormalTok{, }\DecValTok{747}\NormalTok{, }\DecValTok{742}\NormalTok{)}
+\NormalTok{n\_d }\OtherTok{\textless{}{-}} \FunctionTok{length}\NormalTok{(d); S2 }\OtherTok{\textless{}{-}} \FunctionTok{var}\NormalTok{(d)}
+\NormalTok{ic\_var }\OtherTok{\textless{}{-}}\NormalTok{ (n\_d }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ S2 }\SpecialCharTok{/} \FunctionTok{qchisq}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FloatTok{0.975}\NormalTok{, }\FloatTok{0.025}\NormalTok{), }\AttributeTok{df =}\NormalTok{ n\_d }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\FunctionTok{sprintf}\NormalTok{(}\StringTok{"Viscosidad (R base) {-}\textgreater{} S\^{}2 = \%.4f | IC 95\%\% para sigma\^{}2: [\%.2f, \%.2f]}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{,}
+\NormalTok{            S2, ic\_var[}\DecValTok{1}\NormalTok{], ic\_var[}\DecValTok{2}\NormalTok{]))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Viscosidad (R base) -> S^2 = 365.8857 | IC 95% para sigma^2: [196.12, 910.05]
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{requireNamespace}\NormalTok{(}\StringTok{"EnvStats"}\NormalTok{, }\AttributeTok{quietly =} \ConstantTok{TRUE}\NormalTok{)) \{}
+\NormalTok{  res\_v }\OtherTok{\textless{}{-}}\NormalTok{ EnvStats}\SpecialCharTok{::}\FunctionTok{varTest}\NormalTok{(d, }\AttributeTok{sigma.squared =} \DecValTok{400}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{)}
+  \FunctionTok{cat}\NormalTok{(}\FunctionTok{sprintf}\NormalTok{(}\StringTok{"Con EnvStats::varTest {-}\textgreater{} p{-}valor = \%.4f | IC 95\%\%: [\%.2f, \%.2f]}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{,}
+\NormalTok{              res\_v}\SpecialCharTok{$}\NormalTok{p.value, res\_v}\SpecialCharTok{$}\NormalTok{conf.int[}\DecValTok{1}\NormalTok{], res\_v}\SpecialCharTok{$}\NormalTok{conf.int[}\DecValTok{2}\NormalTok{]))}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Con EnvStats::varTest -> p-valor = 0.9163 | IC 95%: [196.12, 910.05]
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Comparación de Dos Varianzas
+(\(\sigma_1^2 / \sigma_2^2\)) con \texttt{var.test()}}
+\phantomsection\label{comparaciuxf3n-de-dos-varianzas-sigma_12-sigma_22-con-var.test}
+Para dos poblaciones normales independientes, el cociente
+\(F_0 = S_1^2 / S_2^2 \sim F_{n_1-1, n_2-1}\) permite contrastar
+\(H_0: \sigma_1^2 = \sigma_2^2\) y estimar la razón
+\(\sigma_1^2/\sigma_2^2\). En R usamos la función nativa
+\textbf{\texttt{var.test()}}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Ejemplo: Rapidez de acción de dos soluciones químicas en obleas de silicio}
+\NormalTok{x1 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{9.9}\NormalTok{, }\FloatTok{10.6}\NormalTok{, }\FloatTok{9.4}\NormalTok{, }\FloatTok{10.3}\NormalTok{, }\FloatTok{9.3}\NormalTok{, }\FloatTok{10.0}\NormalTok{, }\FloatTok{9.6}\NormalTok{, }\FloatTok{10.3}\NormalTok{, }\FloatTok{10.2}\NormalTok{, }\FloatTok{10.1}\NormalTok{)}
+\NormalTok{x2 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{10.2}\NormalTok{, }\FloatTok{10.0}\NormalTok{, }\FloatTok{10.6}\NormalTok{, }\FloatTok{10.2}\NormalTok{, }\FloatTok{10.7}\NormalTok{, }\FloatTok{10.7}\NormalTok{, }\FloatTok{10.4}\NormalTok{, }\FloatTok{10.4}\NormalTok{, }\FloatTok{10.5}\NormalTok{, }\FloatTok{10.3}\NormalTok{)}
+
+\FunctionTok{var.test}\NormalTok{(x1, x2, }\AttributeTok{ratio =} \DecValTok{1}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{, }\AttributeTok{conf.level =} \FloatTok{0.95}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    F test to compare two variances
+
+data:  x1 and x2
+F = 3.3354, num df = 9, denom df = 9, p-value = 0.08732
+alternative hypothesis: true ratio of variances is not equal to 1
+95 percent confidence interval:
+  0.8284703 13.4283680
+sample estimates:
+ratio of variances 
+          3.335417 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Alternativas Asintóticas y Robustas para
+Varianzas}
+\phantomsection\label{alternativas-asintuxf3ticas-y-robustas-para-varianzas}
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Cuando \(n\) es grande (\(n \ge 35\)) sin normalidad:} Por el
+  teorema de distribución asintótica de \(S\), sabemos que
+  \(S \stackrel{a}{\sim} N\left(\sigma, \frac{\sigma^2}{2n}\right)\), lo
+  que permite usar:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Una población: \(Z_0 = \frac{S - \sigma_0}{\sigma_0 / \sqrt{2n}}\)
+  \item
+    Dos poblaciones:
+    \(Z_0 = \frac{S_1 - S_2}{S_p \sqrt{\frac{1}{2n_1} + \frac{1}{2n_2}}}\)
+  \end{itemize}
+\item
+  \textbf{Pruebas de Bartlett y Levene en R:} Para contrastar igualdad
+  de varianzas en 2 o más grupos:
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Prueba de Bartlett (sensible a no normalidad) en R base:}
+\FunctionTok{bartlett.test}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{Solucion1 =}\NormalTok{ x1, }\AttributeTok{Solucion2 =}\NormalTok{ x2))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Bartlett test of homogeneity of variances
+
+data:  list(Solucion1 = x1, Solucion2 = x2)
+Bartlett's K-squared = 2.9223, df = 1, p-value = 0.08736
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Prueba de Levene (robusta ante falta de normalidad) con el paquete \textquotesingle{}car\textquotesingle{}:}
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{requireNamespace}\NormalTok{(}\StringTok{"car"}\NormalTok{, }\AttributeTok{quietly =} \ConstantTok{TRUE}\NormalTok{)) \{}
+\NormalTok{  datos\_ob }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{rapidez =} \FunctionTok{c}\NormalTok{(x1, x2), }
+                         \AttributeTok{solucion =} \FunctionTok{factor}\NormalTok{(}\FunctionTok{rep}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"S1"}\NormalTok{, }\StringTok{"S2"}\NormalTok{), }\AttributeTok{each =} \DecValTok{10}\NormalTok{)))}
+  \FunctionTok{print}\NormalTok{(car}\SpecialCharTok{::}\FunctionTok{leveneTest}\NormalTok{(rapidez }\SpecialCharTok{\textasciitilde{}}\NormalTok{ solucion, }\AttributeTok{data =}\NormalTok{ datos\_ob))}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Levene's Test for Homogeneity of Variance (center = median)
+      Df F value Pr(>F)
+group  1  2.7664 0.1136
+      18               
+\end{verbatim}
+\end{frame}
+
+\section{7. Tamaño de Muestra y Análisis de Potencia en
+R}\label{tamauxf1o-de-muestra-y-anuxe1lisis-de-potencia-en-r}
+
+\begin{frame}[fragile]{Selección del Tamaño de Muestra por Error Máximo
+(\(E\))}
+\phantomsection\label{selecciuxf3n-del-tamauxf1o-de-muestra-por-error-muxe1ximo-e}
+Si deseamos que el error de estimación
+\(E = \vert{}\hat{\theta} - \theta\vert{}\) no supere un margen
+prefijado con una confianza de \((1-\alpha)100\%\):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Parámetro a estimar
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Población Infinita
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Población Finita de tamaño \(N\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\textbf{Media (\(\mu\))} &
+\(n_0 = \left(\frac{z_{\alpha/2}\sigma}{E}\right)^2\) &
+\(n = \frac{n_0}{1 + \frac{n_0}{N}}\) \\
+\textbf{Proporción (\(\pi\))} &
+\(n_0 = \frac{z_{\alpha/2}^2 \pi(1-\pi)}{E^2}\) \emph{(usar \(\pi=0.5\)
+si se desconoce)} & \(n = \frac{n_0}{1 + \frac{n_0}{N}}\) \\
+\bottomrule\noalign{}
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Función general en R para tamaño de muestra de una media o proporción}
+\NormalTok{n\_muestra }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(E, }\AttributeTok{conf.level =} \FloatTok{0.95}\NormalTok{, }\AttributeTok{sigma =} \ConstantTok{NULL}\NormalTok{, }\AttributeTok{p =} \FloatTok{0.5}\NormalTok{, }\AttributeTok{N =} \ConstantTok{Inf}\NormalTok{) \{}
+\NormalTok{  z }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ conf.level) }\SpecialCharTok{/} \DecValTok{2}\NormalTok{)}
+\NormalTok{  n0 }\OtherTok{\textless{}{-}} \ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{is.null}\NormalTok{(sigma)) (z }\SpecialCharTok{*}\NormalTok{ sigma }\SpecialCharTok{/}\NormalTok{ E)}\SpecialCharTok{\^{}}\DecValTok{2} \ControlFlowTok{else}\NormalTok{ (z}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{*}\NormalTok{ p }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p)) }\SpecialCharTok{/}\NormalTok{ E}\SpecialCharTok{\^{}}\DecValTok{2}
+\NormalTok{  n\_final }\OtherTok{\textless{}{-}} \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{is.infinite}\NormalTok{(N)) n0 }\ControlFlowTok{else}\NormalTok{ n0 }\SpecialCharTok{/}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{+}\NormalTok{ n0 }\SpecialCharTok{/}\NormalTok{ N)}
+  \FunctionTok{return}\NormalTok{(}\FunctionTok{ceiling}\NormalTok{(n\_final))}
+\NormalTok{\}}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Ejemplo Bombillos (sigma=25, E=5, 95\%): n ="}\NormalTok{, }\FunctionTok{n\_muestra}\NormalTok{(}\AttributeTok{E =} \DecValTok{5}\NormalTok{, }\AttributeTok{sigma =} \DecValTok{25}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Ejemplo Bombillos (sigma=25, E=5, 95%): n = 97 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Ejemplo Comunidad finita (N=10000, sigma=sqrt(6), E=0.2): n ="}\NormalTok{, }
+    \FunctionTok{n\_muestra}\NormalTok{(}\AttributeTok{E =} \FloatTok{0.2}\NormalTok{, }\AttributeTok{sigma =} \FunctionTok{sqrt}\NormalTok{(}\DecValTok{6}\NormalTok{), }\AttributeTok{N =} \DecValTok{10000}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Ejemplo Comunidad finita (N=10000, sigma=sqrt(6), E=0.2): n = 545 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Ejemplo Cascos (piloto p=18/50=0.36, E=0.02, 95\%): n ="}\NormalTok{, }
+    \FunctionTok{n\_muestra}\NormalTok{(}\AttributeTok{E =} \FloatTok{0.02}\NormalTok{, }\AttributeTok{p =} \FloatTok{0.36}\NormalTok{), }\StringTok{"| Conservador (p=0.5): n ="}\NormalTok{, }\FunctionTok{n\_muestra}\NormalTok{(}\AttributeTok{E =} \FloatTok{0.02}\NormalTok{, }\AttributeTok{p =} \FloatTok{0.5}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Ejemplo Cascos (piloto p=18/50=0.36, E=0.02, 95%): n = 2213 | Conservador (p=0.5): n = 2401 
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Tamaño de Muestra por Potencia con
+\texttt{power.t.test()}}
+\phantomsection\label{tamauxf1o-de-muestra-por-potencia-con-power.t.test}
+Al igual que \texttt{statsmodels} en Python, \textbf{R base} cuenta con
+la función \textbf{\texttt{power.t.test()}} (y
+\texttt{power.prop.test()}). Basta dejar en \texttt{NULL} cualquiera de
+los cuatro parámetros (\texttt{n}, \texttt{delta}, \texttt{sd},
+\texttt{sig.level}, \texttt{power}) para que R lo despeje
+automáticamente:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Comparar dos grupos independientes para detectar media desviación estándar (delta = 0.5, sd = 1)}
+\CommentTok{\# con alpha = 0.05 y potencias de 80\% y 90\%:}
+\NormalTok{pot\_80 }\OtherTok{\textless{}{-}} \FunctionTok{power.t.test}\NormalTok{(}\AttributeTok{delta =} \FloatTok{0.5}\NormalTok{, }\AttributeTok{sd =} \DecValTok{1}\NormalTok{, }\AttributeTok{sig.level =} \FloatTok{0.05}\NormalTok{, }
+                       \AttributeTok{power =} \FloatTok{0.80}\NormalTok{, }\AttributeTok{type =} \StringTok{"two.sample"}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{)}
+\NormalTok{pot\_90 }\OtherTok{\textless{}{-}} \FunctionTok{power.t.test}\NormalTok{(}\AttributeTok{delta =} \FloatTok{0.5}\NormalTok{, }\AttributeTok{sd =} \DecValTok{1}\NormalTok{, }\AttributeTok{sig.level =} \FloatTok{0.05}\NormalTok{, }
+                       \AttributeTok{power =} \FloatTok{0.90}\NormalTok{, }\AttributeTok{type =} \StringTok{"two.sample"}\NormalTok{, }\AttributeTok{alternative =} \StringTok{"two.sided"}\NormalTok{)}
+
+\FunctionTok{cat}\NormalTok{(}\FunctionTok{sprintf}\NormalTok{(}\StringTok{"Con potencia del 80\%\%: n = \%d por grupo (exacto: \%.2f)}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{, }
+            \FunctionTok{ceiling}\NormalTok{(pot\_80}\SpecialCharTok{$}\NormalTok{n), pot\_80}\SpecialCharTok{$}\NormalTok{n))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Con potencia del 80%: n = 64 por grupo (exacto: 63.77)
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\FunctionTok{sprintf}\NormalTok{(}\StringTok{"Con potencia del 90\%\%: n = \%d por grupo (exacto: \%.2f)}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{, }
+            \FunctionTok{ceiling}\NormalTok{(pot\_90}\SpecialCharTok{$}\NormalTok{n), pot\_90}\SpecialCharTok{$}\NormalTok{n))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Con potencia del 90%: n = 86 por grupo (exacto: 85.03)
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Resumen de Funciones de Inferencia en R}
+\phantomsection\label{resumen-de-funciones-de-inferencia-en-r}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Objetivo Inferencial
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Función en R
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Paquete
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+Normalidad (muestras pequeñas/medianas) & \texttt{shapiro.test(x)} /
+\texttt{lillie.test(x)} & \texttt{stats} / \texttt{nortest} \\
+Media \(\mu\) o \(\mu_1-\mu_2\) (\(\sigma\) conocida, datos resumidos) &
+\texttt{zsum.test(...)} & \texttt{BSDA} \\
+Media \(\mu\) o \(\mu_1-\mu_2\) (\(\sigma\) desconocida, datos
+resumidos) & \texttt{tsum.test(...)} & \texttt{BSDA} \\
+Media \(\mu\) (1 muestra), \(\mu_1-\mu_2\) (2 muestras o pareadas) &
+\texttt{t.test(x,\ y,\ paired=...,\ var.equal=...)} & \texttt{stats} \\
+Proporción \(\pi\) (1 muestra) o \(\pi_1-\pi_2\) (2 muestras) &
+\texttt{prop.test(x,\ n,\ p=...,\ correct=FALSE)} & \texttt{stats} \\
+Varianza \(\sigma^2\) de 1 población normal &
+\texttt{varTest(x,\ sigma.squared=...)} & \texttt{EnvStats} \\
+Cociente de varianzas \(\sigma_1^2/\sigma_2^2\) &
+\texttt{var.test(x,\ y)} & \texttt{stats} \\
+Tamaño de muestra y potencia (medias y proporciones) &
+\texttt{power.t.test(...)} / \texttt{power.prop.test(...)} &
+\texttt{stats} \\
+\bottomrule\noalign{}
+\end{longtable}
+\end{frame}
+
+
+
+
+\end{document}
