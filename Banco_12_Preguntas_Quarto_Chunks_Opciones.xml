@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>EstadisticaComputacional/QuartoMD_Chunks_y_Opciones</text>
+    </category>
+    <info format="html">
+      <text>Banco de preguntas sobre Chunks y Opciones en Quarto MD</text>
+    </info>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_01_R_EchoFalse_Fig</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;R&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Ejecutar el cálculo y mostrar únicamente el resultado en el reporte final, &lt;b&gt;ocultando el código fuente&lt;/b&gt;.
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=r}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=echo}: {1:MULTICHOICE:~%0%true#Incorrecto~=false#Correcto}
+set.seed(1234)
+x &amp;lt;- rnorm(100, mean = 10, sd = 2)
+mean(x)
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~=Se ejecuta el código y solo se muestra la salida en el documento final.#Correcto~%0%Se muestran tanto el código fuente como la salida.#Incorrecto~%0%No se muestra ni el código ni la salida, aunque sí se ejecuta.#Incorrecto~%0%Se muestra el código fuente pero no se ejecuta.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de figuras (2 pts):&lt;/b&gt; Para que un gráfico generado por este chunk sea numerado y pueda citarse en el texto con &lt;code&gt;@fig-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=fig}-DensidadNormal&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=fig-cap}: "Gráfica de la densidad normal con media 10 y DE 2"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Código en línea (R) (2 pts):&lt;/b&gt; Si desea insertar dinámicamente el valor calculado del objeto &lt;code&gt;cont1&lt;/code&gt; dentro de un párrafo de texto en Quarto, ¿cuál es la sintaxis correcta?&lt;br&gt;{2:MULTICHOICE:~=&lt;code&gt;`r cont1`&lt;/code&gt;#Correcto~%0%&lt;code&gt;\#| r cont1&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;$r cont1$&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;{r cont1\}&lt;/code&gt;#Incorrecto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_02_Py_EvalFalse_Tbl</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;Python&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Mostrar la sintaxis de una simulación de Bernoulli en pantalla con fines didácticos, &lt;b&gt;sin ejecutar el código&lt;/b&gt; al compilar.
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=python}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=eval}: {1:MULTICHOICE:~%0%true#Incorrecto~=false#Correcto}
+import numpy as np
+p = 0.4
+res = np.random.choice(['E', 'F'], p=[p, 1-p])
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Se ejecuta el código y se ocultan las advertencias.#Incorrecto~=El código aparece en el reporte pero no se ejecuta ni genera salida.#Correcto~%0%Se oculta el código y solo se imprime el resultado.#Incorrecto~%0%El código se ejecuta en silencio sin mostrar nada en el documento.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de tablas (knitr::kable) (2 pts):&lt;/b&gt; Para que una tabla generada con &lt;code&gt;knitr::kable()&lt;/code&gt; sea numerada y pueda citarse en el texto con &lt;code&gt;@tbl-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=tbl}-binomial&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=tbl-cap}: "Distribución Binomial (n=5, p=0.4)"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Anotaciones en el código (2 pts):&lt;/b&gt; Para explicar líneas específicas de un bloque de código mediante una lista numerada debajo del chunk, ¿qué marcador se coloca al final de la primera línea a comentar?&lt;br&gt;{2:MULTICHOICE:~%0%&lt;code&gt;\#| &amp;lt;1&amp;gt;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;[1]&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;@anot-1&lt;/code&gt;#Incorrecto~=&lt;code&gt;\# &amp;lt;1&amp;gt;&lt;/code&gt;#Correcto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_03_R_IncludeFalse_Fig</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;R&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Cargar librerías y definir parámetros iniciales &lt;b&gt;ejecutando el código en silencio&lt;/b&gt;, sin mostrar ni el código ni ninguna salida en el documento.
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=r}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=include}: {1:MULTICHOICE:~%0%true#Incorrecto~=false#Correcto}
+library(knitr)
+mu &amp;lt;- 10
+s &amp;lt;- 2
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~%0%El código se oculta pero los resultados sí se imprimen.#Incorrecto~=El código se ejecuta en segundo plano, pero no aparece ni el código ni su salida.#Correcto~%0%El código no se ejecuta y tampoco se muestra.#Incorrecto~%0%Solo se ocultan los mensajes de advertencia.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de figuras (2 pts):&lt;/b&gt; Para que un gráfico generado por este chunk sea numerado y pueda citarse en el texto con &lt;code&gt;@fig-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=fig}-HistogramaSim&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=fig-cap}: "Histograma de los datos simulados"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Código en línea (R) (2 pts):&lt;/b&gt; Si desea insertar dinámicamente el valor calculado del objeto &lt;code&gt;media_x&lt;/code&gt; dentro de un párrafo de texto en Quarto, ¿cuál es la sintaxis correcta?&lt;br&gt;{2:MULTICHOICE:~%0%&lt;code&gt;$r media_x$&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;{r media_x\}&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\#| r media_x&lt;/code&gt;#Incorrecto~=&lt;code&gt;`r media_x`&lt;/code&gt;#Correcto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_04_R_WarningFalse_Tbl</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;R&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Ejecutar un bloque que carga &lt;code&gt;ggplot2&lt;/code&gt; &lt;b&gt;ocultando los mensajes de advertencia&lt;/b&gt; que pueda emitir la librería.
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=r}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=warning}: {1:MULTICHOICE:~%0%true#Incorrecto~=false#Correcto}
+library(ggplot2)
+ggplot(mtcars, aes(wt, mpg)) + geom_point()
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Se detiene la compilación si aparece una advertencia.#Incorrecto~%0%Se suprimen únicamente los errores fatales de ejecución.#Incorrecto~=El código se ejecuta normalmente pero se suprimen las advertencias en el reporte.#Correcto~%0%Se oculta el código fuente del gráfico.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de tablas (knitr::kable) (2 pts):&lt;/b&gt; Para que una tabla generada con &lt;code&gt;knitr::kable()&lt;/code&gt; sea numerada y pueda citarse en el texto con &lt;code&gt;@tbl-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=tbl}-resumen&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=tbl-cap}: "Tabla resumen de estadísticas descriptivas"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Anotaciones en el código (2 pts):&lt;/b&gt; Para explicar líneas específicas de un bloque de código mediante una lista numerada debajo del chunk, ¿qué marcador se coloca al final de la primera línea a comentar?&lt;br&gt;{2:MULTICHOICE:~%0%&lt;code&gt;[1]&lt;/code&gt;#Incorrecto~=&lt;code&gt;\# &amp;lt;1&amp;gt;&lt;/code&gt;#Correcto~%0%&lt;code&gt;\#| &amp;lt;1&amp;gt;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;@anot-1&lt;/code&gt;#Incorrecto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_05_R_ErrorTrue_Fig</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;R&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Permitir que el documento &lt;b&gt;compile mostrando el mensaje de error&lt;/b&gt; en pantalla cuando el código falla intencionalmente con fines pedagógicos.
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=r}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=error}: {1:MULTICHOICE:~=true#Correcto~%0%false#Incorrecto}
+log('texto_invalido')
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Se ocultan tanto el código como el error.#Incorrecto~%0%El bloque deja de ejecutarse por completo.#Incorrecto~=La compilación continúa y el mensaje de error se imprime en el documento.#Correcto~%0%El error se corrige automáticamente al compilar.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de figuras (2 pts):&lt;/b&gt; Para que un gráfico generado por este chunk sea numerado y pueda citarse en el texto con &lt;code&gt;@fig-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=fig}-Dispersion&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=fig-cap}: "Diagrama de dispersión de variables"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Código en línea (R) (2 pts):&lt;/b&gt; Si desea insertar dinámicamente el valor calculado del objeto &lt;code&gt;cont0&lt;/code&gt; dentro de un párrafo de texto en Quarto, ¿cuál es la sintaxis correcta?&lt;br&gt;{2:MULTICHOICE:~=&lt;code&gt;`r cont0`&lt;/code&gt;#Correcto~%0%&lt;code&gt;{r cont0\}&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\#| r cont0&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;$r cont0$&lt;/code&gt;#Incorrecto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_06_Py_LineNumTrue_Tbl</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;Python&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Activar la &lt;b&gt;numeración de todas las líneas&lt;/b&gt; dentro de este bloque de código específico.
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=python}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=code-line-numbers}: {1:MULTICHOICE:~=true#Correcto~%0%false#Incorrecto}
+for i in range(10):
+    print(i ** 2)
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Se desactiva la ejecución del ciclo for.#Incorrecto~=Todas las líneas del bloque aparecen numeradas en el margen izquierdo.#Correcto~%0%Se resalta únicamente la primera línea del código.#Incorrecto~%0%Se cuentan cuántas líneas ejecutó Python y se oculta el código.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de tablas (knitr::kable) (2 pts):&lt;/b&gt; Para que una tabla generada con &lt;code&gt;knitr::kable()&lt;/code&gt; sea numerada y pueda citarse en el texto con &lt;code&gt;@tbl-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=tbl}-frecuencias&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=tbl-cap}: "Tabla de frecuencias absolutas y relativas"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Anotaciones en el código (2 pts):&lt;/b&gt; Para explicar líneas específicas de un bloque de código mediante una lista numerada debajo del chunk, ¿qué marcador se coloca al final de la primera línea a comentar?&lt;br&gt;{2:MULTICHOICE:~%0%&lt;code&gt;[1]&lt;/code&gt;#Incorrecto~=&lt;code&gt;\# &amp;lt;1&amp;gt;&lt;/code&gt;#Correcto~%0%&lt;code&gt;@anot-1&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\#| &amp;lt;1&amp;gt;&lt;/code&gt;#Incorrecto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_07_Py_EchoTrue_Fig</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;Python&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Asegurar que el &lt;b&gt;código fuente sí se muestre&lt;/b&gt; en el reporte final (anulando una configuración global previa).
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=python}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=echo}: {1:MULTICHOICE:~=true#Correcto~%0%false#Incorrecto}
+import math
+print(math.factorial(5))
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~%0%El código fuente se oculta y solo se ve el número 120.#Incorrecto~=El código fuente se muestra en el documento compilado junto con su salida.#Correcto~%0%Se ejecuta en silencio sin imprimir nada.#Incorrecto~%0%El código se muestra pero no se calcula el factorial.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de figuras (2 pts):&lt;/b&gt; Para que un gráfico generado por este chunk sea numerado y pueda citarse en el texto con &lt;code&gt;@fig-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=fig}-CurvaROC&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=fig-cap}: "Curva de probabilidad acumulada"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Código en línea (R) (2 pts):&lt;/b&gt; Si desea insertar dinámicamente el valor calculado del objeto &lt;code&gt;n_sim&lt;/code&gt; dentro de un párrafo de texto en Quarto, ¿cuál es la sintaxis correcta?&lt;br&gt;{2:MULTICHOICE:~%0%&lt;code&gt;\#| r n_sim&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;{r n_sim\}&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;$r n_sim$&lt;/code&gt;#Incorrecto~=&lt;code&gt;`r n_sim`&lt;/code&gt;#Correcto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_08_R_EvalTrue_Tbl</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;R&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Garantizar explícitamente que el código de la simulación &lt;b&gt;sí sea ejecutado&lt;/b&gt; al renderizar el documento.
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=r}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=eval}: {1:MULTICHOICE:~=true#Correcto~%0%false#Incorrecto}
+x &amp;lt;- 0:5
+fx &amp;lt;- dbinom(x, size = 5, prob = 0.4)
+knitr::kable(data.frame(x, fx))
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~=El código se ejecuta y genera la tabla resultante en el documento.#Correcto~%0%Se ocultan los errores de sintaxis en knitr::kable.#Incorrecto~%0%Se numera cada fila de la tabla automáticamente.#Incorrecto~%0%Solo se muestra el código sin construir la tabla.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de tablas (knitr::kable) (2 pts):&lt;/b&gt; Para que una tabla generada con &lt;code&gt;knitr::kable()&lt;/code&gt; sea numerada y pueda citarse en el texto con &lt;code&gt;@tbl-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=tbl}-modelos&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=tbl-cap}: "Modelos de probabilidad en R"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Anotaciones en el código (2 pts):&lt;/b&gt; Para explicar líneas específicas de un bloque de código mediante una lista numerada debajo del chunk, ¿qué marcador se coloca al final de la primera línea a comentar?&lt;br&gt;{2:MULTICHOICE:~%0%&lt;code&gt;[1]&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;@anot-1&lt;/code&gt;#Incorrecto~=&lt;code&gt;\# &amp;lt;1&amp;gt;&lt;/code&gt;#Correcto~%0%&lt;code&gt;\#| &amp;lt;1&amp;gt;&lt;/code&gt;#Incorrecto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_09_R_EchoFalse_Plot</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;R&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Presentar únicamente el gráfico de la distribución en un informe gerencial, &lt;b&gt;sin exhibir las instrucciones de R&lt;/b&gt; que lo generaron.
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=r}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=echo}: {1:MULTICHOICE:~%0%true#Incorrecto~=false#Correcto}
+x &amp;lt;- seq(-3, 3, length.out = 200)
+plot(x, dnorm(x), type = 'l', col = 'red')
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~=Aparece únicamente el gráfico en el informe final, sin el bloque de código.#Correcto~%0%No aparece ni el código ni el gráfico.#Incorrecto~%0%Aparecen el código y el gráfico con líneas numeradas.#Incorrecto~%0%Aparece el código pero el gráfico no se dibuja.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de figuras (2 pts):&lt;/b&gt; Para que un gráfico generado por este chunk sea numerado y pueda citarse en el texto con &lt;code&gt;@fig-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=fig}-NormalEstandar&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=fig-cap}: "Densidad de la distribución normal estándar"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Código en línea (R) (2 pts):&lt;/b&gt; Si desea insertar dinámicamente el valor calculado del objeto &lt;code&gt;p_est&lt;/code&gt; dentro de un párrafo de texto en Quarto, ¿cuál es la sintaxis correcta?&lt;br&gt;{2:MULTICHOICE:~=&lt;code&gt;`r p_est`&lt;/code&gt;#Correcto~%0%&lt;code&gt;\#| r p_est&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;$r p_est$&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;{r p_est\}&lt;/code&gt;#Incorrecto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_10_Py_IncludeFalse_Setup</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;Python&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Importar paquetes y preparar variables auxiliares &lt;b&gt;sin que aparezca ningún rastro&lt;/b&gt; (ni código ni salidas) en el documento compilado.
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=python}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=include}: {1:MULTICHOICE:~%0%true#Incorrecto~=false#Correcto}
+import pandas as pd
+datos = pd.DataFrame({'x': [1, 2, 3]})
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Solo se ocultan las advertencias de pandas.#Incorrecto~=Las variables quedan disponibles en memoria, pero el bloque es invisible en el reporte.#Correcto~%0%Las variables no se crean porque el código no se ejecuta.#Incorrecto~%0%Se imprime el DataFrame pero se oculta el código.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de tablas (knitr::kable) (2 pts):&lt;/b&gt; Para que una tabla generada con &lt;code&gt;knitr::kable()&lt;/code&gt; sea numerada y pueda citarse en el texto con &lt;code&gt;@tbl-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=tbl}-datos_py&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=tbl-cap}: "Resumen de datos cargados en Python"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Anotaciones en el código (2 pts):&lt;/b&gt; Para explicar líneas específicas de un bloque de código mediante una lista numerada debajo del chunk, ¿qué marcador se coloca al final de la primera línea a comentar?&lt;br&gt;{2:MULTICHOICE:~=&lt;code&gt;\# &amp;lt;1&amp;gt;&lt;/code&gt;#Correcto~%0%&lt;code&gt;@anot-1&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;[1]&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\#| &amp;lt;1&amp;gt;&lt;/code&gt;#Incorrecto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_11_R_WarningFalse_Fig</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;R&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Evitar que aparezcan &lt;b&gt;advertencias (warnings)&lt;/b&gt; por valores faltantes (&lt;code&gt;NA&lt;/code&gt;) al generar un gráfico estadístico.
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=r}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=warning}: {1:MULTICHOICE:~%0%true#Incorrecto~=false#Correcto}
+x &amp;lt;- c(1, 2, NA, 4, 5)
+hist(x)
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~=El histograma se genera normalmente y se omiten los mensajes de advertencia.#Correcto~%0%El código no se ejecuta si detecta un valor NA.#Incorrecto~%0%Se eliminan los errores de sintaxis del bloque.#Incorrecto~%0%Se oculta el código fuente del histograma.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de figuras (2 pts):&lt;/b&gt; Para que un gráfico generado por este chunk sea numerado y pueda citarse en el texto con &lt;code&gt;@fig-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=fig}-HistNA&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=fig-cap}: "Histograma de la variable x"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Código en línea (R) (2 pts):&lt;/b&gt; Si desea insertar dinámicamente el valor calculado del objeto &lt;code&gt;total_n&lt;/code&gt; dentro de un párrafo de texto en Quarto, ¿cuál es la sintaxis correcta?&lt;br&gt;{2:MULTICHOICE:~=&lt;code&gt;`r total_n`&lt;/code&gt;#Correcto~%0%&lt;code&gt;\#| r total_n&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;{r total_n\}&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;$r total_n$&lt;/code&gt;#Incorrecto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Chunks_12_R_EvalFalse_Tbl</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la elaboración de un reporte reproducible en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; para la asignatura de Estadística Computacional, se requiere configurar correctamente un bloque de código (&lt;em&gt;chunk&lt;/em&gt;) en &lt;b&gt;R&lt;/b&gt;.&lt;/p&gt;
+
+&lt;div style="background-color:#f4f6f9; border-left:4px solid #024426; padding:10px; margin:12px 0;"&gt;
+  &lt;b&gt;Objetivo del bloque:&lt;/b&gt; Incluir en una guía de clase un ejemplo de instalación de paquetes para que el estudiante lo lea, pero &lt;b&gt;evitando que se ejecute&lt;/b&gt; cada vez que se compila el PDF.
+&lt;/div&gt;
+
+&lt;p&gt;Analice el siguiente fragmento incompleto de código en &lt;code&gt;.qmd&lt;/code&gt; y responda:&lt;/p&gt;
+
+&lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:12px; font-family:monospace; font-size:13px; color:#222; overflow-x:auto;"&gt;&lt;code&gt;```&amp;#123;{1:SAC:=r}&amp;#125;
+{1:SAC:=\#|} {1:SAC:=eval}: {1:MULTICHOICE:~%0%true#Incorrecto~=false#Correcto}
+install.packages(c('tidyverse', 'knitr'))
+```&lt;/code&gt;&lt;/pre&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Sintaxis de cabecera y opciones (4 pts):&lt;/b&gt; Complete los campos directamente dentro del bloque anterior indicando el motor de ejecución (&lt;code&gt;r&lt;/code&gt; o &lt;code&gt;python&lt;/code&gt;), el prefijo especial de opciones de Quarto, el nombre exacto de la opción y su valor lógico o parámetro correspondiente.&lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Efecto en el documento compilado (2 pts):&lt;/b&gt; Con la configuración correcta aplicada en el bloque anterior, ¿qué ocurrirá al compilar el documento?&lt;br&gt;
+      {2:MULTICHOICE:~%0%R instala los paquetes en silencio sin mostrar el código.#Incorrecto~%0%Solo se ocultan las advertencias de instalación.#Incorrecto~=El código se muestra formateado en la guía, pero R no intenta instalar los paquetes.#Correcto~%0%El bloque desaparece por completo de la guía.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Referencia cruzada de tablas (knitr::kable) (2 pts):&lt;/b&gt; Para que una tabla generada con &lt;code&gt;knitr::kable()&lt;/code&gt; sea numerada y pueda citarse en el texto con &lt;code&gt;@tbl-...&lt;/code&gt;, complete las opciones obligatorias:&lt;br&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Etiqueta obligatoria: &lt;code&gt;#| label: {1:SAC:=tbl}-paquetes&lt;/code&gt;&lt;/li&gt;
+        &lt;li&gt;Opción para asignar el título o leyenda: &lt;code&gt;#| {1:SAC:=tbl-cap}: "Paquetes principales usados en el curso"&lt;/code&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Anotaciones en el código (2 pts):&lt;/b&gt; Para explicar líneas específicas de un bloque de código mediante una lista numerada debajo del chunk, ¿qué marcador se coloca al final de la primera línea a comentar?&lt;br&gt;{2:MULTICHOICE:~%0%&lt;code&gt;@anot-1&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;[1]&lt;/code&gt;#Incorrecto~=&lt;code&gt;\# &amp;lt;1&amp;gt;&lt;/code&gt;#Correcto~%0%&lt;code&gt;\#| &amp;lt;1&amp;gt;&lt;/code&gt;#Incorrecto}&lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+</quiz>

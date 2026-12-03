@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>EstadisticaComputacional/QuartoMD_Markdown_Estructura</text>
+    </category>
+    <info format="html">
+      <text>Banco de preguntas sobre Markdown en Quarto (Encabezados, Listas, Énfasis y Bloques)</text>
+    </info>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_01_Nivel2_Cursiva_Exm</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;modelos de probabilidad discretos&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 2 (subsección)&lt;/b&gt; titulado &lt;em&gt;"Experimento de Bernoulli"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;Bernoulli&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#\#} Experimento de Bernoulli &amp;#123;{1:SAC:=\#sec-}Bernoulli&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 1.1..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-Bernoulli~=@sec-Bernoulli}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;éxito&lt;/b&gt; aparezca en &lt;b&gt;cursiva&lt;/b&gt; (ejemplo visual: &lt;em&gt;éxito&lt;/em&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;\#éxito\#&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;`éxito`&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;**éxito**&lt;/code&gt; (o &lt;code&gt;__éxito__&lt;/code&gt;)#Incorrecto~=&lt;code&gt;*éxito*&lt;/code&gt; (o &lt;code&gt;_éxito_&lt;/code&gt;)#Correcto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Si resulta éxito toma el valor de uno.
+    a. Probabilidad p
+    b. Evento favorable
+2. Si resulta fracaso toma el valor de cero.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué regla de Markdown es indispensable para que &lt;code&gt;a.&lt;/code&gt; y &lt;code&gt;b.&lt;/code&gt; se compilen como sub-ítems anidados dentro del punto &lt;code&gt;1.&lt;/code&gt;?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Separar cada sub-ítem con tres guiones (---).#Incorrecto~%0%Colocar el prefijo \#| antes de cada sub-ítem.#Incorrecto~=Aplicar sangría (4 espacios o una tabulación) antes de a. y b.#Correcto~%0%Encerrar los sub-ítems entre llaves { \}.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un bloque numerado de &lt;b&gt;ejemplo o ejercicio&lt;/b&gt; con la etiqueta &lt;code&gt;DistribucionNormal&lt;/code&gt;, complete el delimitador de apertura y su encabezado:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~%0%callout-note#Incorrecto~%0%&amp;\#123;\#eq-DistribucionNormal&amp;\#125;#Incorrecto~%0%&amp;\#123;\#sec-DistribucionNormal&amp;\#125;#Incorrecto~=&amp;\#123;\#exm-DistribucionNormal&amp;\#125;#Correcto}
+Si X es una variable aleatoria normal con media 10 y DE 2, graficar su densidad.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_02_Nivel1_Negrita_Callout</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;variables aleatorias continuas&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 1 (sección principal)&lt;/b&gt; titulado &lt;em&gt;"Modelos continuos"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;Continuos&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#} Modelos continuos &amp;#123;{1:SAC:=\#sec-}Continuos&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 2..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-Continuos~=@sec-Continuos}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;fracaso&lt;/b&gt; aparezca en &lt;b&gt;negrita&lt;/b&gt; (ejemplo visual: &lt;b&gt;fracaso&lt;/b&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;^fracaso^&lt;/code&gt;#Incorrecto~=&lt;code&gt;**fracaso**&lt;/code&gt; (o &lt;code&gt;__fracaso__&lt;/code&gt;)#Correcto~%0%&lt;code&gt;*fracaso*&lt;/code&gt; (o &lt;code&gt;_fracaso_&lt;/code&gt;)#Incorrecto~%0%&lt;code&gt;`fracaso`&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Definir el soporte de la variable.
+    a. Límite inferior
+    b. Límite superior
+2. Verificar que la integral sea igual a 1.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué estructura producirá este código al compilar el documento en Quarto?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Cuatro párrafos independientes sin numeración.#Incorrecto~%0%Un error de compilación porque no se pueden mezclar números y letras.#Incorrecto~=Una lista numerada (1. y 2.) con dos sub-ítems alfabéticos (a. y b.) anidados dentro del primer punto.#Correcto~%0%Una tabla de dos columnas con encabezados numéricos.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para insertar un recuadro visualmente destacado de tipo &lt;b&gt;nota (callout)&lt;/b&gt; en el documento, complete el delimitador de apertura y el nombre del bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~=callout-note#Correcto~%0%{\#exm-note\}#Incorrecto~%0%@callout-note#Incorrecto~%0%\#| callout: note#Incorrecto}
+Una forma visualmente elegante de escribir una nota importante en el reporte.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_03_Nivel3_Codigo_Exm</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;simulación en R&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 3 (sub-subsección)&lt;/b&gt; titulado &lt;em&gt;"Ciclo for en R"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;CicloFor&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#\#\#} Ciclo for en R &amp;#123;{1:SAC:=\#sec-}CicloFor&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 1.1.1..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-CicloFor~=@sec-CicloFor}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;dbinom&lt;/b&gt; aparezca en &lt;b&gt;formato de código en línea (monoespaciado)&lt;/b&gt; (ejemplo visual: &lt;code&gt;dbinom&lt;/code&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;`dbinom`&lt;/code&gt;#Correcto~%0%&lt;code&gt;*dbinom*&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;$dbinom$&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;**dbinom**&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Inicializar contadores en cero.
+    a. cont0 = 0
+    b. cont1 = 0
+2. Ejecutar las repeticiones del experimento.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué regla de Markdown es indispensable para que &lt;code&gt;a.&lt;/code&gt; y &lt;code&gt;b.&lt;/code&gt; se compilen como sub-ítems anidados dentro del punto &lt;code&gt;1.&lt;/code&gt;?&lt;br&gt;
+      {2:MULTICHOICE:~=Aplicar sangría (4 espacios o una tabulación) antes de a. y b.#Correcto~%0%Colocar el prefijo \#| antes de cada sub-ítem.#Incorrecto~%0%Encerrar los sub-ítems entre llaves { \}.#Incorrecto~%0%Separar cada sub-ítem con tres guiones (---).#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un bloque numerado de &lt;b&gt;ejemplo o ejercicio&lt;/b&gt; con la etiqueta &lt;code&gt;SimulacionBinomial&lt;/code&gt;, complete el delimitador de apertura y su encabezado:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~%0%callout-note#Incorrecto~%0%&amp;\#123;\#sec-SimulacionBinomial&amp;\#125;#Incorrecto~%0%&amp;\#123;\#eq-SimulacionBinomial&amp;\#125;#Incorrecto~=&amp;\#123;\#exm-SimulacionBinomial&amp;\#125;#Correcto}
+Simule 500 lanzamientos de una moneda cargada con probabilidad de cara p = 0.6.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_04_Nivel2_Negrita_Callout</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;pruebas de hipótesis&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 2 (subsección)&lt;/b&gt; titulado &lt;em&gt;"Nivel de significancia"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;Significancia&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#\#} Nivel de significancia &amp;#123;{1:SAC:=\#sec-}Significancia&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 3.2..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-Significancia~=@sec-Significancia}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;rechazo&lt;/b&gt; aparezca en &lt;b&gt;negrita&lt;/b&gt; (ejemplo visual: &lt;b&gt;rechazo&lt;/b&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;*rechazo*&lt;/code&gt; (o &lt;code&gt;_rechazo_&lt;/code&gt;)#Incorrecto~=&lt;code&gt;**rechazo**&lt;/code&gt; (o &lt;code&gt;__rechazo__&lt;/code&gt;)#Correcto~%0%&lt;code&gt;^rechazo^&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;`rechazo`&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Plantear las hipótesis.
+    a. Hipótesis nula (H0)
+    b. Hipótesis alternativa (H1)
+2. Calcular el estadístico de prueba.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué estructura producirá este código al compilar el documento en Quarto?&lt;br&gt;
+      {2:MULTICHOICE:~=Una lista numerada (1. y 2.) con dos sub-ítems alfabéticos (a. y b.) anidados dentro del primer punto.#Correcto~%0%Un error de compilación porque no se pueden mezclar números y letras.#Incorrecto~%0%Una tabla de dos columnas con encabezados numéricos.#Incorrecto~%0%Cuatro párrafos independientes sin numeración.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para insertar un recuadro visualmente destacado de tipo &lt;b&gt;nota (callout)&lt;/b&gt; en el documento, complete el delimitador de apertura y el nombre del bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~%0%\#| callout: note#Incorrecto~%0%{\#exm-note\}#Incorrecto~%0%@callout-note#Incorrecto~=callout-note#Correcto}
+Recuerde fijar la semilla con set.seed() para garantizar reproducibilidad.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_05_Nivel1_Cursiva_Exm</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;estadística descriptiva&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 1 (sección principal)&lt;/b&gt; titulado &lt;em&gt;"Medidas de tendencia central"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;Tendencia&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#} Medidas de tendencia central &amp;#123;{1:SAC:=\#sec-}Tendencia&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 1..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-Tendencia~=@sec-Tendencia}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;mediana&lt;/b&gt; aparezca en &lt;b&gt;cursiva&lt;/b&gt; (ejemplo visual: &lt;em&gt;mediana&lt;/em&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;`mediana`&lt;/code&gt;#Incorrecto~=&lt;code&gt;*mediana*&lt;/code&gt; (o &lt;code&gt;_mediana_&lt;/code&gt;)#Correcto~%0%&lt;code&gt;\#mediana\#&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;**mediana**&lt;/code&gt; (o &lt;code&gt;__mediana__&lt;/code&gt;)#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Cálculo de promedios.
+    a. Media aritmética
+    b. Media recortada
+2. Cálculo de cuantiles.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué regla de Markdown es indispensable para que &lt;code&gt;a.&lt;/code&gt; y &lt;code&gt;b.&lt;/code&gt; se compilen como sub-ítems anidados dentro del punto &lt;code&gt;1.&lt;/code&gt;?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Separar cada sub-ítem con tres guiones (---).#Incorrecto~%0%Colocar el prefijo \#| antes de cada sub-ítem.#Incorrecto~%0%Encerrar los sub-ítems entre llaves { \}.#Incorrecto~=Aplicar sangría (4 espacios o una tabulación) antes de a. y b.#Correcto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un bloque numerado de &lt;b&gt;ejemplo o ejercicio&lt;/b&gt; con la etiqueta &lt;code&gt;CalculoCuartiles&lt;/code&gt;, complete el delimitador de apertura y su encabezado:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~=&amp;\#123;\#exm-CalculoCuartiles&amp;\#125;#Correcto~%0%&amp;\#123;\#eq-CalculoCuartiles&amp;\#125;#Incorrecto~%0%callout-note#Incorrecto~%0%&amp;\#123;\#sec-CalculoCuartiles&amp;\#125;#Incorrecto}
+Calcule el primer y tercer cuartil para el conjunto de datos de estaturas.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_06_Nivel3_Codigo_Callout</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;gráficos estadísticos&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 3 (sub-subsección)&lt;/b&gt; titulado &lt;em&gt;"Personalización de ejes"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;EjesPlot&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#\#\#} Personalización de ejes &amp;#123;{1:SAC:=\#sec-}EjesPlot&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 2.3.1..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-EjesPlot~=@sec-EjesPlot}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;ggplot2&lt;/b&gt; aparezca en &lt;b&gt;formato de código en línea (monoespaciado)&lt;/b&gt; (ejemplo visual: &lt;code&gt;ggplot2&lt;/code&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;`ggplot2`&lt;/code&gt;#Correcto~%0%&lt;code&gt;**ggplot2**&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;*ggplot2*&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;$ggplot2$&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Definir los datos y estética.
+    a. Eje X
+    b. Eje Y
+2. Agregar la geometría correspondiente.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué estructura producirá este código al compilar el documento en Quarto?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Cuatro párrafos independientes sin numeración.#Incorrecto~%0%Un error de compilación porque no se pueden mezclar números y letras.#Incorrecto~=Una lista numerada (1. y 2.) con dos sub-ítems alfabéticos (a. y b.) anidados dentro del primer punto.#Correcto~%0%Una tabla de dos columnas con encabezados numéricos.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para insertar un recuadro visualmente destacado de tipo &lt;b&gt;nota (callout)&lt;/b&gt; en el documento, complete el delimitador de apertura y el nombre del bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~%0%{\#exm-note\}#Incorrecto~%0%@callout-note#Incorrecto~=callout-note#Correcto~%0%\#| callout: note#Incorrecto}
+Verifique siempre que los ejes incluyan las unidades de medida.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_07_Nivel2_Cursiva_Exm</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;intervalos de confianza&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 2 (subsección)&lt;/b&gt; titulado &lt;em&gt;"Intervalo para la media"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;ICMedia&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#\#} Intervalo para la media &amp;#123;{1:SAC:=\#sec-}ICMedia&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 4.1..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-ICMedia~=@sec-ICMedia}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;confianza&lt;/b&gt; aparezca en &lt;b&gt;cursiva&lt;/b&gt; (ejemplo visual: &lt;em&gt;confianza&lt;/em&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;`confianza`&lt;/code&gt;#Incorrecto~=&lt;code&gt;*confianza*&lt;/code&gt; (o &lt;code&gt;_confianza_&lt;/code&gt;)#Correcto~%0%&lt;code&gt;\#confianza\#&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;**confianza**&lt;/code&gt; (o &lt;code&gt;__confianza__&lt;/code&gt;)#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Verificar supuestos.
+    a. Normalidad
+    b. Independencia
+2. Construir los límites del intervalo.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué regla de Markdown es indispensable para que &lt;code&gt;a.&lt;/code&gt; y &lt;code&gt;b.&lt;/code&gt; se compilen como sub-ítems anidados dentro del punto &lt;code&gt;1.&lt;/code&gt;?&lt;br&gt;
+      {2:MULTICHOICE:~=Aplicar sangría (4 espacios o una tabulación) antes de a. y b.#Correcto~%0%Colocar el prefijo \#| antes de cada sub-ítem.#Incorrecto~%0%Separar cada sub-ítem con tres guiones (---).#Incorrecto~%0%Encerrar los sub-ítems entre llaves { \}.#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un bloque numerado de &lt;b&gt;ejemplo o ejercicio&lt;/b&gt; con la etiqueta &lt;code&gt;IntervaloT&lt;/code&gt;, complete el delimitador de apertura y su encabezado:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~%0%&amp;\#123;\#eq-IntervaloT&amp;\#125;#Incorrecto~%0%&amp;\#123;\#sec-IntervaloT&amp;\#125;#Incorrecto~%0%callout-note#Incorrecto~=&amp;\#123;\#exm-IntervaloT&amp;\#125;#Correcto}
+Construya un intervalo de confianza del 95% para la media poblacional.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_08_Nivel1_Negrita_Callout</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;regresión lineal simple&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 1 (sección principal)&lt;/b&gt; titulado &lt;em&gt;"Modelo de regresión"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;Regresion&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#} Modelo de regresión &amp;#123;{1:SAC:=\#sec-}Regresion&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 5..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-Regresion~=@sec-Regresion}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;residuos&lt;/b&gt; aparezca en &lt;b&gt;negrita&lt;/b&gt; (ejemplo visual: &lt;b&gt;residuos&lt;/b&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;^residuos^&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;`residuos`&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;*residuos*&lt;/code&gt; (o &lt;code&gt;_residuos_&lt;/code&gt;)#Incorrecto~=&lt;code&gt;**residuos**&lt;/code&gt; (o &lt;code&gt;__residuos__&lt;/code&gt;)#Correcto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Ajustar el modelo lineal.
+    a. Estimar intercepto
+    b. Estimar pendiente
+2. Evaluar la bondad de ajuste.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué estructura producirá este código al compilar el documento en Quarto?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Una tabla de dos columnas con encabezados numéricos.#Incorrecto~%0%Un error de compilación porque no se pueden mezclar números y letras.#Incorrecto~%0%Cuatro párrafos independientes sin numeración.#Incorrecto~=Una lista numerada (1. y 2.) con dos sub-ítems alfabéticos (a. y b.) anidados dentro del primer punto.#Correcto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para insertar un recuadro visualmente destacado de tipo &lt;b&gt;nota (callout)&lt;/b&gt; en el documento, complete el delimitador de apertura y el nombre del bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~%0%\#| callout: note#Incorrecto~%0%@callout-note#Incorrecto~%0%{\#exm-note\}#Incorrecto~=callout-note#Correcto}
+Un R cuadrado alto no implica necesariamente causalidad entre las variables.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_09_Nivel3_Codigo_Exm</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;tablas dinámicas en R&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 3 (sub-subsección)&lt;/b&gt; titulado &lt;em&gt;"Uso de la función kable"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;UsoKable&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#\#\#} Uso de la función kable &amp;#123;{1:SAC:=\#sec-}UsoKable&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 6.1.2..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-UsoKable~=@sec-UsoKable}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;kable&lt;/b&gt; aparezca en &lt;b&gt;formato de código en línea (monoespaciado)&lt;/b&gt; (ejemplo visual: &lt;code&gt;kable&lt;/code&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;**kable**&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;*kable*&lt;/code&gt;#Incorrecto~=&lt;code&gt;`kable`&lt;/code&gt;#Correcto~%0%&lt;code&gt;$kable$&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Preparar el data.frame.
+    a. Seleccionar columnas
+    b. Redondear decimales
+2. Renderizar la tabla con knitr.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué regla de Markdown es indispensable para que &lt;code&gt;a.&lt;/code&gt; y &lt;code&gt;b.&lt;/code&gt; se compilen como sub-ítems anidados dentro del punto &lt;code&gt;1.&lt;/code&gt;?&lt;br&gt;
+      {2:MULTICHOICE:~=Aplicar sangría (4 espacios o una tabulación) antes de a. y b.#Correcto~%0%Encerrar los sub-ítems entre llaves { \}.#Incorrecto~%0%Colocar el prefijo \#| antes de cada sub-ítem.#Incorrecto~%0%Separar cada sub-ítem con tres guiones (---).#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un bloque numerado de &lt;b&gt;ejemplo o ejercicio&lt;/b&gt; con la etiqueta &lt;code&gt;TablaFrecuencias&lt;/code&gt;, complete el delimitador de apertura y su encabezado:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~%0%&amp;\#123;\#eq-TablaFrecuencias&amp;\#125;#Incorrecto~%0%callout-note#Incorrecto~=&amp;\#123;\#exm-TablaFrecuencias&amp;\#125;#Correcto~%0%&amp;\#123;\#sec-TablaFrecuencias&amp;\#125;#Incorrecto}
+Construya una tabla con las frecuencias absolutas y relativas de la muestra.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_10_Nivel2_Negrita_Callout</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;muestreo aleatorio&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 2 (subsección)&lt;/b&gt; titulado &lt;em&gt;"Muestreo estratificado"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;Estratificado&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#\#} Muestreo estratificado &amp;#123;{1:SAC:=\#sec-}Estratificado&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 2.2..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-Estratificado~=@sec-Estratificado}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;estrato&lt;/b&gt; aparezca en &lt;b&gt;negrita&lt;/b&gt; (ejemplo visual: &lt;b&gt;estrato&lt;/b&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;`estrato`&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;*estrato*&lt;/code&gt; (o &lt;code&gt;_estrato_&lt;/code&gt;)#Incorrecto~=&lt;code&gt;**estrato**&lt;/code&gt; (o &lt;code&gt;__estrato__&lt;/code&gt;)#Correcto~%0%&lt;code&gt;^estrato^&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Dividir la población.
+    a. Grupos homogéneos
+    b. Asignación proporcional
+2. Seleccionar las muestras independientes.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué estructura producirá este código al compilar el documento en Quarto?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Una tabla de dos columnas con encabezados numéricos.#Incorrecto~%0%Un error de compilación porque no se pueden mezclar números y letras.#Incorrecto~%0%Cuatro párrafos independientes sin numeración.#Incorrecto~=Una lista numerada (1. y 2.) con dos sub-ítems alfabéticos (a. y b.) anidados dentro del primer punto.#Correcto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para insertar un recuadro visualmente destacado de tipo &lt;b&gt;nota (callout)&lt;/b&gt; en el documento, complete el delimitador de apertura y el nombre del bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~%0%@callout-note#Incorrecto~=callout-note#Correcto~%0%{\#exm-note\}#Incorrecto~%0%\#| callout: note#Incorrecto}
+El muestreo estratificado reduce la varianza del estimador cuando los estratos son homogéneos.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_11_Nivel1_Cursiva_Exm</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;análisis de varianza&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 1 (sección principal)&lt;/b&gt; titulado &lt;em&gt;"ANOVA de un factor"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;Anova1F&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#} ANOVA de un factor &amp;#123;{1:SAC:=\#sec-}Anova1F&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 7..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-Anova1F~=@sec-Anova1F}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;tratamientos&lt;/b&gt; aparezca en &lt;b&gt;cursiva&lt;/b&gt; (ejemplo visual: &lt;em&gt;tratamientos&lt;/em&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;`tratamientos`&lt;/code&gt;#Incorrecto~=&lt;code&gt;*tratamientos*&lt;/code&gt; (o &lt;code&gt;_tratamientos_&lt;/code&gt;)#Correcto~%0%&lt;code&gt;\#tratamientos\#&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;**tratamientos**&lt;/code&gt; (o &lt;code&gt;__tratamientos__&lt;/code&gt;)#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Descomponer la variabilidad.
+    a. Suma de cuadrados entre grupos
+    b. Suma de cuadrados dentro de grupos
+2. Calcular el estadístico F.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué regla de Markdown es indispensable para que &lt;code&gt;a.&lt;/code&gt; y &lt;code&gt;b.&lt;/code&gt; se compilen como sub-ítems anidados dentro del punto &lt;code&gt;1.&lt;/code&gt;?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Colocar el prefijo \#| antes de cada sub-ítem.#Incorrecto~%0%Encerrar los sub-ítems entre llaves { \}.#Incorrecto~%0%Separar cada sub-ítem con tres guiones (---).#Incorrecto~=Aplicar sangría (4 espacios o una tabulación) antes de a. y b.#Correcto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un bloque numerado de &lt;b&gt;ejemplo o ejercicio&lt;/b&gt; con la etiqueta &lt;code&gt;ComparacionDietas&lt;/code&gt;, complete el delimitador de apertura y su encabezado:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~%0%&amp;\#123;\#sec-ComparacionDietas&amp;\#125;#Incorrecto~=&amp;\#123;\#exm-ComparacionDietas&amp;\#125;#Correcto~%0%callout-note#Incorrecto~%0%&amp;\#123;\#eq-ComparacionDietas&amp;\#125;#Incorrecto}
+Compare el aumento de peso promedio bajo tres dietas experimentales distintas.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_Markdown_12_Nivel3_Codigo_Callout</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un informe estadístico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;funciones de densidad en R&lt;/b&gt;, se requiere estructurar correctamente las secciones, el formato del texto, las listas y los bloques especiales.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Jerarquía de encabezados y referencia de sección (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para crear un encabezado de &lt;b&gt;nivel 3 (sub-subsección)&lt;/b&gt; titulado &lt;em&gt;"Cálculo de probabilidades"&lt;/em&gt; que pueda citarse en el texto mediante la etiqueta &lt;code&gt;CalcProb&lt;/code&gt;, complete la sintaxis en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=\#\#\#} Cálculo de probabilidades &amp;#123;{1:SAC:=\#sec-}CalcProb&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para referenciar únicamente el número de esta sección dentro de un párrafo (por ejemplo: &lt;em&gt;"Como estudiamos en la sección 3.1.1..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@sec-CalcProb~=@sec-CalcProb}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Énfasis y formato de texto (2 pts):&lt;/b&gt;&lt;br&gt;
+      En el documento compilado se necesita que la palabra &lt;b&gt;pnorm&lt;/b&gt; aparezca en &lt;b&gt;formato de código en línea (monoespaciado)&lt;/b&gt; (ejemplo visual: &lt;code&gt;pnorm&lt;/code&gt;). ¿Cuál de las siguientes sintaxis en Markdown produce ese resultado?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;$pnorm$&lt;/code&gt;#Incorrecto~=&lt;code&gt;`pnorm`&lt;/code&gt;#Correcto~%0%&lt;code&gt;**pnorm**&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;*pnorm*&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Listas numeradas y anidadas (2 pts):&lt;/b&gt;&lt;br&gt;
+      Observe el siguiente fragmento de lista anidada en &lt;code&gt;.qmd&lt;/code&gt;:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;1. Identificar la distribución.
+    a. Parámetro de media
+    b. Parámetro de desviación
+2. Evaluar la función acumulada.&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué estructura producirá este código al compilar el documento en Quarto?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Un error de compilación porque no se pueden mezclar números y letras.#Incorrecto~%0%Una tabla de dos columnas con encabezados numéricos.#Incorrecto~%0%Cuatro párrafos independientes sin numeración.#Incorrecto~=Una lista numerada (1. y 2.) con dos sub-ítems alfabéticos (a. y b.) anidados dentro del primer punto.#Correcto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Bloques especiales con &lt;code&gt;:::&lt;/code&gt; (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para insertar un recuadro visualmente destacado de tipo &lt;b&gt;nota (callout)&lt;/b&gt; en el documento, complete el delimitador de apertura y el nombre del bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=:::} {2:MULTICHOICE:~%0%{\#exm-note\}#Incorrecto~%0%\#| callout: note#Incorrecto~=callout-note#Correcto~%0%@callout-note#Incorrecto}
+Por defecto, pnorm() calcula la probabilidad acumulada de la cola izquierda.
+:::&lt;/code&gt;&lt;/pre&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+</quiz>

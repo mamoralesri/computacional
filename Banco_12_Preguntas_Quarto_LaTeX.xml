@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>EstadisticaComputacional/QuartoMD_LaTeX_Matematico</text>
+    </category>
+    <info format="html">
+      <text>Banco de preguntas sobre LaTeX Matemático en Quarto MD</text>
+    </info>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_01_Binomial_Aligned_Cases</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;la distribución Binomial&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;la función de probabilidad Binomial&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;funcionProbBin&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+P(X=x)=f_X(x)=\binom{n}{x}\pi^x(1-\pi)^{n-x} \text{ para } x=0,1,\ldots,n
+$$&amp;#123;{1:SAC:=\#eq-}funcionProbBin&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-funcionProbBin~=@eq-funcionProbBin}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+\sigma^2_X &amp;= E\left[(X - E(X))^2\right] \\
+           &amp;= n\pi(1-\pi)
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué combinación de símbolos se coloca en cada línea dentro de &lt;code&gt;aligned&lt;/code&gt; para alinear verticalmente todos los signos de igualdad?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;&amp;amp;=&lt;/code&gt;#Correcto~%0%&lt;code&gt;:=&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\#=&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;==&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;de probabilidad de Bernoulli&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+\pi &amp; \text{si } x = 1 \\
+1 - \pi &amp; \text{si } x = 0
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro del entorno &lt;code&gt;cases&lt;/code&gt; (modo matemático), ¿qué comando se usa para escribir palabras normales con espacios como &lt;em&gt;"si "&lt;/em&gt; o &lt;em&gt;"en cualquier otro caso"&lt;/em&gt;?&lt;br&gt;
+      {1:MULTICHOICE:~%0%&lt;code&gt;\str&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\word&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~=&lt;code&gt;\text&amp;\#123;...&amp;\#125;&lt;/code&gt;#Correcto~%0%&lt;code&gt;\print&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      ¿Qué comando de LaTeX genera el coeficiente binomial (combinatoria de &lt;em&gt;n&lt;/em&gt; en &lt;em&gt;x&lt;/em&gt;)?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;\binom&amp;\#123;n&amp;\#125;&amp;\#123;x&amp;\#125;&lt;/code&gt;#Correcto~%0%&lt;code&gt;\comb&amp;\#123;n, x&amp;\#125;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\choose(n, x)&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\frac&amp;\#123;n&amp;\#125;&amp;\#123;x&amp;\#125;&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_02_Bernoulli_Salto_Linea</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;el experimento de Bernoulli&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;la esperanza de una variable de Bernoulli&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;mediaBernoulli&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+E(X) = \sum_{x=0}^{1} x f_X(x) = \pi
+$$&amp;#123;{1:SAC:=\#eq-}mediaBernoulli&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-mediaBernoulli~=@eq-mediaBernoulli}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+E(X) &amp;= 1(\pi) + 0(1-\pi) \\
+     &amp;= \pi
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué símbolo se coloca al final de cada fila dentro de &lt;code&gt;aligned&lt;/code&gt; para indicar un salto a la siguiente línea de la demostración?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;---&lt;/code&gt; (tres guiones)#Incorrecto~=&lt;code&gt;\\&lt;/code&gt; (doble barra invertida)#Correcto~%0%&lt;code&gt;&amp;amp;&amp;amp;&lt;/code&gt; (doble ampersand)#Incorrecto~%0%&lt;code&gt;//&lt;/code&gt; (doble barra inclinada)#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;indicadora de éxito o fracaso&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+1 &amp; \text{si ocurre éxito} \\
+0 &amp; \text{en cualquier otro caso}
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro de cada rama del entorno &lt;code&gt;cases&lt;/code&gt;, ¿qué carácter separa la expresión matemática (izquierda) de su condición (derecha)?&lt;br&gt;
+      {1:MULTICHOICE:~%0%&lt;code&gt;|&lt;/code&gt;#Incorrecto~=&lt;code&gt;&amp;amp;&lt;/code&gt;#Correcto~%0%&lt;code&gt;;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;:&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para insertar una fórmula corta &lt;b&gt;en línea&lt;/b&gt; dentro de un párrafo (por ejemplo, el parámetro &amp;pi;), ¿qué delimitador se utiliza?&lt;br&gt;
+      {2:MULTICHOICE:~%0%Tres puntos: &lt;code&gt;:::\pi:::&lt;/code&gt;#Incorrecto~=Signo de pesos simple: &lt;code&gt;$\pi$&lt;/code&gt;#Correcto~%0%Doble signo de pesos: &lt;code&gt;$$\pi$$&lt;/code&gt;#Incorrecto~%0%Comillas invertidas: &lt;code&gt;`\pi`&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_03_VarianzaBin_Sumatoria</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;la varianza de modelos discretos&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;la varianza de la distribución Binomial&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;varianzaBin&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+\sigma^2_X = n\pi(1-\pi)
+$$&amp;#123;{1:SAC:=\#eq-}varianzaBin&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-varianzaBin~=@eq-varianzaBin}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+\sigma^2_X &amp;= \sum_{x=0}^n (x - n\pi)^2 f_X(x) \\
+           &amp;= n\pi(1-\pi)
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué combinación de símbolos se coloca en cada línea dentro de &lt;code&gt;aligned&lt;/code&gt; para alinear verticalmente todos los signos de igualdad?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;&amp;amp;=&lt;/code&gt;#Correcto~%0%&lt;code&gt;:=&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;==&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\#=&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;de distribución acumulada discreta&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+0 &amp; \text{si } x &lt; 0 \\
+1 - \pi &amp; \text{si } 0 \leq x &lt; 1
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro del entorno &lt;code&gt;cases&lt;/code&gt; (modo matemático), ¿qué comando se usa para escribir palabras normales con espacios como &lt;em&gt;"si "&lt;/em&gt; o &lt;em&gt;"en cualquier otro caso"&lt;/em&gt;?&lt;br&gt;
+      {1:MULTICHOICE:~=&lt;code&gt;\text&amp;\#123;...&amp;\#125;&lt;/code&gt;#Correcto~%0%&lt;code&gt;\word&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\print&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\str&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      ¿Qué sintaxis de LaTeX produce una sumatoria desde &lt;em&gt;x = 0&lt;/em&gt; hasta &lt;em&gt;n&lt;/em&gt;?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;\sigma_&amp;\#123;x=0&amp;\#125;^n&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\total_&amp;\#123;x=0&amp;\#125;^n&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\sum(x=0, n)&lt;/code&gt;#Incorrecto~=&lt;code&gt;\sum_&amp;\#123;x=0&amp;\#125;^n&lt;/code&gt;#Correcto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_04_Normal_Desigualdad</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;la distribución Normal&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;la función de densidad Normal&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;densidadNormal&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+f_X(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+$$&amp;#123;{1:SAC:=\#eq-}densidadNormal&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-densidadNormal~=@eq-densidadNormal}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+Z &amp;= \frac{X - \mu}{\sigma} \\
+  &amp;= \frac{X - 10}{2}
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué símbolo se coloca al final de cada fila dentro de &lt;code&gt;aligned&lt;/code&gt; para indicar un salto a la siguiente línea de la demostración?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;\\&lt;/code&gt; (doble barra invertida)#Correcto~%0%&lt;code&gt;&amp;amp;&amp;amp;&lt;/code&gt; (doble ampersand)#Incorrecto~%0%&lt;code&gt;---&lt;/code&gt; (tres guiones)#Incorrecto~%0%&lt;code&gt;//&lt;/code&gt; (doble barra inclinada)#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;de densidad uniforme en [a, b]&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+\frac{1}{b-a} &amp; \text{si } a \leq x \leq b \\
+0 &amp; \text{en otro caso}
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro de cada rama del entorno &lt;code&gt;cases&lt;/code&gt;, ¿qué carácter separa la expresión matemática (izquierda) de su condición (derecha)?&lt;br&gt;
+      {1:MULTICHOICE:~%0%&lt;code&gt;;&lt;/code&gt;#Incorrecto~=&lt;code&gt;&amp;amp;&lt;/code&gt;#Correcto~%0%&lt;code&gt;:&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;|&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      ¿Cómo se escribe correctamente la desigualdad &lt;em&gt;0 &amp;le; &amp;pi; &amp;le; 1&lt;/em&gt; en modo matemático en línea?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;$0 \leq \pi \leq 1$&lt;/code&gt;#Correcto~%0%&lt;code&gt;$0 &amp;lt;= pi &amp;lt;= 1$&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;$0 \less \pi \less 1$&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;$$0 \leq \pi \leq 1$$&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_05_Poisson_PuntosSusp</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;la distribución de Poisson&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;la función de masa de Poisson&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;probPoisson&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+P(X=x) = \frac{e^{-\lambda}\lambda^x}{x!} \text{ para } x=0,1,2,\ldots
+$$&amp;#123;{1:SAC:=\#eq-}probPoisson&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-probPoisson~=@eq-probPoisson}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+E(X) &amp;= \sum_{x=0}^{\infty} x \frac{e^{-\lambda}\lambda^x}{x!} \\
+     &amp;= \lambda
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué combinación de símbolos se coloca en cada línea dentro de &lt;code&gt;aligned&lt;/code&gt; para alinear verticalmente todos los signos de igualdad?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;:=&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\#=&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;==&lt;/code&gt;#Incorrecto~=&lt;code&gt;&amp;amp;=&lt;/code&gt;#Correcto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;de probabilidad truncada en cero&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+e^{-\lambda} &amp; \text{si } x = 0 \\
+1 - e^{-\lambda} &amp; \text{si } x \geq 1
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro del entorno &lt;code&gt;cases&lt;/code&gt; (modo matemático), ¿qué comando se usa para escribir palabras normales con espacios como &lt;em&gt;"si "&lt;/em&gt; o &lt;em&gt;"en cualquier otro caso"&lt;/em&gt;?&lt;br&gt;
+      {1:MULTICHOICE:~=&lt;code&gt;\text&amp;\#123;...&amp;\#125;&lt;/code&gt;#Correcto~%0%&lt;code&gt;\print&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\word&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\str&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      ¿Qué comando de LaTeX inserta los puntos suspensivos horizontales en expresiones como &lt;em&gt;x = 0, 1, ..., n&lt;/em&gt;?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;\ldots&lt;/code&gt;#Correcto~%0%&lt;code&gt;\puntos&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\dotsline&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\etc&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_06_Esperanza_Corchetes</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;las propiedades del valor esperado&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;la definición de varianza poblacional&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;defVarianza&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+\sigma^2_X = E\left[(X - \mu_X)^2\right]
+$$&amp;#123;{1:SAC:=\#eq-}defVarianza&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-defVarianza~=@eq-defVarianza}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+\text{Var}(aX + b) &amp;= E\left[(aX - a\mu)^2\right] \\
+                   &amp;= a^2 \sigma^2_X
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué símbolo se coloca al final de cada fila dentro de &lt;code&gt;aligned&lt;/code&gt; para indicar un salto a la siguiente línea de la demostración?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;---&lt;/code&gt; (tres guiones)#Incorrecto~=&lt;code&gt;\\&lt;/code&gt; (doble barra invertida)#Correcto~%0%&lt;code&gt;//&lt;/code&gt; (doble barra inclinada)#Incorrecto~%0%&lt;code&gt;&amp;amp;&amp;amp;&lt;/code&gt; (doble ampersand)#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;de densidad exponencial&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+\lambda e^{-\lambda x} &amp; \text{si } x \geq 0 \\
+0 &amp; \text{si } x &lt; 0
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro de cada rama del entorno &lt;code&gt;cases&lt;/code&gt;, ¿qué carácter separa la expresión matemática (izquierda) de su condición (derecha)?&lt;br&gt;
+      {1:MULTICHOICE:~%0%&lt;code&gt;|&lt;/code&gt;#Incorrecto~=&lt;code&gt;&amp;amp;&lt;/code&gt;#Correcto~%0%&lt;code&gt;:&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;;&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para que los corchetes &lt;code&gt;[ ]&lt;/code&gt; ajusten automáticamente su altura al contenido interno en &lt;code&gt;E[(X - E(X))^2]&lt;/code&gt;, ¿qué pareja de comandos se antepone?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;\big[ ... \endbig]&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\open[ ... \close]&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\auto[ ... \auto]&lt;/code&gt;#Incorrecto~=&lt;code&gt;\left[ ... \right]&lt;/code&gt;#Correcto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_07_Combinatoria_Binom</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;el conteo y la distribución Binomial&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;la probabilidad de k éxitos en n ensayos&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;probExitos&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+P(X=k) = \binom{n}{k}\pi^k(1-\pi)^{n-k}
+$$&amp;#123;{1:SAC:=\#eq-}probExitos&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-probExitos~=@eq-probExitos}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+P(X \leq 1) &amp;= P(X=0) + P(X=1) \\
+            &amp;= (1-\pi)^n + n\pi(1-\pi)^{n-1}
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué combinación de símbolos se coloca en cada línea dentro de &lt;code&gt;aligned&lt;/code&gt; para alinear verticalmente todos los signos de igualdad?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;:=&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;==&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\#=&lt;/code&gt;#Incorrecto~=&lt;code&gt;&amp;amp;=&lt;/code&gt;#Correcto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;de probabilidad de Bernoulli&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+\pi &amp; \text{si } x = 1 \\
+0 &amp; \text{en cualquier otro caso}
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro del entorno &lt;code&gt;cases&lt;/code&gt; (modo matemático), ¿qué comando se usa para escribir palabras normales con espacios como &lt;em&gt;"si "&lt;/em&gt; o &lt;em&gt;"en cualquier otro caso"&lt;/em&gt;?&lt;br&gt;
+      {1:MULTICHOICE:~=&lt;code&gt;\text&amp;\#123;...&amp;\#125;&lt;/code&gt;#Correcto~%0%&lt;code&gt;\print&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\str&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\word&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      ¿Qué comando de LaTeX genera el coeficiente binomial (combinatoria de &lt;em&gt;n&lt;/em&gt; en &lt;em&gt;x&lt;/em&gt;)?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;\comb&amp;\#123;n, x&amp;\#125;&lt;/code&gt;#Incorrecto~=&lt;code&gt;\binom&amp;\#123;n&amp;\#125;&amp;\#123;x&amp;\#125;&lt;/code&gt;#Correcto~%0%&lt;code&gt;\choose(n, x)&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\frac&amp;\#123;n&amp;\#125;&amp;\#123;x&amp;\#125;&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_08_ParametroPi_Inline</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;la estimación de proporciones&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;el estimador de la proporción poblacional&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;estProporcion&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+\hat{\pi} = \frac{1}{n}\sum_{i=1}^n X_i
+$$&amp;#123;{1:SAC:=\#eq-}estProporcion&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-estProporcion~=@eq-estProporcion}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+E(\hat{\pi}) &amp;= \frac{1}{n}\sum_{i=1}^n E(X_i) \\
+              &amp;= \pi
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué símbolo se coloca al final de cada fila dentro de &lt;code&gt;aligned&lt;/code&gt; para indicar un salto a la siguiente línea de la demostración?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;---&lt;/code&gt; (tres guiones)#Incorrecto~%0%&lt;code&gt;&amp;amp;&amp;amp;&lt;/code&gt; (doble ampersand)#Incorrecto~%0%&lt;code&gt;//&lt;/code&gt; (doble barra inclinada)#Incorrecto~=&lt;code&gt;\\&lt;/code&gt; (doble barra invertida)#Correcto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;de decisión de la prueba&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+\text{Rechazar } H_0 &amp; \text{si } p &lt; \alpha \\
+\text{No rechazar } H_0 &amp; \text{si } p \geq \alpha
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro de cada rama del entorno &lt;code&gt;cases&lt;/code&gt;, ¿qué carácter separa la expresión matemática (izquierda) de su condición (derecha)?&lt;br&gt;
+      {1:MULTICHOICE:~%0%&lt;code&gt;:&lt;/code&gt;#Incorrecto~=&lt;code&gt;&amp;amp;&lt;/code&gt;#Correcto~%0%&lt;code&gt;;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;|&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para insertar una fórmula corta &lt;b&gt;en línea&lt;/b&gt; dentro de un párrafo (por ejemplo, el parámetro &amp;pi;), ¿qué delimitador se utiliza?&lt;br&gt;
+      {2:MULTICHOICE:~=Signo de pesos simple: &lt;code&gt;$\pi$&lt;/code&gt;#Correcto~%0%Tres puntos: &lt;code&gt;:::\pi:::&lt;/code&gt;#Incorrecto~%0%Doble signo de pesos: &lt;code&gt;$$\pi$$&lt;/code&gt;#Incorrecto~%0%Comillas invertidas: &lt;code&gt;`\pi`&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_09_MediaMuestral_Sum</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;los estimadores puntuales&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;la media muestral&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;mediaMuestral&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i
+$$&amp;#123;{1:SAC:=\#eq-}mediaMuestral&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-mediaMuestral~=@eq-mediaMuestral}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+E(\bar{X}) &amp;= \frac{1}{n} \sum_{i=1}^n \mu \\
+            &amp;= \mu
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué combinación de símbolos se coloca en cada línea dentro de &lt;code&gt;aligned&lt;/code&gt; para alinear verticalmente todos los signos de igualdad?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;:=&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\#=&lt;/code&gt;#Incorrecto~=&lt;code&gt;&amp;amp;=&lt;/code&gt;#Correcto~%0%&lt;code&gt;==&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;de pérdida cuadrática por tramos&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+(x - \mu)^2 &amp; \text{si } |x - \mu| \leq c \\
+c^2 &amp; \text{si } |x - \mu| &gt; c
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro del entorno &lt;code&gt;cases&lt;/code&gt; (modo matemático), ¿qué comando se usa para escribir palabras normales con espacios como &lt;em&gt;"si "&lt;/em&gt; o &lt;em&gt;"en cualquier otro caso"&lt;/em&gt;?&lt;br&gt;
+      {1:MULTICHOICE:~%0%&lt;code&gt;\str&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\word&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~=&lt;code&gt;\text&amp;\#123;...&amp;\#125;&lt;/code&gt;#Correcto~%0%&lt;code&gt;\print&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      ¿Qué sintaxis de LaTeX produce una sumatoria desde &lt;em&gt;x = 0&lt;/em&gt; hasta &lt;em&gt;n&lt;/em&gt;?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;\total_&amp;\#123;x=0&amp;\#125;^n&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\sum(x=0, n)&lt;/code&gt;#Incorrecto~=&lt;code&gt;\sum_&amp;\#123;x=0&amp;\#125;^n&lt;/code&gt;#Correcto~%0%&lt;code&gt;\sigma_&amp;\#123;x=0&amp;\#125;^n&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_10_RangoProb_Leq</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;los axiomas de probabilidad&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;el rango válido del parámetro de éxito&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;rangoPi&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+0 \leq \pi \leq 1
+$$&amp;#123;{1:SAC:=\#eq-}rangoPi&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-rangoPi~=@eq-rangoPi}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+P(A \cup B) &amp;= P(A) + P(B) - P(A \cap B) \\
+            &amp;= P(A) + P(B)
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué símbolo se coloca al final de cada fila dentro de &lt;code&gt;aligned&lt;/code&gt; para indicar un salto a la siguiente línea de la demostración?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;\\&lt;/code&gt; (doble barra invertida)#Correcto~%0%&lt;code&gt;//&lt;/code&gt; (doble barra inclinada)#Incorrecto~%0%&lt;code&gt;&amp;amp;&amp;amp;&lt;/code&gt; (doble ampersand)#Incorrecto~%0%&lt;code&gt;---&lt;/code&gt; (tres guiones)#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;de distribución acumulada continua&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+0 &amp; \text{si } x &lt; 0 \\
+1 &amp; \text{si } x \geq 1
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro de cada rama del entorno &lt;code&gt;cases&lt;/code&gt;, ¿qué carácter separa la expresión matemática (izquierda) de su condición (derecha)?&lt;br&gt;
+      {1:MULTICHOICE:~%0%&lt;code&gt;;&lt;/code&gt;#Incorrecto~=&lt;code&gt;&amp;amp;&lt;/code&gt;#Correcto~%0%&lt;code&gt;|&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;:&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      ¿Cómo se escribe correctamente la desigualdad &lt;em&gt;0 &amp;le; &amp;pi; &amp;le; 1&lt;/em&gt; en modo matemático en línea?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;$0 \leq \pi \leq 1$&lt;/code&gt;#Correcto~%0%&lt;code&gt;$0 \less \pi \less 1$&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;$0 &amp;lt;= pi &amp;lt;= 1$&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;$$0 \leq \pi \leq 1$$&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_11_SoporteDiscreto_Ldots</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;las variables aleatorias discretas&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;el soporte de la variable Binomial&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;soporteBin&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+R_X = \{0, 1, 2, \ldots, n\}
+$$&amp;#123;{1:SAC:=\#eq-}soporteBin&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-soporteBin~=@eq-soporteBin}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+\sum_{x \in R_X} f_X(x) &amp;= f_X(0) + f_X(1) + \ldots + f_X(n) \\
+                        &amp;= 1
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué combinación de símbolos se coloca en cada línea dentro de &lt;code&gt;aligned&lt;/code&gt; para alinear verticalmente todos los signos de igualdad?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;\#=&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;==&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;:=&lt;/code&gt;#Incorrecto~=&lt;code&gt;&amp;amp;=&lt;/code&gt;#Correcto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;de probabilidad geométrica&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+(1-\pi)^{x-1}\pi &amp; \text{si } x = 1, 2, \ldots \\
+0 &amp; \text{en otro caso}
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro del entorno &lt;code&gt;cases&lt;/code&gt; (modo matemático), ¿qué comando se usa para escribir palabras normales con espacios como &lt;em&gt;"si "&lt;/em&gt; o &lt;em&gt;"en cualquier otro caso"&lt;/em&gt;?&lt;br&gt;
+      {1:MULTICHOICE:~%0%&lt;code&gt;\str&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~=&lt;code&gt;\text&amp;\#123;...&amp;\#125;&lt;/code&gt;#Correcto~%0%&lt;code&gt;\word&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\print&amp;\#123;...&amp;\#125;&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      ¿Qué comando de LaTeX inserta los puntos suspensivos horizontales en expresiones como &lt;em&gt;x = 0, 1, ..., n&lt;/em&gt;?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;\ldots&lt;/code&gt;#Correcto~%0%&lt;code&gt;\etc&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\dotsline&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\puntos&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>Quarto_LaTeX_12_Varianza_Corchetes</text>
+    </name>
+    <questiontext format="html">
+      <text>&lt;p&gt;En la redacción de un documento técnico en &lt;b&gt;Quarto Markdown (&lt;code&gt;.qmd&lt;/code&gt;)&lt;/b&gt; sobre &lt;b&gt;el cálculo de momentos estadísticos&lt;/b&gt;, se requiere escribir y referenciar correctamente varias expresiones matemáticas en &lt;b&gt;LaTeX&lt;/b&gt;.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Ecuaciones en bloque, etiquetas y referencias cruzadas (3 pts):&lt;/b&gt;&lt;br&gt;
+      Para presentar la ecuación de &lt;b&gt;la fórmula abreviada de la varianza&lt;/b&gt; centrada, numerada y con la etiqueta &lt;code&gt;varAbreviada&lt;/code&gt;, complete los delimitadores y el prefijo de etiqueta:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;{1:SAC:=$$}
+\sigma^2_X = E\left[X^2\right] - \left[E(X)\right]^2
+$$&amp;#123;{1:SAC:=\#eq-}varAbreviada&amp;#125;&lt;/code&gt;&lt;/pre&gt;
+      Luego, para citar esta ecuación dentro de un párrafo (por ejemplo: &lt;em&gt;"la expresión dada en (1)..."&lt;/em&gt;), se escribe: &lt;code&gt;{1:SAC:=-@eq-varAbreviada~=@eq-varAbreviada}&lt;/code&gt;.
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Ecuaciones alineadas paso a paso (3 pts):&lt;/b&gt;&lt;br&gt;
+      En una demostración matemática se desea alinear varios pasos por el signo de igualdad:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+\begin&amp;#123;{1:SAC:=aligned}&amp;#125;
+\sigma^2_X &amp;= E\left[(X - \mu_X)^2\right] \\
+           &amp;= E(X^2) - \mu_X^2
+\end&amp;#123;aligned&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      ¿Qué símbolo se coloca al final de cada fila dentro de &lt;code&gt;aligned&lt;/code&gt; para indicar un salto a la siguiente línea de la demostración?&lt;br&gt;
+      {2:MULTICHOICE:~=&lt;code&gt;\\&lt;/code&gt; (doble barra invertida)#Correcto~%0%&lt;code&gt;&amp;amp;&amp;amp;&lt;/code&gt; (doble ampersand)#Incorrecto~%0%&lt;code&gt;---&lt;/code&gt; (tres guiones)#Incorrecto~%0%&lt;code&gt;//&lt;/code&gt; (doble barra inclinada)#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Funciones definidas a trozos (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para definir por ramas la función &lt;b&gt;de densidad triangular simétrica&lt;/b&gt; se utiliza el siguiente bloque:
+      &lt;pre style="background-color:#f8f9fa; border:1px solid #d0d7de; border-radius:4px; padding:10px; font-family:monospace; font-size:13px; color:#222;"&gt;&lt;code&gt;$$
+f_X(x) = \begin&amp;#123;{1:SAC:=cases}&amp;#125;
+1 - |x| &amp; \text{si } |x| \leq 1 \\
+0 &amp; \text{en otro caso}
+\end&amp;#123;cases&amp;#125;
+$$&lt;/code&gt;&lt;/pre&gt;
+      Dentro de cada rama del entorno &lt;code&gt;cases&lt;/code&gt;, ¿qué carácter separa la expresión matemática (izquierda) de su condición (derecha)?&lt;br&gt;
+      {1:MULTICHOICE:~%0%&lt;code&gt;;&lt;/code&gt;#Incorrecto~=&lt;code&gt;&amp;amp;&lt;/code&gt;#Correcto~%0%&lt;code&gt;:&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;|&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+
+  &lt;li&gt;&lt;b&gt;Sintaxis matemática en línea y comandos LaTeX (2 pts):&lt;/b&gt;&lt;br&gt;
+      Para que los corchetes &lt;code&gt;[ ]&lt;/code&gt; ajusten automáticamente su altura al contenido interno en &lt;code&gt;E[(X - E(X))^2]&lt;/code&gt;, ¿qué pareja de comandos se antepone?&lt;br&gt;
+      {2:MULTICHOICE:~%0%&lt;code&gt;\auto[ ... \auto]&lt;/code&gt;#Incorrecto~=&lt;code&gt;\left[ ... \right]&lt;/code&gt;#Correcto~%0%&lt;code&gt;\open[ ... \close]&lt;/code&gt;#Incorrecto~%0%&lt;code&gt;\big[ ... \endbig]&lt;/code&gt;#Incorrecto}
+  &lt;/li&gt;
+&lt;/ol&gt;</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+  </question>
+</quiz>
